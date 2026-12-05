@@ -1,0 +1,42 @@
+{
+  "name": "dsh-task-handoff",
+  "version": "0.1.0",
+  "description": "Structured task handoffs between agents with acceptance tracking and Markdown summaries for DeepSeek Harness.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "capabilities": []
+  },
+  "engines": {
+    "dsh": ">=0.2.3-0 <0.3.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "handoff",
+    "agents",
+    "coordination"
+  ]
+}

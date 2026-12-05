@@ -1,0 +1,43 @@
+{
+  "id": "content-publish",
+  "name": "Content publishing",
+  "description": "Draft, check, review, and publish a public article.",
+  "steps": [
+    {
+      "id": "outline",
+      "title": "Approve outline",
+      "dependsOn": [],
+      "inputs": ["brief", "audience-notes"]
+    },
+    {
+      "id": "draft",
+      "title": "Write draft",
+      "dependsOn": ["outline"],
+      "inputs": ["style-guide"]
+    },
+    {
+      "id": "fact-check",
+      "title": "Fact-check claims",
+      "dependsOn": ["draft"],
+      "inputs": ["draft", "sources"]
+    },
+    {
+      "id": "legal",
+      "title": "Legal and brand review",
+      "dependsOn": ["draft"],
+      "inputs": ["draft", "claims-register"]
+    },
+    {
+      "id": "edit",
+      "title": "Final edit",
+      "dependsOn": ["fact-check", "legal"],
+      "inputs": ["review-comments"]
+    },
+    {
+      "id": "publish",
+      "title": "Publish article",
+      "dependsOn": ["edit"],
+      "inputs": ["cms-entry", "schedule"]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workflow pack",
+    "description": "Reusable workflow templates with dependency validation and topological planning."
+  }
+}

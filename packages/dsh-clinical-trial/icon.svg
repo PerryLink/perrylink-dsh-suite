@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Clinical trial pre-check">
+  <rect width="64" height="64" rx="14" fill="#0b2530"/>
+  <rect x="15" y="11" width="34" height="42" rx="5" fill="none" stroke="#5eead4" stroke-width="3"/>
+  <path d="M23 22h18M23 29h18M23 36h10" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="41" cy="41" r="10" fill="#0b2530" stroke="#f472b6" stroke-width="3"/>
+  <path d="M41 35v12M35 41h12" stroke="#f472b6" stroke-width="3" stroke-linecap="round"/>
+</svg>

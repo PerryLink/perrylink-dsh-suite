@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Workspace index">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M16 14h20l12 12v24H16z" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 14v12h12" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M23 38h14M23 44h9" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="43" r="6" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M46.5 47.5l4 4" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+</svg>

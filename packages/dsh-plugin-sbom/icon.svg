@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Plugin SBOM">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M18 12h20l10 10v30H18z" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M38 12v11h10" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 31h16M24 37h12M24 43h9" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="47" r="9" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M42 47l3 3 5-6" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

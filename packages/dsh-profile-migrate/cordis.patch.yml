@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-profile-migrate
+      name: dsh-profile-migrate
+      config: {}

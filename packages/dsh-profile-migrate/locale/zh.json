@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "配置迁移",
+    "description": "在导入前导出、校验并对比 profile 插件集合。"
+  }
+}

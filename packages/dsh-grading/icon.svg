@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rubric grading">
+  <rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+  <rect x="12" y="10" width="40" height="44" rx="5" fill="none" stroke="#c4b5fd" stroke-width="3"/>
+  <path d="M21 22h22M21 31h22M21 40h12" stroke="#e5e7eb" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M38 44l4 4 8-9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

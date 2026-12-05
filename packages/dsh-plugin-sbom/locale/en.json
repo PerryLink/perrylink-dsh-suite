@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin SBOM",
+    "description": "Deterministic file-level SBOM generation and verification for plugin directories."
+  }
+}

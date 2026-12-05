@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "任务交接",
+    "description": "在 Agent 之间传递结构化任务，跟踪接收状态并生成 Markdown 摘要。"
+  }
+}

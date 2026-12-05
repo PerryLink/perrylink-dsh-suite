@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sandbox attestation",
+    "description": "Canonical sandbox snapshots, sha256 digests, and drift detection."
+  }
+}

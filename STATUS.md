@@ -6,11 +6,11 @@ Independent community project — **not affiliated with DeepSeek**.
 
 | Check | Result |
 |---|---|
-| Packages | **44** |
-| Tools | **93** |
-| Tests | **422 / 422** |
-| `npm run check` | 44 packages, 93 tools — manifests, patch, locale, icon, README, DETAIL, LICENSE |
-| `npm run smoke` | 93 tools registered with the real `@deepseek-ai/dsh-tools` `defineTool` |
+| Packages | **59** |
+| Tools | **129** |
+| Tests | **598 / 598** |
+| `npm run check` | 59 packages, 129 tools — manifests, patch, locale, icon, README, DETAIL, LICENSE |
+| `npm run smoke` | 129 tools registered with the real `@deepseek-ai/dsh-tools` `defineTool` |
 | `npm pack --dry-run` | all packages pack (11–13 files each) |
 | Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |
 

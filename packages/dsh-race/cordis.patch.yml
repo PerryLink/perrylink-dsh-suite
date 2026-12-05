@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-race
+      name: dsh-race
+      config: {}

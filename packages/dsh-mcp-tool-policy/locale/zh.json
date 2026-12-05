@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP 工具策略",
+    "description": "按 MCP 服务器与工具配置 allow/ask/deny 规则。"
+  }
+}

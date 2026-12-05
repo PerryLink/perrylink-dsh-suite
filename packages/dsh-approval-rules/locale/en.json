@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Approval rules",
+    "description": "Declarative allow, ask, and deny rules with deny-first precedence."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP 租约台账",
+    "description": "本地 MCP 凭据租约台账，支持过期与 scope 校验。"
+  }
+}

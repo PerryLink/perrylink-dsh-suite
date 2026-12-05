@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "审批规则",
+    "description": "声明式 allow / ask / deny 审批规则，deny 优先。"
+  }
+}

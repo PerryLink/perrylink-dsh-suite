@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace index",
+    "description": "Build a searchable text index of workspace files and query it by text, tag, or extension."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "插件 SBOM",
+    "description": "为插件目录生成可复现的文件级 SBOM 并校验哈希。"
+  }
+}

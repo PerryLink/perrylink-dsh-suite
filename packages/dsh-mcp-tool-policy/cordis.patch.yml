@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mcp-tool-policy
+      name: dsh-mcp-tool-policy
+      config: {}

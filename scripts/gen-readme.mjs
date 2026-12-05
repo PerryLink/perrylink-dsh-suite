@@ -21,13 +21,21 @@ const batches = {
     'dsh-claim-review', 'dsh-clinical-pathway', 'dsh-fin-statement', 'dsh-fraud',
     'dsh-mes-connector', 'dsh-predictive-maintenance', 'dsh-permit-to-work',
   ],
+  'Batch 4 — workflows, security, migration, vertical': [
+    'dsh-workflow-pack', 'dsh-approval-rules', 'dsh-race', 'dsh-multi-model',
+    'dsh-sandbox-attest', 'dsh-mcp-broker', 'dsh-mcp-tool-policy', 'dsh-plugin-sbom',
+    'dsh-profile-migrate', 'dsh-task-handoff', 'dsh-workspace-index', 'dsh-legal-hold',
+    'dsh-ip-portfolio', 'dsh-clinical-trial', 'dsh-grading',
+  ],
 }
 
 const rows = {}
 let totalTests = 0
 let totalTools = 0
+let packageCount = 0
 
 for (const [group, names] of Object.entries(batches)) {
+  packageCount += names.length
   rows[group] = []
   for (const dir of names) {
     const pkg = JSON.parse(fs.readFileSync(path.join('packages', dir, 'package.json'), 'utf8'))
@@ -51,9 +59,9 @@ for (const [group, names] of Object.entries(batches)) {
 }
 
 let markdown = '# PerryLink DSH Suite\n\n'
-markdown += '**44 Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.\n\n'
+markdown += `**${packageCount} Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.\n\n`
 markdown += '| Check | Result |\n|---|---|\n'
-markdown += '| Packages | **44** |\n'
+markdown += `| Packages | **${packageCount}** |\n`
 markdown += `| Tools | **${totalTools}** |\n`
 markdown += `| Tests | **${totalTests} / ${totalTests}** |\n`
 markdown += '| Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |\n\n'

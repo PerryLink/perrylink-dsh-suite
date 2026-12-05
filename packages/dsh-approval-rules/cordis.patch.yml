@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-approval-rules
+      name: dsh-approval-rules
+      config: {}

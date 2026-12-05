@@ -1,12 +1,12 @@
 # PerryLink DSH Suite
 
-**44 Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.
+**59 Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.
 
 | Check | Result |
 |---|---|
-| Packages | **44** |
-| Tools | **93** |
-| Tests | **422 / 422** |
+| Packages | **59** |
+| Tools | **129** |
+| Tests | **598 / 598** |
 | Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |
 
 ## What is here
@@ -71,6 +71,26 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-mes-connector` | `mes_map`, `mes_validate` | 9 |
 | `dsh-predictive-maintenance` | `maintenance_score`, `maintenance_plan` | 8 |
 | `dsh-permit-to-work` | `permit_check`, `permit_approve` | 10 |
+
+### Batch 4 — workflows, security, migration, vertical
+
+| Package | Tools | Tests |
+|---|---|---:|
+| `dsh-workflow-pack` | `workflow_pack_list`, `workflow_plan`, `workflow_validate` | 12 |
+| `dsh-approval-rules` | `approval_evaluate`, `approval_rules` | 11 |
+| `dsh-race` | `race_plan`, `race_score` | 11 |
+| `dsh-multi-model` | `vote_collect`, `vote_tally` | 11 |
+| `dsh-sandbox-attest` | `sandbox_attest`, `sandbox_drift` | 13 |
+| `dsh-mcp-broker` | `mcp_broker_issue`, `mcp_broker_revoke`, `mcp_broker_list` | 14 |
+| `dsh-mcp-tool-policy` | `mcp_policy_check`, `mcp_policy_rules` | 14 |
+| `dsh-plugin-sbom` | `sbom_generate`, `sbom_verify` | 13 |
+| `dsh-profile-migrate` | `profile_export`, `profile_import`, `profile_check` | 12 |
+| `dsh-task-handoff` | `handoff_create`, `handoff_accept`, `handoff_list` | 10 |
+| `dsh-workspace-index` | `index_build`, `index_query` | 11 |
+| `dsh-legal-hold` | `hold_create`, `hold_check`, `hold_release` | 12 |
+| `dsh-ip-portfolio` | `ip_add`, `ip_check`, `ip_report` | 10 |
+| `dsh-clinical-trial` | `trial_check`, `trial_summary` | 10 |
+| `dsh-grading` | `grade_submission`, `grade_rubric` | 12 |
 
 ## Verify
 

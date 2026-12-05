@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-sandbox-attest
+      name: dsh-sandbox-attest
+      config: {}

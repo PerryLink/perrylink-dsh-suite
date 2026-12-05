@@ -1,0 +1,49 @@
+{
+  "id": "release",
+  "name": "Release readiness",
+  "description": "Freeze scope, build, verify, approve, and publish a release.",
+  "steps": [
+    {
+      "id": "scope",
+      "title": "Freeze scope",
+      "dependsOn": [],
+      "inputs": ["release-brief"]
+    },
+    {
+      "id": "build",
+      "title": "Build artifacts",
+      "dependsOn": ["scope"],
+      "inputs": ["repository"]
+    },
+    {
+      "id": "docs",
+      "title": "Update documentation",
+      "dependsOn": ["scope"],
+      "inputs": ["changelog"]
+    },
+    {
+      "id": "test",
+      "title": "Run regression tests",
+      "dependsOn": ["build"],
+      "inputs": ["test-plan"]
+    },
+    {
+      "id": "security",
+      "title": "Security review",
+      "dependsOn": ["build"],
+      "inputs": ["dependency-scan"]
+    },
+    {
+      "id": "approve",
+      "title": "Release approval",
+      "dependsOn": ["test", "security", "docs"],
+      "inputs": ["test-report", "security-report"]
+    },
+    {
+      "id": "publish",
+      "title": "Publish release",
+      "dependsOn": ["approve"],
+      "inputs": ["version-tag"]
+    }
+  ]
+}

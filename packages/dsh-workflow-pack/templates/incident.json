@@ -1,0 +1,43 @@
+{
+  "id": "incident",
+  "name": "Incident response",
+  "description": "Detect, triage, mitigate, communicate, verify, and review an incident.",
+  "steps": [
+    {
+      "id": "detect",
+      "title": "Detect and record",
+      "dependsOn": [],
+      "inputs": ["alert"]
+    },
+    {
+      "id": "triage",
+      "title": "Triage severity",
+      "dependsOn": ["detect"],
+      "inputs": ["runbook", "impact-notes"]
+    },
+    {
+      "id": "mitigate",
+      "title": "Mitigate impact",
+      "dependsOn": ["triage"],
+      "inputs": ["runbook"]
+    },
+    {
+      "id": "notify",
+      "title": "Notify stakeholders",
+      "dependsOn": ["triage"],
+      "inputs": ["contact-list", "status-template"]
+    },
+    {
+      "id": "verify",
+      "title": "Verify recovery",
+      "dependsOn": ["mitigate"],
+      "inputs": ["service-dashboard"]
+    },
+    {
+      "id": "postmortem",
+      "title": "Write postmortem",
+      "dependsOn": ["verify", "notify"],
+      "inputs": ["timeline", "root-cause-notes"]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ on:
         options:
           - dsh-8d
           - dsh-agent-identity
+          - dsh-approval-rules
           - dsh-audit-stream
           - dsh-audit-workpaper
           - dsh-certify
@@ -16,6 +17,7 @@ on:
           - dsh-citation-graph
           - dsh-claim-review
           - dsh-clinical-pathway
+          - dsh-clinical-trial
           - dsh-compliance-evidence
           - dsh-context-atlas
           - dsh-contract-obligation
@@ -29,28 +31,41 @@ on:
           - dsh-fin-statement
           - dsh-forget
           - dsh-fraud
+          - dsh-grading
           - dsh-grant-check
           - dsh-hybrid-retrieval
           - dsh-incident
           - dsh-injection-lab
+          - dsh-ip-portfolio
           - dsh-lab-notebook
+          - dsh-legal-hold
           - dsh-litigation-timeline
+          - dsh-mcp-broker
           - dsh-mcp-gateway
+          - dsh-mcp-tool-policy
           - dsh-mes-connector
+          - dsh-multi-model
           - dsh-permission-migrate
           - dsh-permit-to-work
+          - dsh-plugin-sbom
           - dsh-predictive-maintenance
           - dsh-privacy
+          - dsh-profile-migrate
+          - dsh-race
           - dsh-review-inbox
           - dsh-run-alert
           - dsh-run-diff
           - dsh-run-replay
           - dsh-run-trace
           - dsh-sanctions
+          - dsh-sandbox-attest
           - dsh-scheduler-plus
+          - dsh-task-handoff
           - dsh-tax-reconcile
           - dsh-tenant
           - dsh-vuln-scan
+          - dsh-workflow-pack
+          - dsh-workspace-index
 permissions:
   contents: read
   id-token: write

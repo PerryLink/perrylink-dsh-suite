@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP tool policy",
+    "description": "Per-server and per-tool allow/ask/deny rules for MCP calls."
+  }
+}

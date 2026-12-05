@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MCP lease broker",
+    "description": "Local MCP credential lease ledger with expiry and scope validation."
+  }
+}

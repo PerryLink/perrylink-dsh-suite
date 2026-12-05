@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mcp-broker
+      name: dsh-mcp-broker
+      config: {}

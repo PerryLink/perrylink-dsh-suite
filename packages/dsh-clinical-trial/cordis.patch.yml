@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-clinical-trial
+      name: dsh-clinical-trial
+      config: {}

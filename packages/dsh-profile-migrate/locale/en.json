@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Profile migration",
+    "description": "Export, validate, and diff profile plugin sets before importing them."
+  }
+}
