@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a problem with a package in this suite
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Package name or directory (for example dsh-egress)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: dsh
+    attributes:
+      label: DSH version
+      placeholder: 0.2.3-alpha.3
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the tool call, the expected result, and the actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove credentials, session data, and personal data before pasting.

@@ -1,0 +1,2161 @@
+{
+  "format": 1,
+  "title": {
+    "en": "PerryLink DSH Suite",
+    "zh": "PerryLink DSH 插件套件"
+  },
+  "description": {
+    "en": "59 Host-only plugins for DeepSeek Harness. Independent community project, not affiliated with DeepSeek.",
+    "zh": "59 个 DeepSeek Harness Host-only 插件。独立社区项目，与 DeepSeek 无关。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-egress",
+      "title": "Egress policy",
+      "description": "Domain and method egress policy with a tamper-evident JSONL audit.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFZ3Jlc3MgcG9saWN5Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0zMiAxMGwxOCA3djEyYzAgMTItNy42IDIwLjQtMTggMjUtMTAuNC00LjYtMTgtMTMtMTgtMjVWMTdsMTgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTIyIDMzaDEzbTAgMGwtNS01bTUgNWwtNSA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQwIDI0djE4IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-egress#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-egress"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "egress",
+          "security",
+          "audit"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-egress"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-check-engine",
+      "title": "Check engine",
+      "description": "Run declarative rule packs against text or JSON, with findings and SARIF output.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDaGVjayBlbmdpbmUiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTExODI3Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjEwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yMiAyNGgyME0yMiAzMmgyME0yMiA0MGgxMiIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zOCA0Mmw0IDQgNy04IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-check-engine#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-check-engine"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "rules",
+          "checker",
+          "sarif",
+          "compliance"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-check-engine"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@perrylink/dsh-mcp-gateway",
+      "title": "MCP gateway",
+      "description": "Local MCP server registry with tool allow/deny policy and a JSONL audit trail.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgZ2F0ZXdheSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMzIgOGwxOSA4djEzYzAgMTItOCAyMS0xOSAyNy0xMS02LTE5LTE1LTE5LTI3VjE2bDE5LTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjciIHI9IjQiIGZpbGw9IiNlMmU4ZjAiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjI3IiByPSI0IiBmaWxsPSIjZTJlOGYwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MyIgcj0iNCIgZmlsbD0iI2Y1OWUwYiIvPgogIDxwYXRoIGQ9Ik0yNSAyOWw1IDEwTTM5IDI5bC01IDEwTTI2IDI3aDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-gateway#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mcp-gateway"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mcp",
+          "gateway",
+          "policy",
+          "audit"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-mcp-gateway"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-run-trace",
+      "title": "Run trace",
+      "description": "Summarize agent run traces and classify failures.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSdW4gdHJhY2UiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTE0IDQ2aDM2IiBzdHJva2U9IiMzMzQxNTUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iMTYiIHk9IjMwIiB3aWR0aD0iNyIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiMzOGJkZjgiLz4KICA8cmVjdCB4PSIyOCIgeT0iMjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjI2IiByeD0iMiIgZmlsbD0iIzgxOGNmOCIvPgogIDxyZWN0IHg9IjQwIiB5PSIyNiIgd2lkdGg9IjciIGhlaWdodD0iMjAiIHJ4PSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHBhdGggZD0iTTE2IDE2bDggNSA5LTcgOSA0IDctNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjQ3MmI2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDkiIGN5PSIxMiIgcj0iMyIgZmlsbD0iI2Y0NzJiNiIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-run-trace#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-run-trace"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "trace",
+          "observability",
+          "debugging"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-run-trace"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-data-contract",
+      "title": "Data Contract",
+      "description": "Validate JSON data against a field contract and diff two contract versions.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEYXRhIGNvbnRyYWN0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjQwIiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjIgMjJoMTRNMjIgMzBoMTRNMjIgMzhoOCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNDUiIHI9IjEwIiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00MC41IDQ1bDMgMyA2LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-data-contract#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-data-contract"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "data-contract",
+          "schema",
+          "validation"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-data-contract"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-8d",
+      "title": "8D / CAPA report check",
+      "description": "Check all eight disciplines and their key elements in an 8D/CAPA report.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSI4RCByZXBvcnQgY2hlY2siPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTExODI3Ii8+CiAgPHBhdGggZD0iTTE4IDE0aDI4djM2SDE4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgMjJoMTZNMjQgMzBoMTZNMjQgMzhoOSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQxIiBjeT0iNDMiIHI9IjkiIGZpbGw9IiMxMTE4MjciIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTM2LjUgNDNsMyAzIDUuNS02IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-8d#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-8d"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "8d",
+          "capa",
+          "root-cause",
+          "quality"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-8d"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-agent-identity",
+      "title": "Agent identity",
+      "description": "Register per-agent scopes, tool allowlists, and expiry, then audit every authorization check.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBZ2VudCBpZGVudGl0eSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8cmVjdCB4PSIxMyIgeT0iMTQiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyOCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTYgNDVjMi41LTYgMTIuNS02IDE1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzUgMjdoMTFNMzUgMzRoMTFNMzUgNDFoNyIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-agent-identity#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-agent-identity"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "identity",
+          "authorization",
+          "audit"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-agent-identity"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-approval-rules",
+      "title": "Approval rules",
+      "description": "Declarative allow, ask, and deny rules with deny-first precedence.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBcHByb3ZhbCBydWxlcyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8cGF0aCBkPSJNMzIgOWwxNyA2djEzYzAgMTEtNyAxOC42LTE3IDIzLTEwLTQuNC0xNy0xMi0xNy0yM1YxNWwxNy02eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjVoMTZNMjQgMzJoMTZNMjQgMzloMTAiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9IjQzIiByPSI3IiBmaWxsPSIjMTExODI3IiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00MCA0M2wyIDIgNC01IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-approval-rules#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-approval-rules"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "approval",
+          "policy",
+          "risk"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-approval-rules"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-audit-stream",
+      "title": "Audit stream",
+      "description": "Hash-chained JSONL audit records with verification, tailing, and CEF export.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBdWRpdCBzdHJlYW0iPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHJlY3QgeD0iMTAiIHk9IjE4IiB3aWR0aD0iMTgiIGhlaWdodD0iMjgiIHJ4PSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjM2IiB5PSIxOCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjI4IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjggMzJoOCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xNSAyNmg4TTE1IDMyaDhNNDEgMjZoOE00MSAzMmg4IiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-audit-stream#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-audit-stream"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "audit",
+          "hash-chain",
+          "cef"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-audit-stream"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-audit-workpaper",
+      "title": "Audit workpaper",
+      "description": "Workpapers with sampling coverage, evidence cross-references, and Markdown/CSV export.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBdWRpdCB3b3JrcGFwZXIiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTExODI3Ii8+CiAgPHBhdGggZD0iTTE3IDEwaDI0bDggOHYzNkgxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQxIDEwdjloOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgMjdoMThNMjQgMzRoMThNMjQgNDFoMTAiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjQ3IiByPSI5IiBmaWxsPSIjMTExODI3IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00MSA0N2wzIDMgNS02IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-audit-workpaper#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-audit-workpaper"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "audit",
+          "workpaper",
+          "sampling"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-audit-workpaper"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-certify",
+      "title": "Plugin certification",
+      "description": "Static scorecard for plugin packaging: manifest, README, license, tests, icon, locale, and patch.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbHVnaW4gY2VydGlmaWNhdGlvbiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjI4IiByPSIxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjhsNiA2IDExLTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgNDNsLTQgMTIgMTItNiAxMiA2LTQtMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-certify#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-certify"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "certification",
+          "scorecard",
+          "quality"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-certify"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-citation-graph",
+      "title": "Citation Graph",
+      "description": "Build a citation network and find missing references, isolated works, and year gaps.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDaXRhdGlvbiBncmFwaCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMjAgMjJsMjQgMjBNMjAgMjJ2MjBNMjAgNDJsMjQtMjAiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4KICA8Y2lyY2xlIGN4PSIyMCIgY3k9IjIyIiByPSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjQ0IiBjeT0iMjIiIHI9IjYiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMjAiIGN5PSI0MiIgcj0iNiIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI0NCIgY3k9IjQyIiByPSI2IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-citation-graph#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-citation-graph"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "citations",
+          "knowledge-graph",
+          "research"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-citation-graph"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-claim-review",
+      "title": "Claim review",
+      "description": "Check medical or insurance claims for required documents, amounts, date logic and diagnosis matching.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDbGFpbSByZXZpZXciPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHJlY3QgeD0iMTQiIHk9IjEwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yNCA5aDE2djdIMjR6IiBmaWxsPSIjMGYxNzJhIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yMiAyNWgyME0yMiAzM2gxNCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQyIiBjeT0iNDQiIHI9IjkiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTM4IDQ0bDMgMyA2LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-claim-review#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-claim-review"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "claim",
+          "medical",
+          "insurance",
+          "review"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-claim-review"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-clinical-pathway",
+      "title": "Clinical pathway",
+      "description": "Check clinical pathway completeness, step order and day variance, with variance-reason placeholders.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDbGluaWNhbCBwYXRod2F5Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMWYxYSIvPgogIDxwYXRoIGQ9Ik0xNCA0NGM4IDAgOC0yNCAxOC0yNHMxMCAyMCAxOCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmRkNGJmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0IiBjeT0iNDQiIHI9IjUiIGZpbGw9IiMwYjFmMWEiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyMCIgcj0iNSIgZmlsbD0iIzBiMWYxYSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjQwIiByPSI1IiBmaWxsPSIjMGIxZjFhIiBzdHJva2U9IiMyZGQ0YmYiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yOSA1NGgxMCIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-clinical-pathway#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-clinical-pathway"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "clinical",
+          "pathway",
+          "variance",
+          "hospital"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-clinical-pathway"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-clinical-trial",
+      "title": "Clinical trial pre-check",
+      "description": "Check GCP/CTMS trial document completeness, consent, dates, and adverse-event logs before review.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDbGluaWNhbCB0cmlhbCBwcmUtY2hlY2siPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGIyNTMwIi8+CiAgPHJlY3QgeD0iMTUiIHk9IjExIiB3aWR0aD0iMzQiIGhlaWdodD0iNDIiIHJ4PSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZWVhZDQiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yMyAyMmgxOE0yMyAyOWgxOE0yMyAzNmgxMCIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDEiIGN5PSI0MSIgcj0iMTAiIGZpbGw9IiMwYjI1MzAiIHN0cm9rZT0iI2Y0NzJiNiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQxIDM1djEyTTM1IDQxaDEyIiBzdHJva2U9IiNmNDcyYjYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-clinical-trial#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-clinical-trial"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "clinical-trial",
+          "gcp",
+          "ctms",
+          "document-checklist"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-clinical-trial"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-compliance-evidence",
+      "title": "Compliance evidence",
+      "description": "Map audit records to SOC 2, ISO 27001, and MLPS controls and produce hashed evidence packs.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb21wbGlhbmNlIGV2aWRlbmNlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyMCIvPgogIDxwYXRoIGQ9Ik0zMiA5bDE4IDd2MTRjMCAxMi03LjUgMjAuNS0xOCAyNS0xMC41LTQuNS0xOC0xMy0xOC0yNVYxNnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIzIDMxbDYgNiAxMi0xMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTdmM2QwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIwIDQ3aDI0IiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-compliance-evidence#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-compliance-evidence"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "compliance",
+          "soc2",
+          "iso27001",
+          "mlps",
+          "evidence"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-compliance-evidence"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-context-atlas",
+      "title": "Context atlas",
+      "description": "Context composition map with tokens by role and section, duplicates, and compaction events.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb250ZXh0IGF0bGFzIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjEwIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIxMiIgeT0iMjciIHdpZHRoPSIyNyIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHJlY3QgeD0iMTIiIHk9IjQyIiB3aWR0aD0iMTgiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjQ1IiBjeT0iNDUiIHI9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTUwIDUwbDQgNCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-context-atlas#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-context-atlas"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "context",
+          "tokens",
+          "transcript"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-context-atlas"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-contract-obligation",
+      "title": "Contract obligations",
+      "description": "Extract contract obligations and deadlines, then track them in a local ledger.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb250cmFjdCBvYmxpZ2F0aW9ucyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8cmVjdCB4PSIxMiIgeT0iMTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSI0MiIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTE5IDIxaDE2TTE5IDI5aDE2TTE5IDM3aDEwIiBzdHJva2U9IiNlNWU3ZWIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDMiIGN5PSI0NCIgcj0iMTAiIGZpbGw9IiMxMTE4MjciIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQzIDM4djZsNCAzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-contract-obligation#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-contract-obligation"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "contract",
+          "obligation",
+          "deadline",
+          "ledger"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-contract-obligation"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-cost-router",
+      "title": "Cost router",
+      "description": "Route model calls by quality and remaining budget, and record estimated cost.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDb3N0IHJvdXRlciI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjIuNSIgZmlsbD0iI2ZiYmYyNCIvPgogIDxwYXRoIGQ9Ik0yOCAyMGgxME0zOCAyMGw4IDhNMzggMjBsOC04IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTM4IDQ0aDE2TTM4IDUwaDE2IiBzdHJva2U9IiNlNWU3ZWIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0IDM2djE0TTE0IDUwaDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM5NGEzYjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-cost-router#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-cost-router"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "cost",
+          "routing",
+          "budget"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-cost-router"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-data-guard",
+      "title": "Sensitive data guard",
+      "description": "Detect and redact phone numbers, emails, ID cards, bank cards, and API keys.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTZW5zaXRpdmUgZGF0YSBndWFyZCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEyMjAiLz4KICA8cGF0aCBkPSJNNiAzMnM5LTE0IDI2LTE0IDI2IDE0IDI2IDE0LTkgMTQtMjYgMTRTNiAzMiA2IDMyeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjE3IiB5PSIyOSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjciIHJ4PSIyIiBmaWxsPSIjZjg3MTcxIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-data-guard#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-data-guard"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "privacy",
+          "pii",
+          "redaction"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-data-guard"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-data-repro",
+      "title": "Data reproducibility",
+      "description": "Hash-pinned reproducibility manifests with drift checks for data and code files.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJEYXRhIHJlcHJvZHVjaWJpbGl0eSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEyMjAiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTQiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzNCIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTE5IDI0aDEyTTE5IDMxaDEyTTE5IDM4aDciIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0NSIgY3k9IjQzIiByPSIxMCIgZmlsbD0iIzBiMTIyMCIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNNDAgNDNsMy41IDMuNUw1MCAzOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-data-repro#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-data-repro"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "reproducibility",
+          "provenance",
+          "checksum"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-data-repro"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-entity",
+      "title": "Entity Resolution",
+      "description": "Cluster duplicate records and merge each cluster into one canonical entity with aliases.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFbnRpdHkgcmVzb2x1dGlvbiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjMyIiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI0MCIgY3k9IjMyIiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI3IiByPSIzIiBmaWxsPSIjZTJlOGYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyNyIgcj0iMyIgZmlsbD0iI2UyZThmMCIvPgogIDxwYXRoIGQ9Ik0xOSA0MGMxLjgtMyAzLjQtNCA1LTRzMy4yIDEgNSA0TTM1IDQwYzEuOC0zIDMuNC00IDUtNHMzLjIgMSA1IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-entity#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-entity"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "entity-resolution",
+          "deduplication",
+          "records"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-entity"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-etl",
+      "title": "ETL Pipelines",
+      "description": "Plan, ledger, and trace dependency-aware extract-transform-load pipelines.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFVEwgcGlwZWxpbmVzIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjE1IiBjeT0iMjAiIHI9IjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI0OSIgY3k9IjQ0IiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yMSAyM2w2IDVNMzggMzZsNiA1IiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0IDQ2aDEwTTE0IDUyaDYiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-etl#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-etl"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "etl",
+          "pipeline",
+          "lineage"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-etl"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-fin-statement",
+      "title": "Financial statement",
+      "description": "Check statement articulation, compute debt/margin/expense ratios and list anomaly signals.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGaW5hbmNpYWwgc3RhdGVtZW50Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzEwMWEyZSIvPgogIDxwYXRoIGQ9Ik0xMyA1MWgzOCIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjE3IiB5PSIzNCIgd2lkdGg9IjgiIGhlaWdodD0iMTQiIHJ4PSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHJlY3QgeD0iMjgiIHk9IjI1IiB3aWR0aD0iOCIgaGVpZ2h0PSIyMyIgcng9IjIiIGZpbGw9IiM4MThjZjgiLz4KICA8cmVjdCB4PSIzOSIgeT0iMTciIHdpZHRoPSI4IiBoZWlnaHQ9IjMxIiByeD0iMiIgZmlsbD0iIzM0ZDM5OSIvPgogIDxwYXRoIGQ9Ik0xNSAxNGgzNCIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMTQiIHI9IjUiIGZpbGw9IiMxMDFhMmUiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-fin-statement#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-fin-statement"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "finance",
+          "financial-statement",
+          "ratios",
+          "balance-sheet"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-fin-statement"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-forget",
+      "title": "Forget policy",
+      "description": "Plan and apply delete, redact, or keep rules for stored records.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGb3JnZXQgcG9saWN5Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE2MTAxNiIvPgogIDxwYXRoIGQ9Ik0xNiAxNGgyNGw4IDh2MjhIMTZ6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNDcyYjYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiAyNmgxNk0yMiAzNGgxMiIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNCA0NmwxNi0xNiIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zOCA0NmwtNS01IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-forget#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-forget"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "retention",
+          "privacy",
+          "redaction"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-forget"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-fraud",
+      "title": "Fraud scan",
+      "description": "Scan transactions for duplicates, rounded amounts, weekend/holiday dates, split payments, name matches and thresholds.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJGcmF1ZCBzY2FuIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFjMTExNCIvPgogIDxjaXJjbGUgY3g9IjI4IiBjeT0iMjgiIHI9IjE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYjcxODUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zOCAzOGwxMSAxMSIgc3Ryb2tlPSIjZmI3MTg1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yOCAyMHYxMCIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI4IiBjeT0iMzUiIHI9IjIiIGZpbGw9IiNmYmJmMjQiLz4KICA8cGF0aCBkPSJNNDggMTNsNiA2TTU0IDEzbC02IDYiIHN0cm9rZT0iI2ZiYmYyNCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-fraud#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-fraud"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "fraud",
+          "audit",
+          "transactions",
+          "risk"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-fraud"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-grading",
+      "title": "Rubric grading",
+      "description": "Validate weighted rubrics, turn submissions into scoring sheets, and aggregate human-provided scores.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSdWJyaWMgZ3JhZGluZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxZTFiNGIiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0NCIgcng9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M0YjVmZCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTIxIDIyaDIyTTIxIDMxaDIyTTIxIDQwaDEyIiBzdHJva2U9IiNlNWU3ZWIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzggNDRsNCA0IDgtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-grading#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-grading"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "grading",
+          "rubric",
+          "education",
+          "assessment"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-grading"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-grant-check",
+      "title": "Grant check",
+      "description": "Check a grant application against a checklist, including sections, required wording, and budget totals.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHcmFudCBjaGVjayI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8cmVjdCB4PSIxNSIgeT0iOSIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQ2IiByeD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjMgMjFoMThNMjMgMjloMThNMjMgMzdoMTAiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSI4IiBmaWxsPSIjMTExODI3IiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zOC41IDQ0bDIuNSAyLjUgNC41LTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-grant-check#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-grant-check"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "grant",
+          "checklist",
+          "nsfc",
+          "budget"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-grant-check"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-hybrid-retrieval",
+      "title": "Hybrid retrieval",
+      "description": "Build a keyword index and query it with BM25-ish scoring and tag filters.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJIeWJyaWQgcmV0cmlldmFsIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBkMTQxMCIvPgogIDxwYXRoIGQ9Ik0xNCAxOGgyNHY4SDE0ek0xNCAzMGgxNnY4SDE0ek0xNCA0MmgyMHY4SDE0eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjM1IiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNlNWU3ZWIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00OSA0Mmw3IDciIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzggMzVoOE00MiAzMXY4IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-hybrid-retrieval#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-hybrid-retrieval"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "retrieval",
+          "bm25",
+          "search"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-hybrid-retrieval"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-incident",
+      "title": "Incident register",
+      "description": "Track incidents with timelines and actions, then render Markdown reports with MTTR.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJbmNpZGVudCByZWdpc3RlciI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMzIgOWwyMiAzOEgxMEwzMiA5eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zMiAyNHYxMSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iNDEiIHI9IjIuMiIgZmlsbD0iI2Y1OWUwYiIvPgogIDxwYXRoIGQ9Ik0xNiA1MWg4TTI1IDUxaDhNMzQgNTFoNiIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-incident#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-incident"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "incident",
+          "incident-response",
+          "mttr"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-incident"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-injection-lab",
+      "title": "Prompt-injection lab",
+      "description": "Offline prompt-injection test cases with hit, miss, and risk scoring.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcm9tcHQtaW5qZWN0aW9uIGxhYiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEyMjAiLz4KICA8cGF0aCBkPSJNMjQgMTBoMTZNMjggMTB2MTZMMTcgNDVhNSA1IDAgMDA0LjUgN2gyMWE1IDUgMCAwMDQuNS03TDM2IDI2VjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIzIDQyaDE4IiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDMydjZtMCA0djEiIHN0cm9rZT0iI2Y4NzE3MSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-injection-lab#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-injection-lab"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "security",
+          "prompt-injection",
+          "testing"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-injection-lab"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-ip-portfolio",
+      "title": "IP portfolio",
+      "description": "Track patents, trademarks, and copyrights with completeness checks, renewal windows, and Markdown or CSV reports.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJUCBwb3J0Zm9saW8iPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTMyIDhsMTggN3YxNWMwIDEyLTcuNiAyMS0xOCAyNi0xMC40LTUtMTgtMTQtMTgtMjZWMTV6IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxyZWN0IHg9IjI0IiB5PSIyMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik0yOCAyOGg4TTI4IDMzaDhNMjggMzhoNSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-ip-portfolio#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-ip-portfolio"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "intellectual-property",
+          "patent",
+          "trademark",
+          "portfolio"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-ip-portfolio"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-lab-notebook",
+      "title": "Lab notebook",
+      "description": "Append-only lab notebook entries with tag, text, and date queries plus Markdown export.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMYWIgbm90ZWJvb2siPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTAxODI2Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjEwIiB3aWR0aD0iMzYiIGhlaWdodD0iNDQiIHJ4PSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yMyAxMHY0NCIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMzAgMjJoMTNNMzAgMzBoMTNNMzAgMzhoOCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ3IiBjeT0iNDciIHI9IjgiIGZpbGw9IiMxMDE4MjYiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQ3IDQzdjRsMyAyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-lab-notebook#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-lab-notebook"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "lab-notebook",
+          "research",
+          "journal"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-lab-notebook"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-legal-hold",
+      "title": "Legal hold",
+      "description": "Track legal-hold matters, custodians, sources, and releases with local completeness checks.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMZWdhbCBob2xkIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0zMiAxMGwxOCA3djEyYzAgMTItNy42IDIwLjQtMTggMjUtMTAuNC00LjYtMTgtMTMtMTgtMjVWMTdsMTgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTI0IDMxbDYgNiAxMS0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xNyAzMWg2bTE4IDBoNiIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-legal-hold#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-legal-hold"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "legal-hold",
+          "compliance",
+          "records"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-legal-hold"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-litigation-timeline",
+      "title": "Litigation timeline",
+      "description": "Extract dated events from case text, sort them, find stage gaps, and export Markdown or CSV.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJMaXRpZ2F0aW9uIHRpbWVsaW5lIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPgogIDxwYXRoIGQ9Ik0xMiA0Nmg0MCIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE4IiBjeT0iNDYiIHI9IjQiIGZpbGw9IiMzOGJkZjgiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI0IiBmaWxsPSIjZmJiZjI0Ii8+CiAgPGNpcmNsZSBjeD0iNDciIGN5PSIzOCIgcj0iNCIgZmlsbD0iIzM0ZDM5OSIvPgogIDxwYXRoIGQ9Ik0xOCA0MlYyMk0zMiAyOFYxNk00NyAzNFYyNCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiA0Nmg4TTM2IDMyaDciIHN0cm9rZT0iIzRiNTU2MyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-litigation-timeline#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-litigation-timeline"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "litigation",
+          "timeline",
+          "legal",
+          "chronology"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-litigation-timeline"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mcp-broker",
+      "title": "MCP lease broker",
+      "description": "Local MCP credential lease ledger with expiry and scope validation.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgbGVhc2UgYnJva2VyIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zMiAxM3Y4bTAgMjJ2OE0xMyAzMmg4bTIyIDBoOCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiNmNTllMGIiLz4KICA8cGF0aCBkPSJNMzkgMjVsNi02bS0yMCAyNmwtNiA2IiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-broker#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mcp-broker"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mcp",
+          "lease",
+          "credential",
+          "broker"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-mcp-broker"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mcp-tool-policy",
+      "title": "MCP tool policy",
+      "description": "Per-server and per-tool allow/ask/deny rules for MCP calls.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgdG9vbCBwb2xpY3kiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTIwIDE0aDI0bDggOHYyOEgyMHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0IDE0djloOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcgMzFoMTBtMCAwbC00LTRtNCA0bC00IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiMyMmM1NWUiLz4KICA8Y2lyY2xlIGN4PSIzNSIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNmNTllMGIiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNlZjQ0NDQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-tool-policy#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mcp-tool-policy"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mcp",
+          "policy",
+          "tool",
+          "security"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-mcp-tool-policy"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mes-connector",
+      "title": "MES connector",
+      "description": "Map and validate MES/ERP JSON records offline with a declarative field mapping.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNRVMgY29ubmVjdG9yIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTYiIGhlaWdodD0iMzYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjM5IiB5PSIxNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjVoMTZtMCAwLTQtNG00IDQtNCA0TTQwIDM5SDI0bTAgMCA0LTRtLTQgNCA0IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mes-connector#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mes-connector"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mes",
+          "erp",
+          "mapping",
+          "manufacturing"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-mes-connector"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-multi-model",
+      "title": "Multi-model vote",
+      "description": "Collect weighted model answers, tally consensus, and surface disagreement.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNdWx0aS1tb2RlbCB2b3RlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyMCIvPgogIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjE4IiB5PSIzMiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTMgMThoOE0xMyAyMmgxNE0yMyAzOGg4TTIzIDQyaDE0IiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNDQgNDJsNCA0IDgtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-multi-model#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-multi-model"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "vote",
+          "consensus",
+          "multi-model"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-multi-model"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-permission-migrate",
+      "title": "Permission migration",
+      "description": "Convert Claude Code permission rules into DSH-style rules and validate them.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQZXJtaXNzaW9uIG1pZ3JhdGlvbiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjI2IiByPSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYmJmMjQiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yOCAzMWwxMyAxM20tNS01bDQtNG0tOCAwbDQtNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJiZjI0IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00MCA0MWwzIDMgOC04IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-permission-migrate#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-permission-migrate"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "permissions",
+          "migration",
+          "claude-code"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-permission-migrate"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-permit-to-work",
+      "title": "Permit to work",
+      "description": "Check permit-to-work records for required fields, high-risk controls, approvals, validity, and expiry, and record approvals.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQZXJtaXQgdG8gd29yayI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNTJlMTYiLz4KICA8cmVjdCB4PSIxNCIgeT0iOCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjQ4IiByeD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGFkZTgwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjIgMjBoMjBNMjIgMjhoMjBNMjIgMzZoMTIiIHN0cm9rZT0iI2RjZmNlNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ0IiByPSI5IiBmaWxsPSIjMDUyZTE2IiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zOCA0NGwyLjggMi44IDUtNS42IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-permit-to-work#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-permit-to-work"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "permit-to-work",
+          "ehs",
+          "safety",
+          "compliance"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-permit-to-work"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-sbom",
+      "title": "Plugin SBOM",
+      "description": "Deterministic file-level SBOM generation and verification for plugin directories.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbHVnaW4gU0JPTSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMTggMTJoMjBsMTAgMTB2MzBIMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zOCAxMnYxMWgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgMzFoMTZNMjQgMzdoMTJNMjQgNDNoOSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ2IiBjeT0iNDciIHI9IjkiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQyIDQ3bDMgMyA1LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-plugin-sbom#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-plugin-sbom"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "sbom",
+          "supply-chain",
+          "hash",
+          "verification"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-plugin-sbom"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-predictive-maintenance",
+      "title": "Predictive maintenance",
+      "description": "Score asset maintenance risk and build a maintenance plan from runtime, cycle, temperature, vibration, and service-age summaries.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcmVkaWN0aXZlIG1haW50ZW5hbmNlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFjMTkxNyIvPgogIDxwYXRoIGQ9Ik0xNSA0MmExNyAxNyAwIDEgMSAzNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmYjkyM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDQybDEwLTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZjkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MiIgcj0iMy41IiBmaWxsPSIjZmFmYWY5Ii8+CiAgPHBhdGggZD0iTTIyIDQ2aDIwIiBzdHJva2U9IiM3ODcxNmMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-predictive-maintenance#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-predictive-maintenance"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "maintenance",
+          "reliability",
+          "manufacturing",
+          "risk"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-predictive-maintenance"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-privacy",
+      "title": "Privacy impact assessment",
+      "description": "Screen a personal-data plan against PIPL/GDPR controls and return findings, missing controls, and an eight-item checklist.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcml2YWN5IGltcGFjdCBhc3Nlc3NtZW50Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPgogIDxwYXRoIGQ9Ik0zMiAxMGwxOCA3djE0YzAgMTEtNy41IDE5LTE4IDIzLTEwLjUtNC0xOC0xMi0xOC0yM1YxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjMgNDRjMS44LTUgNS4zLTcuNSA5LTcuNXM3LjIgMi41IDkgNy41IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-privacy#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-privacy"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "privacy",
+          "pipl",
+          "gdpr",
+          "dpia"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-privacy"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-profile-migrate",
+      "title": "Profile migration",
+      "description": "Export, validate, and diff profile plugin sets before importing them.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcm9maWxlIG1pZ3JhdGlvbiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cmVjdCB4PSIxMiIgeT0iMTQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIzNiIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHJlY3QgeD0iMzQiIHk9IjE0IiB3aWR0aD0iMTgiIGhlaWdodD0iMzYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yNiAzMmgxMm0wIDBsLTQtNG00IDRsLTQgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-profile-migrate#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-profile-migrate"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "profile",
+          "migration",
+          "config"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-profile-migrate"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-race",
+      "title": "Multi-model race",
+      "description": "Plan multi-model runs, score them against a weighted rubric, and summarize the winner.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNdWx0aS1tb2RlbCByYWNlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyMCIvPgogIDxwYXRoIGQ9Ik0xMCA0NGg0NCIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjE0IiB5PSIzMiIgd2lkdGg9IjgiIGhlaWdodD0iMTIiIHJ4PSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHJlY3QgeD0iMjgiIHk9IjIyIiB3aWR0aD0iOCIgaGVpZ2h0PSIyMiIgcng9IjIiIGZpbGw9IiMzNGQzOTkiLz4KICA8cmVjdCB4PSI0MiIgeT0iMjciIHdpZHRoPSI4IiBoZWlnaHQ9IjE3IiByeD0iMiIgZmlsbD0iI2Y1OWUwYiIvPgogIDxwYXRoIGQ9Ik0xNCAxOGgyMGwtNCA1IDQgNUgxNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-race#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-race"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "race",
+          "evaluation",
+          "rubric"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-race"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-review-inbox",
+      "title": "Review inbox",
+      "description": "Local human-review queue with risk, assignee, and SLA tracking.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSZXZpZXcgaW5ib3giPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTEyIDM1bDctMTloMjZsNyAxOXYxNWEzIDMgMCAwIDEtMyAzSDE1YTMgMyAwIDAgMS0zLTNWMzV6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMiAzNWgxMmwzIDVoMTBsMy01aDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yNSAyNGw1IDUgMTAtMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-review-inbox#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-review-inbox"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "review",
+          "workflow",
+          "sla"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-review-inbox"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-run-alert",
+      "title": "Run alerts",
+      "description": "Threshold alert rules for run failure rate, cost, duration, and tokens.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSdW4gYWxlcnRzIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0zMiAxMGMtNyAwLTEyIDUuNC0xMiAxMnYxMGwtNCA3aDMybC00LTdWMjJjMC02LjYtNS0xMi0xMi0xMnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcgNDVhNSA1IDAgMDAxMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNOCAzMmgxMGw0LTggNSAxNiA0LThoMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-run-alert#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-run-alert"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "alerts",
+          "observability",
+          "thresholds"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-run-alert"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-run-diff",
+      "title": "Run diff",
+      "description": "Compare two agent run traces: steps, tokens, duration, tool calls, and failures.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSdW4gZGlmZiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cmVjdCB4PSI5IiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxyZWN0IHg9IjM5IiB5PSIxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMyIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik0xMyA0MGg4TTEzIDMyaDhNMTMgMjRoNSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTQzIDQwaDhNNDMgMzJoOE00MyAyNGg1IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjggMzJoOG0wIDBsLTMtM20zIDNsLTMgMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-run-diff#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-run-diff"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "run-trace",
+          "diff",
+          "observability"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-run-diff"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-run-replay",
+      "title": "Run replay",
+      "description": "Extract replayable tool steps from traces and diff actual runs against expected results.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSdW4gcmVwbGF5Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTAxNyIvPgogIDxyZWN0IHg9IjEwIiB5PSIxNiIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODE4Y2Y4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjAgMjZsOCA2LTggNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zNCAzOGgxMCIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik00NiAxMmExMCAxMCAwIDAgMSAwIDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNTIgMTBhMTYgMTYgMCAwIDEgMCAxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-run-replay#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-run-replay"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "replay",
+          "trace",
+          "regression"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-run-replay"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-sanctions",
+      "title": "Sanctions list screening",
+      "description": "Screen names against a local sanctions-style JSON list with normalization, token matching, and scored hits.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYW5jdGlvbnMgbGlzdCBzY3JlZW5pbmciPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMTExODI3Ii8+CiAgPHBhdGggZD0iTTIwIDEyaDI0djQwSDIweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjQ3MmI2IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjYgMjFoMTJNMjYgMjloMTJNMjYgMzdoNyIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDQiIHI9IjkiIGZpbGw9IiMxMTE4MjciIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTM5IDQ0aDhNNDMgNDB2OCIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-sanctions#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-sanctions"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "sanctions",
+          "screening",
+          "kyc",
+          "aml"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-sanctions"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-sandbox-attest",
+      "title": "Sandbox attestation",
+      "description": "Canonical sandbox snapshots, sha256 digests, and drift detection.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYW5kYm94IGF0dGVzdGF0aW9uIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjEyIiB5PSIxNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMyIiByeD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTIgMjZoNDBNMjIgMzZoOG0tOCA2aDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDUiIGN5PSI0NSIgcj0iOCIgZmlsbD0iIzBmMTcyYSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNNDEgNDVsMyAzIDUtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-sandbox-attest#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-sandbox-attest"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "sandbox",
+          "attestation",
+          "drift",
+          "hash"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-sandbox-attest"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-scheduler-plus",
+      "title": "Scheduler plus",
+      "description": "Interval jobs with dependencies, retries, and dispatch tracking on top of the official schedule.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTY2hlZHVsZXIgcGx1cyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZDE1MjQiLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjMyIiByPSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMzAgMjB2MTJsOCA1IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ2IDQ0djEwTTQxIDQ5aDEwIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzAiIGN5PSIzMiIgcj0iMi41IiBmaWxsPSIjZjU5ZTBiIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-scheduler-plus#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-scheduler-plus"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "scheduler",
+          "jobs",
+          "dependencies"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-scheduler-plus"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-task-handoff",
+      "title": "Task handoff",
+      "description": "Structured handoffs between agents with acceptance tracking and Markdown summaries.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUYXNrIGhhbmRvZmYiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPGNpcmNsZSBjeD0iMTgiIGN5PSIzMiIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI0NiIgY3k9IjMyIiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yNSAzMmgxNG0wIDBsLTUtNW01IDVsLTUgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjU5ZTBiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-task-handoff#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-task-handoff"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "handoff",
+          "agents",
+          "coordination"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-task-handoff"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-tax-reconcile",
+      "title": "Tax reconciliation",
+      "description": "Three-way reconciliation of invoices, tax filings, and the ledger with CSV export.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUYXggcmVjb25jaWxpYXRpb24iPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHJlY3QgeD0iMTMiIHk9IjkiIHdpZHRoPSIzOCIgaGVpZ2h0PSI0NiIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTIwIDE5aDI0TTIwIDI2aDI0IiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjM0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMSIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjI5IiB5PSIzNCIgd2lkdGg9IjYiIGhlaWdodD0iNiIgcng9IjEiIGZpbGw9IiMzOGJkZjgiLz4KICA8cmVjdCB4PSIzOCIgeT0iMzQiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHJ4PSIxIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHBhdGggZD0iTTIwIDQ4aDI0IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-tax-reconcile#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-tax-reconcile"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "tax",
+          "reconciliation",
+          "finance"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-tax-reconcile"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-tenant",
+      "title": "Tenant registry",
+      "description": "Bind agents to tenants, check workspace isolation, and summarize per-tenant usage.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUZW5hbnQgcmVnaXN0cnkiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGIxMjIwIi8+CiAgPHBhdGggZD0iTTEyIDUyVjI2bDIwLTEyIDIwIDEydjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yMiA1MlYzNGgyMHYxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcgNDBoMTBNMjcgNDZoMTAiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNOCA1Mmg0OCIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-tenant#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-tenant"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "tenant",
+          "multi-tenant",
+          "isolation"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-tenant"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-vuln-scan",
+      "title": "Vulnerability scanner",
+      "description": "Offline dependency scanning against a local advisory database.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWdWxuZXJhYmlsaXR5IHNjYW5uZXIiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGIxMjIwIi8+CiAgPHBhdGggZD0iTTMyIDlsMTggN3YxM2MwIDEyLTcuNCAyMC0xOCAyNS0xMC42LTUtMTgtMTMtMTgtMjVWMTZsMTgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4NzE3MSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOCIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxwYXRoIGQ9Ik0yNyAzM2wtNCA3bTE0LTdsNCA3TTI2IDQ0aDEyTTMyIDIzdi00IiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-vuln-scan#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-vuln-scan"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "security",
+          "vulnerability",
+          "dependencies"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-vuln-scan"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-workflow-pack",
+      "title": "Workflow pack",
+      "description": "Reusable workflow templates with dependency validation and topological planning.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJXb3JrZmxvdyBwYWNrIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyMCIvPgogIDxyZWN0IHg9IjEwIiB5PSIxMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cmVjdCB4PSIzNiIgeT0iMTIiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHJlY3QgeD0iMjMiIHk9IjQwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0xOSAyNHY4aDI2di04TTMyIDMydjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-workflow-pack#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-workflow-pack"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "workflow",
+          "orchestration",
+          "planner"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-workflow-pack"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-workspace-index",
+      "title": "Workspace index",
+      "description": "Build a searchable text index of workspace files and query it by text, tag, or extension.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJXb3Jrc3BhY2UgaW5kZXgiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTE2IDE0aDIwbDEyIDEydjI0SDE2eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzYgMTR2MTJoMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTIzIDM4aDE0TTIzIDQ0aDkiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQzIiByPSI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik00Ni41IDQ3LjVsNCA0IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-workspace-index#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-workspace-index"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "workspace",
+          "index",
+          "search"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796477670,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "d29e7238f7b55d8a670e3c0bae834a88c61f3837",
+            "path": "packages/dsh-workspace-index"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-0 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -38,5 +38,15 @@
     "etl",
     "pipeline",
     "lineage"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-etl"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-etl#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
 }

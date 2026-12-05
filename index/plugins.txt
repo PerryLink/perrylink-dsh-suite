@@ -1,0 +1,2 @@
+# One Git repository URL; the DSH generator expands its bundle packages.
+https://github.com/PerryLink/perrylink-dsh-suite

@@ -38,5 +38,15 @@
     "security",
     "vulnerability",
     "dependencies"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-vuln-scan"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-vuln-scan#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
 }

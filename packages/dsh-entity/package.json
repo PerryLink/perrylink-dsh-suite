@@ -38,5 +38,15 @@
     "entity-resolution",
     "deduplication",
     "records"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-entity"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-entity#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
 }

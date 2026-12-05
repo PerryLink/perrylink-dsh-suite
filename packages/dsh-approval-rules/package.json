@@ -38,5 +38,15 @@
     "approval",
     "policy",
     "risk"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-approval-rules"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-approval-rules#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
 }

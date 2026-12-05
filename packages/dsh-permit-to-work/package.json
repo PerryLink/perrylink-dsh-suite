@@ -39,5 +39,15 @@
     "ehs",
     "safety",
     "compliance"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-permit-to-work"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-permit-to-work#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
 }

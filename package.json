@@ -6,9 +6,14 @@
   "description": "PerryLink DSH suite: 59 Host-only DeepSeek Harness plugins (batches 1-4).",
   "scripts": {
     "sync": "node scripts/sync-shared.mjs",
-    "check": "node scripts/check.mjs",
+    "sync:metadata": "node scripts/sync-metadata.mjs",
+    "check": "node scripts/check.mjs && node scripts/sync-metadata.mjs && node scripts/check-index.mjs",
     "test": "node --test packages/*/test/*.test.js",
     "smoke": "node scripts/smoke.mjs",
-    "verify": "npm run sync && npm run check && npm test && npm run smoke"
-  }
+    "index": "node scripts/gen-index.mjs",
+    "verify": "npm run sync && npm run check && npm test"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

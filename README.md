@@ -9,6 +9,21 @@
 | Tests | **598 / 598** |
 | Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |
 
+## Start here
+
+Add the suite index in DSH:
+
+1. **Plugins → Experimental plugins → Custom plugin indexes**
+2. **Add index source**:
+   `https://raw.githubusercontent.com/PerryLink/perrylink-dsh-suite/main/index.json`
+3. Open **Discover**, pick a plugin, and confirm its source.
+
+The index lists all 59 plugins as git sources pinned to a commit, so you can install before npm publishing. Alternatively, install one package from a checkout:
+
+```sh
+dsh plugin --profile <profile> add ./packages/dsh-egress
+```
+
 ## What is here
 
 Each package is a Host-only bundle: `index.js` registers tools with `defineTool`, `lib/logic.js` is pure and testable, and `cordis.patch.yml` inserts the plugin row. No package needs a build step or a runtime dependency beyond packages shipped with DSH.
@@ -95,13 +110,14 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 ## Verify
 
 ```sh
-npm run sync
+npm ci --ignore-scripts
 npm run check
 npm test
+npm run index
 DSH_TOOLS_ENTRY=/path/to/@deepseek-ai/dsh-tools npm run smoke
 ```
 
-`npm run smoke` is optional outside a DSH checkout; it compiles every tool with the real `defineTool`.
+`npm run check` validates package manifests, tool names, metadata, and the 59-entry index. `npm run smoke` is optional outside a DSH checkout; it compiles every tool with the real `defineTool`. CI runs check, test on Node 22/24, and `npm pack --workspaces --dry-run`.
 
 ## Install one package
 
@@ -113,7 +129,7 @@ Or use **Plugins → Add plugin** and select the package directory.
 
 ## Publish
 
-See [`PUBLISH.md`](PUBLISH.md). The workflow uses npm OIDC trusted publishing (`id-token: write`), not a long-lived token.
+See [`PUBLISH.md`](PUBLISH.md) and [`RELEASES.md`](RELEASES.md). Publishing is tag-driven (`v0.1.0` for the whole suite, `dsh-egress@0.1.0` for one package) and uses npm OIDC trusted publishing. The first publish of each package needs a one-time bootstrap because npm cannot configure a trusted publisher for a package that does not exist yet.
 
 ## License
 
