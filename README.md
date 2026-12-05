@@ -2,6 +2,8 @@
 
 **59 Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.
 
+[![ci](https://github.com/PerryLink/perrylink-dsh-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/perrylink-dsh-suite/actions/workflows/ci.yml)
+
 | Check | Result |
 |---|---|
 | Packages | **59** |
