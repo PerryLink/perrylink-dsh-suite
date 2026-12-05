@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Run replay">
+  <rect width="64" height="64" rx="14" fill="#0f1017"/>
+  <rect x="10" y="16" width="44" height="32" rx="6" fill="none" stroke="#818cf8" stroke-width="3"/>
+  <path d="M20 26l8 6-8 6" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 38h10" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 12a10 10 0 0 1 0 8" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 10a16 16 0 0 1 0 12" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+</svg>

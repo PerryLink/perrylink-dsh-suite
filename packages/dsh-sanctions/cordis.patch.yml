@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-sanctions
+      name: dsh-sanctions
+      config: {}

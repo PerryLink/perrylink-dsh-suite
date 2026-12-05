@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Litigation timeline",
+    "description": "Extract dated events from case text, sort them, find stage gaps, and export Markdown or CSV."
+  }
+}

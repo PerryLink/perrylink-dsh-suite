@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Permission migration">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <circle cx="23" cy="26" r="8" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <path d="M28 31l13 13m-5-5l4-4m-8 0l4-4" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 41l3 3 8-8" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

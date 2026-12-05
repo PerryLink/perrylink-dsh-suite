@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "出站策略",
+    "description": "按域名与 HTTP 方法控制 Agent 出站，并记录可核验的 JSONL 审计。"
+  }
+}

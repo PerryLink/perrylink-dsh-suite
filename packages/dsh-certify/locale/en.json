@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin certification",
+    "description": "Static scorecard for plugin packaging: manifest, README, license, tests, icon, locale, and patch."
+  }
+}

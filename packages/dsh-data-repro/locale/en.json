@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Data reproducibility",
+    "description": "Hash-pinned reproducibility manifests with drift checks for data and code files."
+  }
+}

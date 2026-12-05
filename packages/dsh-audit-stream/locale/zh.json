@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "审计流水",
+    "description": "带哈希链校验、尾部读取与 CEF 导出的 JSONL 审计流水。"
+  }
+}

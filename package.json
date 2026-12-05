@@ -1,0 +1,14 @@
+{
+  "name": "@perrylink/dsh-suite",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PerryLink DSH suite: 44 Host-only DeepSeek Harness plugins (batches 1-3).",
+  "scripts": {
+    "sync": "node scripts/sync-shared.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test packages/*/test/*.test.js",
+    "smoke": "node scripts/smoke.mjs",
+    "verify": "npm run sync && npm run check && npm test && npm run smoke"
+  }
+}

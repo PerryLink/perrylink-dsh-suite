@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-tenant
+      name: dsh-tenant
+      config: {}

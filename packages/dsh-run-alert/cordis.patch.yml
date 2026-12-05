@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-run-alert
+      name: dsh-run-alert
+      config: {}

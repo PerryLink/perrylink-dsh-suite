@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Audit stream",
+    "description": "Hash-chained JSONL audit records with verification, tailing, and CEF export."
+  }
+}

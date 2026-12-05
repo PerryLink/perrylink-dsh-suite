@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "运行轨迹",
+    "description": "汇总 Agent 运行轨迹，并按原因归类失败。"
+  }
+}

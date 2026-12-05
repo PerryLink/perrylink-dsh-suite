@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-etl
+      name: dsh-etl
+      config: {}

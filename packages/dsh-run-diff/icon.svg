@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Run diff">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="9" y="16" width="16" height="32" rx="3" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="39" y="16" width="16" height="32" rx="3" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M13 40h8M13 32h8M13 24h5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M43 40h8M43 32h8M43 24h5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M28 32h8m0 0l-3-3m3 3l-3 3" fill="none" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Run trace",
+    "description": "Summarize agent run traces and classify failures."
+  }
+}

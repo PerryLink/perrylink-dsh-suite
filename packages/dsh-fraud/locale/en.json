@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fraud scan",
+    "description": "Scan transactions for duplicates, rounded amounts, weekend/holiday dates, split payments, name matches and thresholds."
+  }
+}

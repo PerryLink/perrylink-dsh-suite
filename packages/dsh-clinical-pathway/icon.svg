@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Clinical pathway">
+  <rect width="64" height="64" rx="14" fill="#0b1f1a"/>
+  <path d="M14 44c8 0 8-24 18-24s10 20 18 20" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="14" cy="44" r="5" fill="#0b1f1a" stroke="#e5e7eb" stroke-width="3"/>
+  <circle cx="32" cy="20" r="5" fill="#0b1f1a" stroke="#e5e7eb" stroke-width="3"/>
+  <circle cx="50" cy="40" r="5" fill="#0b1f1a" stroke="#2dd4bf" stroke-width="3"/>
+  <path d="M29 54h10" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+</svg>

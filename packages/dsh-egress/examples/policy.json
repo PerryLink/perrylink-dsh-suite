@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "default": "deny",
+  "rules": [
+    {
+      "id": "allow-docs",
+      "action": "allow",
+      "domains": ["docs.example.com"],
+      "methods": ["GET"]
+    },
+    {
+      "id": "allow-subdomains",
+      "action": "allow",
+      "domains": ["*.example.org"]
+    },
+    {
+      "id": "ask-upload",
+      "action": "ask",
+      "domains": ["upload.example.net"],
+      "pathPrefix": "/v1"
+    },
+    {
+      "id": "deny-metadata",
+      "action": "deny",
+      "domains": ["169.254.169.254"]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vulnerability scanner",
+    "description": "Offline dependency scanning against a local advisory database."
+  }
+}

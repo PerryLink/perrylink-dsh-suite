@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-run-trace
+      name: dsh-run-trace
+      config: {}

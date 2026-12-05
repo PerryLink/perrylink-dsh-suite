@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "诉讼时间线",
+    "description": "从案件文本中抽取带日期的事件，排序、检查阶段缺口，并导出 Markdown 或 CSV。"
+  }
+}

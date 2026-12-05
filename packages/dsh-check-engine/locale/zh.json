@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "核查引擎",
+    "description": "用声明式规则包核查文本或 JSON，输出差异清单与 SARIF。"
+  }
+}

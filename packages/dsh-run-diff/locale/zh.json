@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "运行差异",
+    "description": "对比两次 Agent 运行 trace：步数、Token、耗时、工具调用与失败差异。"
+  }
+}

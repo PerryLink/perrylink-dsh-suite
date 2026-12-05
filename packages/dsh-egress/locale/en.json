@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Egress policy",
+    "description": "Domain and method egress policy with a tamper-evident JSONL audit."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "dsh-compliance-evidence",
+  "version": "0.1.0",
+  "description": "Map audit records to SOC 2, ISO 27001, and MLPS controls and produce hashed evidence packs for DeepSeek Harness.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "capabilities": []
+  },
+  "engines": {
+    "dsh": ">=0.2.3-0 <0.3.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "compliance",
+    "soc2",
+    "iso27001",
+    "mlps",
+    "evidence"
+  ]
+}

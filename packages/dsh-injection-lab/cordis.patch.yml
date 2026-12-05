@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-injection-lab
+      name: dsh-injection-lab
+      config: {}

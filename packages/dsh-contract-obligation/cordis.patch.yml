@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-contract-obligation
+      name: dsh-contract-obligation
+      config: {}

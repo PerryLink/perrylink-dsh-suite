@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Clinical pathway",
+    "description": "Check clinical pathway completeness, step order and day variance, with variance-reason placeholders."
+  }
+}

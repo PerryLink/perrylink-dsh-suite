@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-mcp-gateway
+      name: '@perrylink/dsh-mcp-gateway'
+      config: {}

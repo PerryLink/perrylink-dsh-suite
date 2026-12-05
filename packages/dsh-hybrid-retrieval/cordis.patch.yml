@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-hybrid-retrieval
+      name: dsh-hybrid-retrieval
+      config: {}

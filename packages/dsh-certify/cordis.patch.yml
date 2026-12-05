@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-certify
+      name: dsh-certify
+      config: {}

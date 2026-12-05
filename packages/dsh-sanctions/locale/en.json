@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sanctions list screening",
+    "description": "Screen names against a local sanctions-style JSON list with normalization, token matching, and scored hits."
+  }
+}

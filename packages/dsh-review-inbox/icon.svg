@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Review inbox">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M12 35l7-19h26l7 19v15a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V35z" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M12 35h12l3 5h10l3-5h12" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M25 24l5 5 10-10" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

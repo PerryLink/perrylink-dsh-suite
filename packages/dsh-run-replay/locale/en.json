@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Run replay",
+    "description": "Extract replayable tool steps from traces and diff actual runs against expected results."
+  }
+}

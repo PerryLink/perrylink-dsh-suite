@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-privacy
+      name: dsh-privacy
+      config: {}

@@ -1,0 +1,77 @@
+{
+  "id": "nsfc-general",
+  "name": "NSFC-style grant application checklist (example)",
+  "version": "0.1.0",
+  "description": "Eight common completeness checks for an NSFC-style grant application. This is an example checklist for human review, not an official NSFC or institutional requirement.",
+  "rules": [
+    {
+      "id": "NSFC-01",
+      "type": "section",
+      "section": "立项依据",
+      "aliases": ["研究意义", "项目背景", "立项背景"],
+      "minChars": 80,
+      "severity": "high",
+      "message": "未检索到“立项依据”章节；请补充研究意义、国内外现状与拟解决的科学问题。"
+    },
+    {
+      "id": "NSFC-02",
+      "type": "section",
+      "section": "研究内容",
+      "aliases": ["研究目标", "研究方案"],
+      "minChars": 60,
+      "severity": "high",
+      "message": "未检索到“研究内容”章节；请补充研究目标、研究内容与技术路线。"
+    },
+    {
+      "id": "NSFC-03",
+      "type": "section",
+      "section": "研究基础",
+      "aliases": ["前期研究基础", "研究工作基础", "研究条件"],
+      "minChars": 40,
+      "severity": "medium",
+      "message": "未检索到“研究基础”章节；请补充前期工作、研究队伍与实验条件。"
+    },
+    {
+      "id": "NSFC-04",
+      "type": "sum",
+      "itemsField": "budget.items",
+      "totalField": "budget.total",
+      "amountKeys": ["amount", "value", "budget", "金额", "预算"],
+      "tolerance": 0.01,
+      "severity": "high",
+      "message": "预算分项合计与预算总额不一致；请核对设备费、材料费、测试化验加工费、差旅费、劳务费等分项。"
+    },
+    {
+      "id": "NSFC-05",
+      "type": "regex",
+      "mode": "required",
+      "pattern": "伦理审查|伦理委员会|伦理批件|知情同意|IRB",
+      "severity": "high",
+      "message": "未检索到伦理审查相关表述；涉及人体、动物或生物样本时请补充伦理批件或豁免说明。"
+    },
+    {
+      "id": "NSFC-06",
+      "type": "regex",
+      "mode": "required",
+      "pattern": "研究进度|进度安排|时间安排|项目实施计划|年度计划|\\d{4}\\s*年\\s*\\d{1,2}\\s*月",
+      "severity": "high",
+      "message": "未检索到研究进度或时间安排；请补充分年度计划与关键节点。"
+    },
+    {
+      "id": "NSFC-07",
+      "type": "section",
+      "section": "参考文献",
+      "aliases": ["主要参考文献", "参考资料"],
+      "severity": "medium",
+      "message": "未检索到“参考文献”章节；请补充主要参考文献并统一引用格式。"
+    },
+    {
+      "id": "NSFC-08",
+      "type": "regex",
+      "mode": "required",
+      "pattern": "签字|签名|盖章|公章|签章|依托单位意见",
+      "severity": "high",
+      "message": "未检索到签字或盖章安排；请确认申请人签字、依托单位盖章与日期。"
+    }
+  ]
+}

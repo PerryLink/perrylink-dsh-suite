@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Data Contract",
+    "description": "Validate JSON data against a field contract and diff two contract versions."
+  }
+}

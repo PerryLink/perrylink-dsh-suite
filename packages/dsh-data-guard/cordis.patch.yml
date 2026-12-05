@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-data-guard
+      name: dsh-data-guard
+      config: {}

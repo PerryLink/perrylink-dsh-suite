@@ -1,0 +1,56 @@
+{
+  "id": "tender-cn",
+  "name": "Tender document checklist (CN)",
+  "version": "0.1.0",
+  "description": "Common completeness checks for a Chinese tender/bid document. Findings are prompts for human review, not legal conclusions.",
+  "rules": [
+    {
+      "id": "T-001",
+      "type": "regex",
+      "mode": "required",
+      "severity": "high",
+      "pattern": "投标函",
+      "message": "未检索到“投标函”；请人工确认投标文件组成。"
+    },
+    {
+      "id": "T-002",
+      "type": "regex",
+      "mode": "required",
+      "severity": "high",
+      "pattern": "法定代表人",
+      "message": "未检索到“法定代表人”相关材料。"
+    },
+    {
+      "id": "T-003",
+      "type": "regex",
+      "mode": "required",
+      "severity": "medium",
+      "pattern": "投标保证金",
+      "message": "未检索到“投标保证金”；请核对保证金条款与凭证。"
+    },
+    {
+      "id": "T-004",
+      "type": "regex",
+      "mode": "required",
+      "severity": "medium",
+      "pattern": "投标有效期",
+      "message": "未检索到“投标有效期”。"
+    },
+    {
+      "id": "T-005",
+      "type": "regex",
+      "mode": "forbidden",
+      "severity": "high",
+      "pattern": "（此处填写|待补充|TODO|XXX）",
+      "message": "发现占位符/待补充内容，需在提交前清理。"
+    },
+    {
+      "id": "T-006",
+      "type": "regex",
+      "mode": "extract",
+      "severity": "info",
+      "pattern": "投标保证金[^。\\n]{0,40}?([0-9]+(?:\\.[0-9]+)?)\\s*万元",
+      "message": "提取到投标保证金金额（仅供参考）。"
+    }
+  ]
+}

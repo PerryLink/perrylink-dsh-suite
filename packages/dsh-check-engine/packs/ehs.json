@@ -1,0 +1,48 @@
+{
+  "id": "ehs-cn",
+  "name": "EHS records checklist (CN)",
+  "version": "0.1.0",
+  "description": "Common EHS record completeness checks. Findings are prompts for human review, not regulatory conclusions.",
+  "rules": [
+    {
+      "id": "E-001",
+      "type": "regex",
+      "mode": "required",
+      "severity": "high",
+      "pattern": "安全交底",
+      "message": "未检索到“安全交底”记录。"
+    },
+    {
+      "id": "E-002",
+      "type": "regex",
+      "mode": "required",
+      "severity": "high",
+      "pattern": "三级教育",
+      "message": "未检索到“三级教育”记录。"
+    },
+    {
+      "id": "E-003",
+      "type": "regex",
+      "mode": "required",
+      "severity": "medium",
+      "pattern": "特种作业",
+      "message": "未检索到“特种作业”人员/证书信息。"
+    },
+    {
+      "id": "E-004",
+      "type": "regex",
+      "mode": "required",
+      "severity": "medium",
+      "pattern": "应急预案",
+      "message": "未检索到“应急预案”。"
+    },
+    {
+      "id": "E-005",
+      "type": "regex",
+      "mode": "forbidden",
+      "severity": "medium",
+      "pattern": "签字：\\s*$",
+      "message": "发现空白签字栏，需补齐签字。"
+    }
+  ]
+}

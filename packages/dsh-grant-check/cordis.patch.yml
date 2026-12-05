@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-grant-check
+      name: dsh-grant-check
+      config: {}

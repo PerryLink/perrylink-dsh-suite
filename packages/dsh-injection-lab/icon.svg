@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prompt-injection lab">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M24 10h16M28 10v16L17 45a5 5 0 004.5 7h21a5 5 0 004.5-7L36 26V10" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 42h18" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 32v6m0 4v1" stroke="#f87171" stroke-width="3" stroke-linecap="round"/>
+</svg>

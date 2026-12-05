@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "事故登记",
+    "description": "记录事故时间线与处置动作，并生成含 MTTR 的 Markdown 报告。"
+  }
+}

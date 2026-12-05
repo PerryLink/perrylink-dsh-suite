@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "权限规则迁移",
+    "description": "将 Claude Code 的 allow/deny/ask 权限规则转换为 DSH 风格规则，并检查空值与冲突。"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-audit-stream
+      name: dsh-audit-stream
+      config: {}

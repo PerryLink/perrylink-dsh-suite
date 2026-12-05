@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tenant registry">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M12 52V26l20-12 20 12v26" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22 52V34h20v18" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M27 40h10M27 46h10" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M8 52h48" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</svg>

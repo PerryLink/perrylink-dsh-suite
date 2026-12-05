@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Run diff",
+    "description": "Compare two agent run traces: steps, tokens, duration, tool calls, and failures."
+  }
+}

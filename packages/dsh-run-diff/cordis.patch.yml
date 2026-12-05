@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-run-diff
+      name: dsh-run-diff
+      config: {}

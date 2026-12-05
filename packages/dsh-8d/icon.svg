@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="8D report check">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path d="M18 14h28v36H18z" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 22h16M24 30h16M24 38h9" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="41" cy="43" r="9" fill="#111827" stroke="#34d399" stroke-width="3"/>
+  <path d="M36.5 43l3 3 5.5-6" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-lab-notebook
+      name: dsh-lab-notebook
+      config: {}

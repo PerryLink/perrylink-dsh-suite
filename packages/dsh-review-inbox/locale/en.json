@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Review inbox",
+    "description": "Local human-review queue with risk, assignee, and SLA tracking."
+  }
+}

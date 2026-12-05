@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-review-inbox
+      name: dsh-review-inbox
+      config: {}

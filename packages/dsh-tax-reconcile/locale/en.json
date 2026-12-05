@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tax reconciliation",
+    "description": "Three-way reconciliation of invoices, tax filings, and the ledger with CSV export."
+  }
+}

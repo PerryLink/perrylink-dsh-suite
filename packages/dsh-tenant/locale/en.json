@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Tenant registry",
+    "description": "Bind agents to tenants, check workspace isolation, and summarize per-tenant usage."
+  }
+}

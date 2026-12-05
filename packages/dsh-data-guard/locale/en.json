@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sensitive data guard",
+    "description": "Detect and redact phone numbers, emails, ID cards, bank cards, and API keys."
+  }
+}

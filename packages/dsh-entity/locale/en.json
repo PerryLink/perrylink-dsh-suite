@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Entity Resolution",
+    "description": "Cluster duplicate records and merge each cluster into one canonical entity with aliases."
+  }
+}

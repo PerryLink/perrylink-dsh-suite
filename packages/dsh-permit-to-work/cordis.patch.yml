@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-permit-to-work
+      name: dsh-permit-to-work
+      config: {}

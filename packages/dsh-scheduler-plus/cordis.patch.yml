@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-scheduler-plus
+      name: dsh-scheduler-plus
+      config: {}

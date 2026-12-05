@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MES connector",
+    "description": "Map and validate MES/ERP JSON records offline with a declarative field mapping."
+  }
+}
