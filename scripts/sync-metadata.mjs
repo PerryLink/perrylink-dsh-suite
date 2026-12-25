@@ -34,7 +34,8 @@ for (const dir of dirs) {
     pkg.engines = { ...(pkg.engines && typeof pkg.engines === 'object' ? pkg.engines : {}), dsh: targetEnginesDsh }
   }
   const after = `${JSON.stringify(pkg, null, 2)}\n`
-  if (after !== before) {
+  const beforeNormalized = before.replace(/\r\n/g, '\n')
+  if (after !== beforeNormalized) {
     changed.push(dir)
     if (write) fs.writeFileSync(file, after)
   }
