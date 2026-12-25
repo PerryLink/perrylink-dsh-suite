@@ -38,7 +38,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-check-engine` | `check_run`, `check_packs` | 8 |
 | `dsh-run-trace` | `trace_summarize`, `trace_failures` | 8 |
 | `dsh-compliance-evidence` | `evidence_collect`, `evidence_gaps` | 8 |
-| `dsh-agent-identity` | `identity_bind`, `identity_check`, `identity_list` | 8 |
+| `@perrylink/dsh-agent-identity` | `identity_bind`, `identity_check`, `identity_list` | 8 |
 | `dsh-review-inbox` | `review_enqueue`, `review_list`, `review_decide` | 8 |
 | `dsh-audit-stream` | `audit_append`, `audit_tail`, `audit_export` | 9 |
 | `dsh-context-atlas` | `context_atlas` | 8 |

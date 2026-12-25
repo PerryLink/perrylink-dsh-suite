@@ -1,6 +1,8 @@
-# dsh-agent-identity
+# @perrylink/dsh-agent-identity
 
 Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+
+> **Naming isolation & migration notice:** To avoid npm/ecosystem bare-name collisions with third-party identity plugins, this package is scoped as `@perrylink/dsh-agent-identity`. The Cordis plugin row keeps `id: dsh-agent-identity` for configuration compatibility during the dual-alias migration window (>=2 minor releases and >=90 days).
 
 A per-agent identity registry with scopes, tool allowlists, expiry, and an authorization audit log. Each agent gets one registry entry; every `identity_check` decision is appended as JSONL.
 

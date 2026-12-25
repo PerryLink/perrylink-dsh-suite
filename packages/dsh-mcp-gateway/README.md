@@ -2,6 +2,8 @@
 
 Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
 
+> **Naming isolation & migration notice:** To avoid bare-name collisions with third-party `dsh-mcp-gateway` packages, this plugin is scoped as `@perrylink/dsh-mcp-gateway` while keeping `id: dsh-mcp-gateway` in `cordis.patch.yml` during the dual-alias migration window (>=2 minor releases and >=90 days).
+
 An MCP server registry that answers one question before a tool call: **is this server/tool pair allowed, denied, or does a human need to confirm?** Every decision is appended to a local JSONL audit.
 
 ## What it does
