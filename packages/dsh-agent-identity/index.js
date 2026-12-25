@@ -2,7 +2,8 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import { auditRecord, bind, check, listIdentities } from './lib/logic.js'
 import { appendJsonl, readJson, resolveMaybe, writeJson } from './lib/util.js'
 
-export const name = 'dsh-agent-identity'
+export const name = '@perrylink/dsh-agent-identity'
+export const legacyAliases = ['dsh-agent-identity']
 export const inject = ['tools']
 
 const DEFAULT_REGISTRY_PATH = '.dsh-identity/registry.json'

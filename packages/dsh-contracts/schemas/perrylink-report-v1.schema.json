@@ -1,0 +1,30 @@
+{
+  "title": "perrylink.report/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "plugin", "target", "generated_at", "verdict", "checks_run", "skipped", "findings"],
+  "properties": {
+    "schema": { "const": "perrylink.report/v1" },
+    "plugin": { "type": "string", "minLength": 1 },
+    "target": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "verdict": { "type": "string", "enum": ["PASS", "FAIL", "INCOMPLETE"] },
+    "checks_run": { "type": "integer", "minimum": 0 },
+    "skipped": { "type": "integer", "minimum": 0 },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "severity", "message"],
+        "properties": {
+          "rule_id": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["error", "warn", "info"] },
+          "message": { "type": "string", "minLength": 1 },
+          "basis_kind": { "type": "string", "enum": ["direct", "derived"] },
+          "location": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@perrylink/dsh-contracts",
+  "version": "0.1.0",
+  "description": "Zero-runtime JSON Schemas and TypeScript type contracts for the PerryLink DSH plugin family (perrylink.report/v1).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "types": "./index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./schemas/perrylink-report-v1.schema.json": "./schemas/perrylink-report-v1.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "schemas/*.json",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "contracts",
+    "json-schema",
+    "zero-runtime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
+    "directory": "packages/dsh-contracts"
+  },
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-contracts#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
+  },
+  "author": "PerryLink"
+}

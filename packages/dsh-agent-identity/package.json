@@ -1,5 +1,5 @@
 {
-  "name": "dsh-agent-identity",
+  "name": "@perrylink/dsh-agent-identity",
   "version": "0.1.0",
   "description": "Per-agent identity registry with scopes, tool allowlists, expiry, and an audit log for DeepSeek Harness.",
   "type": "module",
