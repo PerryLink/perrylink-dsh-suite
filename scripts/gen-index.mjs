@@ -6,6 +6,7 @@ const repo = 'PerryLink/perrylink-dsh-suite'
 const web = `https://github.com/${repo}`
 const git = `https://github.com/${repo}`
 const packagesDir = path.resolve(process.cwd(), 'packages')
+const nonPluginDirs = new Set(['dsh-contracts'])
 const flagships = [
   'dsh-egress',
   'dsh-check-engine',
@@ -26,6 +27,7 @@ function commitSha() {
 const commit = commitSha()
 const now = Math.floor(Date.now() / 1000)
 const dirs = fs.readdirSync(packagesDir)
+  .filter((dir) => !nonPluginDirs.has(dir))
   .filter((dir) => fs.existsSync(path.join(packagesDir, dir, 'package.json')))
 const ordered = [
   ...flagships.filter((dir) => dirs.includes(dir)),
