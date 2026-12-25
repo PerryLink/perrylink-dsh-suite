@@ -5,6 +5,12 @@ const repo = 'PerryLink/perrylink-dsh-suite'
 const repoUrl = `git+https://github.com/${repo}.git`
 const webUrl = `https://github.com/${repo}`
 const write = process.argv.includes('--write')
+const enginesArgIdx = process.argv.indexOf('--engines-dsh')
+const targetEnginesDsh = enginesArgIdx >= 0 ? process.argv[enginesArgIdx + 1] : null
+if (enginesArgIdx >= 0 && !targetEnginesDsh) {
+  console.error('error: --engines-dsh requires a SemVer range value (e.g. ">=0.3.0-rc.4 <0.5.0-0")')
+  process.exit(1)
+}
 const packagesDir = path.resolve(process.cwd(), 'packages')
 
 const dirs = fs.readdirSync(packagesDir)
@@ -24,6 +30,9 @@ for (const dir of dirs) {
   pkg.homepage = `${webUrl}/tree/main/packages/${dir}#readme`
   pkg.bugs = { url: `${webUrl}/issues` }
   pkg.author = 'PerryLink'
+  if (targetEnginesDsh) {
+    pkg.engines = { ...(pkg.engines && typeof pkg.engines === 'object' ? pkg.engines : {}), dsh: targetEnginesDsh }
+  }
   const after = `${JSON.stringify(pkg, null, 2)}\n`
   if (after !== before) {
     changed.push(dir)
