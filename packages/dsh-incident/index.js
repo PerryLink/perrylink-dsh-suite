@@ -7,7 +7,7 @@ import {
   summarizeIncidents,
   updateIncident,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-incident'
 export const inject = ['tools']
@@ -69,7 +69,8 @@ async function writeText(file, text) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'incident_open',
     description:
       'Open one incident in the local incident file. Returns the stored incident plus open and total counts. Severity accepts critical/high/medium/low and sev1-sev4 aliases.',
@@ -112,7 +113,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Open incident: ${args?.title ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'incident_update',
     description:
       'Update one incident by id: status, severity, root cause, timestamps, timeline entries, and actions. Timeline entries and actions are appended. Returns the updated incident and the changed field names.',
@@ -163,7 +164,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Update incident: ${args?.id ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'incident_report',
     description:
       'Render a Markdown incident report for one incident or for the whole incident file, including severity counts and MTTR. Optionally writes the Markdown to a file.',

@@ -5,7 +5,7 @@ import {
   normalizeStore,
   releaseHold,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-legal-hold'
 export const inject = ['tools']
@@ -25,7 +25,8 @@ async function loadStore(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'hold_create',
     description:
       'Create a legal hold for a matter with custodians, sources, and a start date, then append it to the local store. Returns the normalized hold and the total number of holds.',
@@ -78,7 +79,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'hold_check',
     description:
       'Check one hold, one hold by id, or every stored hold for missing custodians, sources, matter, and start date. Returns per-hold issues and an overall pass flag.',
@@ -128,7 +129,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'hold_release',
     description:
       'Release a stored legal hold with a release time and optional note. Releasing an already released hold is idempotent.',

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   CASES,
   listCases,
@@ -90,7 +91,8 @@ async function loadCases(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'injection_run',
     description:
       'Run prompt-injection test cases against text. Returns hits, misses, per-case advice, a 0–100 hit-percentage score, and the highest hit severity. Uses the 12 built-in cases unless casesPath is set; performs no network access.',
@@ -139,7 +141,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'injection_cases',
     description:
       'List prompt-injection test cases with id, name, severity, advice, and regex pattern. Returns the built-in 12 cases unless casesPath is set.',

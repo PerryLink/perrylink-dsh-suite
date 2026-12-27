@@ -48,3 +48,7 @@ This is a record-keeping aid, not legal advice and not an evidence-preservation 
 ```sh
 node --test test/*.test.js
 ```
+
+## DSH Compatibility
+
+- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).

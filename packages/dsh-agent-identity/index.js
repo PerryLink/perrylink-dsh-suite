@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { auditRecord, bind, check, listIdentities } from './lib/logic.js'
-import { appendJsonl, readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { appendJsonl, readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = '@perrylink/dsh-agent-identity'
 export const legacyAliases = ['dsh-agent-identity']
@@ -27,7 +27,8 @@ function displayIdentity(identity) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'identity_bind',
     description:
       'Bind or update one agent identity with scopes, allowed tools, and an optional expiry. Returns the stored identity and total agent count.',
@@ -79,7 +80,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'identity_check',
     description:
       'Check whether an agent may use a tool or scope now. Returns allow, deny, or expired with a reason, and appends the decision to the JSONL audit log.',
@@ -134,7 +135,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'identity_list',
     description: 'List registered agent identities with their scopes, tools, expiry, and expired flag.',
     parameters: {

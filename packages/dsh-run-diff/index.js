@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { diffRuns, parseTraceText } from './lib/logic.js'
-import { resolveMaybe } from './lib/util.js'
+import { resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-run-diff'
 export const inject = ['tools']
@@ -84,7 +84,8 @@ async function loadTrace(args, inlineKey, pathKey, fallback) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'diff_runs',
     description:
       'Compare two agent run traces from JSON/JSONL files or inline events. Returns steps, token, and duration deltas; tool calls added, removed, and changed; failure changes; and the largest changes.',

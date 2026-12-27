@@ -1,5 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 import { approvePermit, checkPermit } from './lib/logic.js'
 
 export const name = 'dsh-permit-to-work'
@@ -21,7 +21,8 @@ async function loadPermit(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'permit_check',
     description:
       'Check a permit-to-work record offline. Verifies required fields, built-in high-risk controls (hot work, confined space, working at height, electrical, excavation, lifting), required approvals, validity period, and expiry at a given time. Returns findings, missing controls/approvals, and a ready/pending/expired/blocked decision.',
@@ -76,7 +77,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'permit_approve',
     description:
       'Record one approval on a permit-to-work JSON file. Rejects duplicate, future-dated, expired, terminal, or control-blocked permits. Writes the updated permit to outPath, or back to permitPath when outPath is omitted, and returns the resulting check decision.',

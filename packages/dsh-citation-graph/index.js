@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { buildGraph, citationGaps } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-citation-graph'
 export const inject = ['tools']
@@ -30,7 +30,8 @@ const REF_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'citation_graph',
     description:
       'Build a directed citation network from reference ids. Returns nodes, edges, in/out degree maps, undirected components, missing ids, and summary counts.',
@@ -114,7 +115,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'citation_gaps',
     description:
       'Check a reference list for related-work gaps: required ids that are absent, dangling citations, isolated works, undated works, and year gaps.',

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   DEFAULT_STAGES,
   extractTimeline,
@@ -58,7 +59,8 @@ function bounds(events) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'timeline_extract',
     description:
       'Extract dated events from text and return them in chronological order. Recognises 2026-01-02, 2026年1月2日, Jan 2, 2026, and 2 January 2026. Event text is the remainder of the date line; a leading label before the date is used when nothing follows.',
@@ -91,7 +93,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Extract litigation timeline', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'timeline_gaps',
     description:
       'Check a timeline for the largest gap between consecutive events and for expected litigation stages that never appear. Accepts a timeline array, a { events } JSON file, or extracted text. Default stages: filing, service, answer, discovery, trial, judgment.',
@@ -144,7 +146,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Find litigation timeline gaps', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'timeline_export',
     description:
       'Export a timeline as a Markdown table or CSV. Returns the content, and writes it to outputPath when supplied. CSV cells beginning with a formula character are prefixed with an apostrophe.',

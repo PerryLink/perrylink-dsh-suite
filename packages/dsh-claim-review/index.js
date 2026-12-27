@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { checkClaim, summarizeClaims } from './lib/logic.js'
 
 export const name = 'dsh-claim-review'
@@ -21,7 +22,8 @@ async function readJson(file) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'claim_check',
     description:
       'Check one medical or insurance claim for required documents, amount bounds, date logic and diagnosis rules. Returns findings and a severity summary. Rules are optional plain JSON.',
@@ -78,7 +80,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: 'Review claim', kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'claim_summary',
     description:
       'Summarize a list of claims: count, total and average amount, amount by claim type, duplicate ids, missing documents/dates/diagnoses and the date range.',

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { failures, parseTraceText, summarize } from './lib/logic.js'
-import { clamp, resolveMaybe } from './lib/util.js'
+import { clamp, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-run-trace'
 export const inject = ['tools']
@@ -30,7 +30,8 @@ function limitOr(value, fallback, max) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'trace_summarize',
     description:
       'Summarize an agent run trace from a JSON/JSONL file or inline events. Returns event and tool-call counts, duration, token totals, failure count, status buckets, and the five slowest tools.',
@@ -107,7 +108,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'trace_failures',
     description:
       'List failed events from an agent run trace and classify each as timeout, permission, tool, model, context, or unknown. Returns per-category counts and the most recent failures.',

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { diffReplay, parseReplayText, planReplay } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-run-replay'
 export const inject = ['tools']
@@ -87,7 +87,8 @@ function stepSchema() {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'replay_plan',
     description:
       'Turn a run trace into replayable tool-call steps: tool name, argument summary and hash, and expected result/error hashes. Writes the plan to planPath unless dryRun is true.',
@@ -139,7 +140,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'replay_diff',
     description:
       'Compare a replay plan with actual tool calls. Returns missing steps, out-of-order steps, result-hash mismatches, and unexpected extra calls, with counts and an overall ok flag.',

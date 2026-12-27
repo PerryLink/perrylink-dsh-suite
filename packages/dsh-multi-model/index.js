@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { collectVote, summarizeVotes, tallyVotes } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-multi-model'
 export const inject = ['tools']
@@ -26,7 +26,8 @@ function findVote(votes, question) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'vote_collect',
     description:
       'Append one model answer to a question in .dsh-vote/votes.json. Normalizes confidence to 0..1 and weight to a non-negative number; blank answers are rejected. One vote bucket is kept per question.',
@@ -95,7 +96,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'vote_tally',
     description:
       'Tally stored votes with weight × confidence, cluster equivalent answers, and report the winner, agreement, disagreement, and dissent. Tallies one question when question is set, otherwise every stored question.',

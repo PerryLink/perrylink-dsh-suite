@@ -8,7 +8,7 @@ import {
   planWorkflow,
   validateWorkflow,
 } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-workflow-pack'
 export const inject = ['tools']
@@ -83,7 +83,8 @@ async function loadTemplateDirectory(dir) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'workflow_pack_list',
     description:
       'List workflow templates in the built-in pack or a custom directory, with step count and structural validity. Returns id, name, step count, and source path for each template.',
@@ -131,7 +132,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'workflow_plan',
     description:
       'Load a workflow template and return its topological plan: ordered layers of independent steps, total order, cycles, and blocked steps. Resolves a template id, a template path, or an inline template object.',
@@ -176,7 +177,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'workflow_validate',
     description:
       'Validate a workflow template for duplicate step ids, unknown dependencies, and dependency cycles. Returns a valid flag and one error object per problem.',

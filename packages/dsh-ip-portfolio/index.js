@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { addAsset, checkPortfolio, normalizePortfolio, reportPortfolio } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-ip-portfolio'
 export const inject = ['tools']
@@ -28,7 +28,8 @@ function asOfIso(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'ip_add',
     description:
       'Add one asset to a local IP portfolio JSON file. The asset type must be patent, trademark, or copyright; the id is generated when omitted and suffixed when duplicated. Returns the stored asset and the new total.',
@@ -91,7 +92,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'ip_check',
     description:
       'Check an IP portfolio for missing fields, invalid dates, date-order problems, expired assets, assets inside the renewal window, and missing renewal dates. Returns severity counts and a sorted finding list.',
@@ -145,7 +146,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Check IP portfolio', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'ip_report',
     description:
       'Render the IP portfolio as a Markdown or CSV report with status counts and findings. Optionally write the report to a file and return its path and size.',

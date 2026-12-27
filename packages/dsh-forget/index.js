@@ -7,7 +7,7 @@ import {
   parseRecordsText,
   planForget,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-forget'
 export const inject = ['tools']
@@ -59,7 +59,8 @@ function planItems(plan) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'forget_plan',
     description:
       'Plan a retention pass over records without changing anything. Applies ordered rules (type and olderThanDays) with delete, redact, or keep and returns per-record decisions plus counts.',
@@ -125,7 +126,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'forget_apply',
     description:
       'Apply a retention plan. Defaults to dryRun true; with dryRun false it writes the resulting records to outputPath and refuses to overwrite the source records file.',

@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { addEntry, exportMarkdown, queryEntries } from './lib/logic.js'
-import { appendJsonl, readJsonl, resolveMaybe } from './lib/util.js'
+import { appendJsonl, readJsonl, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-lab-notebook'
 export const inject = ['tools']
@@ -15,7 +15,8 @@ function notebookFile(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'lab_add',
     description:
       'Append one lab notebook entry with a generated id and ISO timestamp. Tags and attachments are normalized and de-duplicated; the title is required.',
@@ -76,7 +77,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Add lab entry: ${args?.title ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'lab_query',
     description:
       'Query notebook entries by tag, free text, and an inclusive ISO date range. Returns the newest matching entries up to a limit.',
@@ -116,7 +117,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Query lab notebook', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'lab_export',
     description:
       'Export the whole notebook as a chronological Markdown file and return its path, size, and content.',

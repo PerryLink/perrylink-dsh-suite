@@ -5,12 +5,7 @@ import {
   checkTool,
   normalizeRegistry,
 } from './lib/logic.js'
-import {
-  appendJsonl,
-  readJson,
-  resolveMaybe,
-  writeJson,
-} from './lib/util.js'
+import { appendJsonl, readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = '@perrylink/dsh-mcp-gateway'
 export const inject = ['tools']
@@ -55,7 +50,8 @@ function summarize(registry) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_registry',
     description:
       'List or update the local MCP server registry. Servers carry a name, transport, connection details, declared tools, allow/deny patterns, and a risk level.',
@@ -181,7 +177,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_check',
     description:
       'Check whether one MCP tool call is allowed, denied, or needs confirmation according to the registry, then append the decision to the JSONL audit log.',

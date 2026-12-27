@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { alertSummary, checkAlerts, normalizeRules } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-run-alert'
 export const inject = ['tools']
@@ -106,7 +106,8 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'alert_check',
     description:
       'Evaluate run-alert rules against current metrics. Returns triggered rules, every untriggered rule with its comparison or missing-data reason, invalid rules, and a summary. Does not call any alerting service.',
@@ -157,7 +158,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Check run alerts', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'alert_rules',
     description:
       'List or validate the run-alert rules file. Validation reports each invalid rule with its index and reason, plus whether the document is usable.',

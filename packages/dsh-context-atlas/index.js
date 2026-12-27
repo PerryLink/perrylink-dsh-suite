@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { atlas } from './lib/logic.js'
 
 export const name = 'dsh-context-atlas'
@@ -26,7 +27,8 @@ function topOf(value) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'context_atlas',
     description:
       'Map a transcript\'s context: estimated tokens by role and by markdown section, duplicate paragraphs, compaction events, and trimming recommendations.',

@@ -1,5 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 import { mapRecords, validateMapping } from './lib/logic.js'
 
 export const name = 'dsh-mes-connector'
@@ -22,7 +22,8 @@ async function loadRecords(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'mes_map',
     description:
       'Map flat JSON records through an offline MES/ERP field mapping. Applies direct, number, date, or uppercase transforms, returns mapped records plus row errors and mapping validation errors. Reads local JSON only; it does not connect to a live MES.',
@@ -93,7 +94,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'mes_validate',
     description:
       'Validate an MES/ERP field mapping offline. Reports missing or ill-typed field lists and rules, unknown transforms, undeclared source/target fields, duplicate targets, and unused fields. Does not read or write records.',

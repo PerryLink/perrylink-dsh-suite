@@ -6,12 +6,7 @@ import {
   normalizePolicy,
   summarizeAudit,
 } from './lib/logic.js'
-import {
-  appendJsonl,
-  readJson,
-  readJsonl,
-  resolveMaybe,
-} from './lib/util.js'
+import { appendJsonl, readJson, readJsonl, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-egress'
 export const inject = ['tools']
@@ -28,7 +23,8 @@ function auditFile(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'egress_check',
     description:
       'Evaluate one outbound URL against the workspace egress policy and append the decision to the audit log. Returns allow, deny, or ask with the matched rule ids.',
@@ -76,7 +72,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Check egress: ${args.url}`, kind: 'fetch', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'egress_audit',
     description:
       'Summarize the egress audit log: counts by action, top hosts, methods, and the most recent decisions.',

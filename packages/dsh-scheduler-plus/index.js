@@ -8,7 +8,7 @@ import {
   recordResult,
   summarizeJobs,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-scheduler-plus'
 export const inject = ['tools']
@@ -47,7 +47,8 @@ function jobSummary(job) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'job_add',
     description:
       'Add an interval job to the local ledger. Jobs can depend on other job ids; duplicates by id are rejected. This layers on the official schedule tool and does not replace it.',
@@ -89,7 +90,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Add job: ${args?.id ?? args?.command ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'job_list',
     description:
       'List jobs with due flags, dependency blockers, retry budget, and last-run state. Optionally filter by status.',
@@ -134,7 +135,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'List scheduled jobs', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'job_run',
     description:
       'Select due jobs (or one job by id) respecting dependencies, return their commands, and mark them running. Call again with id and result to record the outcome and schedule the next run.',

@@ -6,12 +6,7 @@ import {
   route,
   summarizeRecords,
 } from './lib/logic.js'
-import {
-  appendJsonl,
-  readJson,
-  readJsonl,
-  resolveMaybe,
-} from './lib/util.js'
+import { appendJsonl, readJson, readJsonl, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-cost-router'
 export const inject = ['tools']
@@ -32,7 +27,8 @@ async function loadPolicy(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'route_model',
     description:
       'Choose a model for one call from a price/quality policy and the remaining budget. Returns the chosen model, its estimated cost, a human-readable reason, and the other candidates with their costs. Does not call any model.',
@@ -94,7 +90,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'cost_record',
     description:
       'Append one model usage record to a JSONL cost log, pricing it from the policy when the model is known. Returns the recorded cost and the cumulative cost per model. Writes the log, never a model call.',

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   decide,
   enqueue,
@@ -48,7 +49,8 @@ function limitOf(value, fallback, max) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'review_enqueue',
     description:
       'Add one item to the local human-review queue and return its id, status, risk, assignee, and SLA deadline. Reusing an id replaces that item.',
@@ -115,7 +117,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'review_list',
     description:
       'List queued review items with filters, an overdue count, per-assignee grouping, and per-status totals.',
@@ -224,7 +226,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'review_decide',
     description:
       'Record an approve, reject, or defer decision on one review item and append the note to its comment history.',

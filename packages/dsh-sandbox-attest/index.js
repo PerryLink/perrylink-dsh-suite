@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   attest,
   drift,
@@ -78,7 +79,8 @@ const ATTESTATION_SCHEMA = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'sandbox_attest',
     description:
       'Build a normalized sandbox attestation from an inline config or config file. Returns the attestation, its canonical JSON, a sha256 digest, and validation warnings; optionally writes the result to outPath.',
@@ -154,7 +156,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'sandbox_drift',
     description:
       'Compare a baseline sandbox attestation with a current one and return the changed top-level fields, before/after values, and validation status.',

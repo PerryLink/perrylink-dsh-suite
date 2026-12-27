@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   issueLease,
   listLeases,
@@ -52,7 +53,8 @@ const LEASE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_broker_issue',
     description:
       'Record a short-lived MCP credential lease in the local lease ledger. Returns the lease and ledger total. This is bookkeeping only; no secret manager is contacted and no credential is created.',
@@ -110,7 +112,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_broker_revoke',
     description:
       'Revoke one lease in the local MCP lease ledger. Revoking an already revoked lease is reported as unchanged.',
@@ -161,7 +163,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_broker_list',
     description:
       'List MCP leases from the local ledger with effective status (active, revoked, or expired), optional server/status filters, and counts.',

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { checkPathway, variance } from './lib/logic.js'
 
 export const name = 'dsh-clinical-pathway'
@@ -33,7 +34,8 @@ async function loadActual(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'pathway_check',
     description:
       'Check a clinical pathway against the recorded events: completed, missing required, missing optional, unexpected steps, chronological order issues, late steps and completion rate.',
@@ -79,7 +81,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: 'Check clinical pathway', kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'pathway_variance',
     description:
       'Compare actual clinical-pathway days with expected days. Returns per-step deviations, delayed/early/on-time counts, unexplained variances with a reason placeholder, and totals.',

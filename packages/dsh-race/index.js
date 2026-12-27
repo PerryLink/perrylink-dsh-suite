@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { planRace, scoreRace, summarizeRace } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-race'
 export const inject = ['tools']
@@ -35,7 +35,8 @@ async function loadRace(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'race_plan',
     description:
       'Expand a multi-model race into concrete runs: one run per model × prompt, with per-run cost and the estimated total cost. Reads .dsh-race/races.json, an explicit path, or an inline race.',
@@ -85,7 +86,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'race_score',
     description:
       'Score model results against a weighted rubric and rank them. Missing rubric scores count as zero; ties break by lower model cost, then model name. Returns the ranking plus a summary with winner and score gap.',

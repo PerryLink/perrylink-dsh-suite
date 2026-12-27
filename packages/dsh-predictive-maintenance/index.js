@@ -1,5 +1,5 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 import { planMaintenance, scoreAsset } from './lib/logic.js'
 
 export const name = 'dsh-predictive-maintenance'
@@ -30,7 +30,8 @@ async function loadAssets(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'maintenance_score',
     description:
       'Score one asset from 0 to 100 for maintenance risk using runtime hours, cycles, temperature, vibration, and days since service. Returns the score, level, per-metric reasons, and missing metrics. Uses default or caller-supplied thresholds; it does not read sensors.',
@@ -84,7 +85,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'maintenance_plan',
     description:
       'Score and rank a list of assets into a maintenance plan for a day horizon. Returns due items with due bands, recommendations, and reasons, plus counts for deferred and monitor-only assets. Heuristic planning, not a live monitoring feed.',

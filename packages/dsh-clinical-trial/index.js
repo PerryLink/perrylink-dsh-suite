@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { checkTrial, summarizeTrial } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-clinical-trial'
 export const inject = ['tools']
@@ -39,7 +39,8 @@ const TRIAL_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'trial_check',
     description:
       'Pre-check a clinical trial document set (protocol, ICF, consent records, AE log, monitoring, deviations) for missing documents, incomplete items, invalid or future dates, date-order problems, and open deviations. This is a document checklist pre-check, not a GCP compliance conclusion.',
@@ -93,7 +94,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'trial_summary',
     description:
       'Summarize clinical trial document completeness: present and missing documents, completeness percentage, and severity counts. This is a document checklist pre-check, not a GCP compliance conclusion.',

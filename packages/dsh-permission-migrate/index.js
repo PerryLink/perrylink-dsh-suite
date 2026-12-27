@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   exportRules,
   migrateSettings,
@@ -87,7 +88,8 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'permission_migrate',
     description:
       'Convert a Claude Code settings permissions block (allow, deny, ask) into DSH-style rules {action, tool, pattern, raw}. Returns the rules, per-action counts, migration warnings, and a JSON or YAML rendering.',
@@ -155,7 +157,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'permission_validate',
     description:
       'Validate DSH-style permission rules for empty fields and conflicting or duplicate tool/pattern entries. Returns a validity flag and indexed error and warning issues.',

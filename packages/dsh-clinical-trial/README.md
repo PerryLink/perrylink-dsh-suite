@@ -52,3 +52,7 @@ node --test test/*.test.js
 ## Limitation
 
 **This is a document checklist pre-check, not a GCP compliance conclusion.** It does not read document contents, verify signatures or IRB/ethics approvals, assess protocol quality, or replace a monitor, auditor, or regulator. Paths are only checked for presence, never opened; a passing result only means the listed JSON metadata had no critical/high checklist findings.
+
+## DSH Compatibility
+
+- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).

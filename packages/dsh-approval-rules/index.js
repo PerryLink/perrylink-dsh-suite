@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { evaluateApproval, normalizeRules, validateRules } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-approval-rules'
 export const inject = ['tools']
@@ -19,7 +19,8 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'approval_evaluate',
     description:
       'Evaluate a tool request against declarative approval rules. Returns allow, ask, or deny with every matching rule and the winning reason. Deny beats ask, ask beats allow; no match returns ask.',
@@ -72,7 +73,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'approval_rules',
     description:
       'List and validate approval rules. Returns normalized rules and one error per missing/duplicate id, invalid action, risk, tool filter, or amount threshold. Use mode validate to return only the verdict and issues.',
