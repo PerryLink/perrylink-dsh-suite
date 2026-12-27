@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { anomalies, checkStatement, ratios } from './lib/logic.js'
 
 export const name = 'dsh-fin-statement'
@@ -29,7 +30,8 @@ async function loadStatement(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'statement_check',
     description:
       'Check financial-statement articulation: assets = liabilities + equity and netIncome = revenue - expenses, with a tolerance. Returns findings, totals, per-check details and anomalies.',
@@ -87,7 +89,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: 'Check financial statement', kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'statement_ratios',
     description:
       'Compute debt ratio (liabilities/assets), net margin (net income/revenue) and expense ratio (expenses/revenue) from a financial statement. Zero denominators return null.',

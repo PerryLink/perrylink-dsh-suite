@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { assessPrivacy, checklist } from './lib/logic.js'
 
 export const name = 'dsh-privacy'
@@ -25,7 +26,8 @@ async function loadInput(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'privacy_assess',
     description:
       'Assess a personal-data processing plan against PIPL/GDPR screening controls. Takes data types, purpose, retention days, cross-border transfer, consent, and third parties; returns high/medium/low findings, missing controls, recommendations, and a 0-100 score. This is a review aid, not a legal opinion.',
@@ -90,7 +92,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Assess privacy impact', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'privacy_checklist',
     description:
       'Return the eight-item PIPL/GDPR privacy control checklist, with the evidence to request and the legal anchor for each item.',

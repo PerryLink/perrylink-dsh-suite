@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   DEFAULT_RULES,
   normalizeRules,
@@ -110,7 +111,8 @@ async function inputText(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'data_scan',
     description:
       'Scan text for phone numbers, emails, ID cards, bank cards, and API keys using a local regex rule set. Returns typed findings with character offsets, severity counts, and the highest severity.',
@@ -161,7 +163,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'data_redact',
     description:
       'Redact phone numbers, emails, ID cards, bank cards, and API keys from text, replacing each match with [REDACTED:TYPE]. Returns the redacted text, replacement count, and severity summary. Performs no network access.',

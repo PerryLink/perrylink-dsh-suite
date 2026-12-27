@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { reconcile, toCsv } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-tax-reconcile'
 export const inject = ['tools']
@@ -23,7 +23,8 @@ async function loadRecords(args, inlineKey, pathKey, defaultPath, rootKey) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'tax_reconcile',
     description:
       'Reconcile invoices, tax filings, and the ledger by invoice number. Returns matched rows, records missing on each side, amount and tax differences, a summary, and optional CSV.',

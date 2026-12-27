@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { gradeSubmission, validateRubric } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-grading'
 export const inject = ['tools']
@@ -37,7 +37,8 @@ async function loadScores(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'grade_submission',
     description:
       'Grade one submission against a rubric. With scores (id→score map or an array of { id, score, comment }), returns clamped weighted totals, percentage, level, pending criteria, and feedback. Without scores, returns a pending scoring sheet.',
@@ -115,7 +116,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'grade_rubric',
     description:
       'Validate a grading rubric and list its criteria with normalized weights and maximum scores. Returns errors for missing ids, duplicates, or non-positive weights/maxScore.',

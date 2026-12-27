@@ -1,44 +1,58 @@
-# PerryLink DSH Suite
+# @perrylink/dsh-suite
 
-**59 Host-only plugins for DeepSeek Harness.** Local-first, Apache-2.0, no build step. Independent community project — **not affiliated with DeepSeek**.
+[![npm version](https://img.shields.io/npm/v/@perrylink/dsh-suite?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/@perrylink/dsh-suite)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/perrylink-dsh-suite?metric=downloads)](https://dshfind.com/plugins/PerryLink/perrylink-dsh-suite?ref=badge)
 
-[![ci](https://github.com/PerryLink/perrylink-dsh-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/PerryLink/perrylink-dsh-suite/actions/workflows/ci.yml)
+[简体中文](README.md) · [English](README-en.md)
 
-| Check | Result |
-|---|---|
-| Packages | **59** |
-| Tools | **129** |
-| Tests | **598 / 598** |
-| Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |
+**PerryLink DSH suite: 59 Host-only DeepSeek Harness plugins (batches 1-4).**
 
-## Start here
+<!-- automd:compat -->
+> 兼容性：DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 协议 `Apache-2.0`
+<!-- /automd:compat -->
 
-Add the suite index in DSH:
+> 社区插件，由 PerryLink 维护（与 DeepSeek 官方无关）。完整英文技术文档见 [README-en.md](README-en.md)。
 
-1. **Plugins → Experimental plugins → Custom plugin indexes**
-2. **Add index source**:
-   `https://raw.githubusercontent.com/PerryLink/perrylink-dsh-suite/main/index.json`
-3. Open **Discover**, pick a plugin, and confirm its source.
+## 快速上手
 
-The index lists all 59 plugins as git sources pinned to a commit, so you can install before npm publishing. Alternatively, install one package from a checkout:
+1. 在 DSH profile 中安装插件：
 
-```sh
-dsh plugin --profile <profile> add ./packages/dsh-egress
+```bash
+dsh plugin --profile <name> add @perrylink/dsh-suite
 ```
 
-## What is here
+2. 确认插件已挂载：
 
-Each package is a Host-only bundle: `index.js` registers tools with `defineTool`, `lib/logic.js` is pure and testable, and `cordis.patch.yml` inserts the plugin row. No package needs a build step or a runtime dependency beyond packages shipped with DSH.
+```bash
+# macOS / Linux
+dsh --profile <name> --dump-config | grep -A4 '@perrylink/dsh-suite'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String '@perrylink/dsh-suite' -Context 0,4
+```
 
-### Batch 1 — trust, ops, release
+3. 卸载命令：
 
-| Package | Tools | Tests |
-|---|---|---:|
+```bash
+dsh plugin --profile <name> remove @perrylink/dsh-suite
+```
+
+### 装完后第一句试试
+
+> 使用 @perrylink/dsh-suite 对当前工作区执行一次快速检查并输出结构化摘要。
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
+## 命令与工具
+
+| 工具名 | 权限/风险 | 用途 |
+| --- | --- | --- |
 | `dsh-egress` | `egress_check`, `egress_audit` | 7 |
 | `dsh-check-engine` | `check_run`, `check_packs` | 8 |
 | `dsh-run-trace` | `trace_summarize`, `trace_failures` | 8 |
 | `dsh-compliance-evidence` | `evidence_collect`, `evidence_gaps` | 8 |
-| `@perrylink/dsh-agent-identity` | `identity_bind`, `identity_check`, `identity_list` | 8 |
 | `dsh-review-inbox` | `review_enqueue`, `review_list`, `review_decide` | 8 |
 | `dsh-audit-stream` | `audit_append`, `audit_tail`, `audit_export` | 9 |
 | `dsh-context-atlas` | `context_atlas` | 8 |
@@ -46,13 +60,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-grant-check` | `grant_check` | 8 |
 | `dsh-contract-obligation` | `obligation_extract`, `obligation_ledger` | 8 |
 | `dsh-tax-reconcile` | `tax_reconcile` | 8 |
-| `@perrylink/dsh-mcp-gateway` | `mcp_registry`, `mcp_check` | 11 |
 | `dsh-certify` | `certify_plugin` | 8 |
-
-### Batch 2 — security, platform, vertical
-
-| Package | Tools | Tests |
-|---|---|---:|
 | `dsh-run-diff` | `diff_runs` | 9 |
 | `dsh-incident` | `incident_open`, `incident_update`, `incident_report` | 12 |
 | `dsh-run-alert` | `alert_check`, `alert_rules` | 10 |
@@ -68,11 +76,6 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-8d` | `eightd_check`, `eightd_template` | 9 |
 | `dsh-sanctions` | `sanctions_screen`, `sanctions_list` | 11 |
 | `dsh-litigation-timeline` | `timeline_extract`, `timeline_gaps`, `timeline_export` | 11 |
-
-### Batch 3 — data, audit, regulated work
-
-| Package | Tools | Tests |
-|---|---|---:|
 | `dsh-data-contract` | `contract_validate`, `contract_diff` | 10 |
 | `dsh-etl` | `etl_plan`, `etl_run`, `etl_lineage` | 11 |
 | `dsh-entity` | `entity_resolve`, `entity_merge` | 11 |
@@ -88,11 +91,6 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-mes-connector` | `mes_map`, `mes_validate` | 9 |
 | `dsh-predictive-maintenance` | `maintenance_score`, `maintenance_plan` | 8 |
 | `dsh-permit-to-work` | `permit_check`, `permit_approve` | 10 |
-
-### Batch 4 — workflows, security, migration, vertical
-
-| Package | Tools | Tests |
-|---|---|---:|
 | `dsh-workflow-pack` | `workflow_pack_list`, `workflow_plan`, `workflow_validate` | 12 |
 | `dsh-approval-rules` | `approval_evaluate`, `approval_rules` | 11 |
 | `dsh-race` | `race_plan`, `race_score` | 11 |
@@ -109,30 +107,17 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-clinical-trial` | `trial_check`, `trial_summary` | 10 |
 | `dsh-grading` | `grade_submission`, `grade_rubric` | 12 |
 
-## Verify
+## 安全边界与兼容性
 
-```sh
-npm ci --ignore-scripts
-npm run check
-npm test
-npm run index
-DSH_TOOLS_ENTRY=/path/to/@deepseek-ai/dsh-tools npm run smoke
+- **声明权限**：`tools:register`
+- **本地优先与零遥测**：插件在本地 DeepSeek Harness 运行时执行，不向 PerryLink 发送任何遥测数据。
+- **兼容性**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`、Node.js `>=24.9.0 <25`。
+
+## 开发与许可证
+
+```bash
+pnpm install
+pnpm test
 ```
 
-`npm run check` validates package manifests, tool names, metadata, and the 59-entry index. `npm run smoke` is optional outside a DSH checkout; it compiles every tool with the real `defineTool`. CI runs check, test on Node 22/24, and `npm pack --workspaces --dry-run`.
-
-## Install one package
-
-```sh
-dsh plugin --profile <profile> add ./packages/dsh-egress
-```
-
-Or use **Plugins → Add plugin** and select the package directory.
-
-## Publish
-
-See [`PUBLISH.md`](PUBLISH.md) and [`RELEASES.md`](RELEASES.md). Publishing is tag-driven (`v0.1.0` for the whole suite, `dsh-egress@0.1.0` for one package) and uses npm OIDC trusted publishing. The first publish of each package needs a one-time bootstrap because npm cannot configure a trusted publisher for a package that does not exist yet.
-
-## License
-
-Apache-2.0. See [`LICENSE`](LICENSE).
+基于 Apache-2.0 许可证发布。

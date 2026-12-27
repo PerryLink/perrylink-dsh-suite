@@ -37,7 +37,14 @@ for (const entry of entries.filter((item) => item.isDirectory())) {
       continue
     }
     const registered = []
+    const controller = new AbortController()
     const ctx = {
+      name: entry.name,
+      fiber: { signal: controller.signal },
+      effect(fn) {
+        const dispose = fn()
+        return typeof dispose === 'function' ? dispose : () => {}
+      },
       tools: {
         register(definition) {
           registered.push(definition)
@@ -55,6 +62,7 @@ for (const entry of entries.filter((item) => item.isDirectory())) {
         if (!tool[field]) errors.push(`${entry.name}/${tool.name ?? '?'}: missing ${field}`)
       }
       if (typeof tool.execute !== 'function') errors.push(`${entry.name}/${tool.name}: execute is not a function`)
+      if (typeof tool.isConcurrencySafe !== 'function') errors.push(`${entry.name}/${tool.name}: isConcurrencySafe missing`)
       if (!tool.output?.schema) errors.push(`${entry.name}/${tool.name}: output.schema missing`)
       if (typeof tool.output?.render !== 'function') errors.push(`${entry.name}/${tool.name}: output.render missing`)
       if (!String(tool.name).match(/^[a-z][a-z0-9_]+$/)) errors.push(`${entry.name}: invalid tool name ${tool.name}`)

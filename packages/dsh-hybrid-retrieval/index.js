@@ -6,7 +6,7 @@ import {
   parseDocsText,
   queryIndex,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-hybrid-retrieval'
 export const inject = ['tools']
@@ -55,7 +55,8 @@ function resultItem(hit, withExplanation) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'retrieval_index',
     description:
       'Build and persist a BM25-ish keyword index from documents ({ id, title, text, tags }). Returns the index path and document, term, and skip counts.',
@@ -103,7 +104,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'retrieval_query',
     description:
       'Query a persisted retrieval index, or build one in memory from docsPath. Ranks by BM25-ish keyword score, filters by tags, and can include a per-result explanation.',

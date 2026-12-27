@@ -8,7 +8,7 @@ import {
   normalizeControls,
   toMarkdown,
 } from './lib/logic.js'
-import { readJson, readJsonl, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, readJsonl, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-compliance-evidence'
 export const inject = ['tools']
@@ -61,7 +61,8 @@ function gapOutput(report) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'evidence_collect',
     description:
       'Scan a directory of JSONL audit records, map each record to SOC 2, ISO 27001, or MLPS controls, and return an evidence pack with per-item SHA-256, a pack digest, gaps, and Markdown. Optionally writes the pack as JSON.',
@@ -135,7 +136,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'evidence_gaps',
     description:
       'Read a previously generated evidence pack JSON and report which controls are missing or only partially covered. Uses the pack controls unless controlsPath is given.',

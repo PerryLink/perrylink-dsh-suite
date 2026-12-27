@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { checkWorkpaper, createWorkpaper, exportWorkpaper } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-audit-workpaper'
 export const inject = ['tools']
@@ -29,7 +29,8 @@ function safeName(value) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'workpaper_create',
     description:
       'Create or replace an audit workpaper with accounts, samples, evidence, and conclusions. An id and creation timestamp are generated when absent.',
@@ -87,7 +88,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Create workpaper: ${args?.period ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'workpaper_check',
     description:
       'Check a stored workpaper for completeness, broken cross-references, duplicate ids, and sample coverage. Returns issues with severity and a coverage summary.',
@@ -124,7 +125,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Check workpaper: ${args?.id ?? ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'workpaper_export',
     description:
       'Export a workpaper as Markdown (all sections) or CSV (account coverage table), write it to disk, and return the content.',

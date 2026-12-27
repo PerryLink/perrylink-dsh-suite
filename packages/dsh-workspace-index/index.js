@@ -4,7 +4,7 @@ import {
   queryIndex,
   summarizeIndex,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-workspace-index'
 export const inject = ['tools']
@@ -43,7 +43,8 @@ async function loadIndex(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'index_build',
     description:
       'Build a workspace text index from a caller-supplied file array and write it to a JSON file. Returns the file count, total size, extension summary, and Markdown overview.',
@@ -101,7 +102,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'index_query',
     description:
       'Query a saved or inline workspace index by text, tag, and extension. Returns ranked matches with a short excerpt and the total before the limit.',

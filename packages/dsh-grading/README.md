@@ -52,3 +52,7 @@ node --test test/*.test.js
 ## Limitation
 
 This is a rubric calculator, not an examiner. Every score is supplied by a human; the plugin does not read or judge the submission text, detect plagiarism, or guarantee fairness. Rubric quality and score validity remain the reviewer's responsibility. Deterministic output depends on explicit rubric weights and scores.
+
+## DSH Compatibility
+
+- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).

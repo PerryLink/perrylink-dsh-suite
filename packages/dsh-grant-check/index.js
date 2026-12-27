@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { checkGrant, normalizeChecklist } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-grant-check'
 export const inject = ['tools']
@@ -33,7 +33,8 @@ async function loadChecklist(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'grant_check',
     description:
       'Check a grant application against a declarative checklist. Built-in checklist: nsfc (8 items: rationale, research content, research basis, budget, ethics, timeline, references, signatures). Returns findings and a pass/fail/skip summary. Section and regex rules read the text; sum rules read a structured budget object.',

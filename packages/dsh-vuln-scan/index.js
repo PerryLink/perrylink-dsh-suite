@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   normalizeAdvisories,
   scanDependencies,
@@ -65,7 +66,8 @@ async function loadDeps(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'vuln_scan',
     description:
       'Scan a dependency list against a local advisory database. Returns vulnerable findings with severity, the highest severity, and the packages with the most advisories. Performs no network access.',
@@ -157,7 +159,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'vuln_db',
     description:
       'List advisories from the local advisory database, optionally filtered by package name. Returns advisory id, package, affected range, severity, title, and url.',

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   normalizeList,
   parseNamesText,
@@ -44,7 +45,8 @@ async function loadNames(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'sanctions_screen',
     description:
       'Screen names against a local sanctions-style list. Normalises case, spaces, punctuation, and diacritics, then compares token sets; returns each hit with a 0–100 score, match type, matched alias, list, and country, plus unmatched names and a summary. Every hit is for human review, not a legal determination.',
@@ -108,7 +110,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'sanctions_list',
     description:
       'Summarize a local sanctions-style list: total entries, aliases, lists, countries, malformed entries, and a bounded entry sample. Reads only the local JSON file.',

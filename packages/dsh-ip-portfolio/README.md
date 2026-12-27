@@ -54,3 +54,7 @@ node --test test/*.test.js
 ## Limitation
 
 This is a portfolio register and reminder aid, not legal advice. It does not search registries, verify ownership, or file renewals. Statuses and dates are only as good as the JSON you provide; confirm every deadline with the relevant patent, trademark, or copyright office.
+
+## DSH Compatibility
+
+- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).

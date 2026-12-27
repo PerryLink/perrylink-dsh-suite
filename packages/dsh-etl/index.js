@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { lineage, planPipeline, runPipeline } from './lib/logic.js'
-import { appendJsonl, nowIso, readJson, resolveMaybe, sha256 } from './lib/util.js'
+import { appendJsonl, nowIso, readJson, resolveMaybe, sha256, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-etl'
 export const inject = ['tools']
@@ -80,7 +80,8 @@ const PLAN_OUTPUT = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'etl_plan',
     description:
       'Topologically order an ETL pipeline, detect cycles, duplicate ids, invalid step types, and missing dependencies. Returns the runnable order and structural problems.',
@@ -99,7 +100,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'etl_run',
     description:
       'Walk a planned ETL pipeline and record a status per step, appending one run entry to the JSONL ledger. Returns run id, order, per-step status, and a summary.',
@@ -177,7 +178,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'etl_lineage',
     description:
       'Return ETL lineage as pipeline nodes plus dependency edges and inferred output-to-input data edges, with edge counts.',

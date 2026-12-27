@@ -5,7 +5,7 @@ import {
   importPlan,
   validateProfile,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-profile-migrate'
 export const inject = ['tools']
@@ -35,7 +35,8 @@ function planOutput(plan) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'profile_export',
     description:
       'Normalize a profile plugin set into the portable export shape {version, plugins, settings}, validate it, and optionally write it to a JSON file. Returns the normalized profile and a short summary.',
@@ -86,7 +87,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Export profile', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'profile_import',
     description:
       'Diff an exported profile against a current profile and return added, removed, changed, conflict, and unchanged entries. Writes the merged profile to currentPath only when dryRun is false; conflicts are kept at the current version.',
@@ -152,7 +153,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'profile_check',
     description:
       'Validate a profile against the portable export format and return structured errors without modifying anything.',

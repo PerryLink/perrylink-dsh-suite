@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { certify } from './lib/logic.js'
-import { resolveMaybe } from './lib/util.js'
+import { resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-certify'
 export const inject = ['tools']
@@ -59,7 +59,8 @@ async function detectFiles(dir, entries) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'certify_plugin',
     description:
       'Score a plugin directory for packaging completeness. Checks package.json, README, LICENSE, tests, icon, locale resources, and cordis.patch.yml; returns a 0-100 score, grade, per-check detail, and findings.',

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { listPacks, normalizePack, runPack, toSarif } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-check-engine'
 export const inject = ['tools']
@@ -35,7 +35,8 @@ async function inputData(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'check_run',
     description:
       'Run a declarative rule pack against text or a JSON object. Returns findings, severity counts, and optional SARIF 2.1.0. Built-in packs: tender, ehs.',
@@ -102,7 +103,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Run check pack: ${args.packId ?? 'tender'}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'check_packs',
     description: 'List the built-in check packs and any JSON packs in a directory.',
     parameters: {

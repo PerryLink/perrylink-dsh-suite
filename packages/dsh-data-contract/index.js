@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { diffContracts, validateContract } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-data-contract'
 export const inject = ['tools']
@@ -38,7 +38,8 @@ const INLINE_JSON = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'contract_validate',
     description:
       'Validate a JSON object, an array of objects, or a JSON file against a field contract. Returns findings with field names, record indexes, and a category summary.',
@@ -112,7 +113,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'contract_diff',
     description:
       'Compare two field contracts and return added, removed, and changed fields with the normalized values before and after.',

@@ -1,6 +1,6 @@
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { mergeEntities, resolveEntities } from './lib/logic.js'
-import { readJson, resolveMaybe } from './lib/util.js'
+import { readJson, resolveMaybe, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-entity'
 export const inject = ['tools']
@@ -41,7 +41,8 @@ const RECORD_SOURCE_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'entity_resolve',
     description:
       'Normalize records and cluster likely duplicates using token/Jaccard similarity plus exact email, phone, and name signals. Returns clusters, matched links, and a summary.',
@@ -121,7 +122,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'entity_merge',
     description:
       'Merge each entity cluster into one canonical record with merged field values, record ids, and per-field aliases. Returns unmatched ids and a summary.',

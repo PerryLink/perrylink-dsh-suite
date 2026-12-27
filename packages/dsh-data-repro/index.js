@@ -8,7 +8,7 @@ import {
   normalizeManifest,
   toMarkdown,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, toPosix, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, toPosix, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-data-repro'
 export const inject = ['tools']
@@ -85,7 +85,8 @@ function explicitFiles(args, root) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'repro_pack',
     description:
       'Create a reproducibility manifest for a directory or an explicit file list. Records sorted relative paths with SHA-256, environment values, and commands, then writes the JSON manifest.',
@@ -168,7 +169,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: `Pack reproducibility manifest${args?.dir ? `: ${args.dir}` : ''}`, kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'repro_check',
     description:
       'Compare a stored or inline reproducibility manifest against the current files in a directory. Returns missing, changed, and extra paths plus a strict ok flag.',

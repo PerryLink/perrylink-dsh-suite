@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { scanFraud, validateRules } from './lib/logic.js'
 
 export const name = 'dsh-fraud'
@@ -61,7 +62,8 @@ const RULES_SCHEMA = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'fraud_scan',
     description:
       'Scan transactions for duplicate invoices, rounded amounts, weekend/holiday dates, split payments, vendor-employee name matches and over-threshold amounts. Returns findings, a 0-100 risk score and a summary.',
@@ -127,7 +129,7 @@ export function apply(ctx) {
     presentCall: (args) => ({ card: 'generic', title: 'Scan transactions for fraud', kind: 'other', rawInput: args }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'fraud_rules',
     description:
       'List the effective fraud rules (inline, file, or the default .dsh-fraud/rules.json) or validate a rules object and return errors and warnings.',

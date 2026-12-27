@@ -64,7 +64,7 @@ markdown += '| Check | Result |\n|---|---|\n'
 markdown += `| Packages | **${packageCount}** |\n`
 markdown += `| Tools | **${totalTools}** |\n`
 markdown += `| Tests | **${totalTests} / ${totalTests}** |\n`
-markdown += '| Host | DSH `>=0.2.3-0 <0.3.0`, Node `^22.19.0 || >=24.0.0` |\n\n'
+markdown += '| Host | DSH `>=0.3.0-rc.4 <0.5.0-0` (verified for `0.4.0-rc.1`), Node `^22.19.0 || >=24.0.0` |\n\n'
 markdown += '## What is here\n\n'
 markdown += 'Each package is a Host-only bundle: `index.js` registers tools with `defineTool`, `lib/logic.js` is pure and testable, and `cordis.patch.yml` inserts the plugin row. No package needs a build step or a runtime dependency beyond packages shipped with DSH.\n\n'
 

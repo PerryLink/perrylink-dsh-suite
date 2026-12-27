@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   checkMcpTool,
   normalizePolicy,
@@ -54,7 +55,8 @@ const RULE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_policy_check',
     description:
       'Evaluate one MCP server/tool pair against the local policy. Returns allow, ask, or deny with all matching rules and the winning reason; unmatched calls use the policy default (ask unless configured otherwise).',
@@ -110,7 +112,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'mcp_policy_rules',
     description:
       'List the rules in the local MCP tool policy with counts, or validate the policy file for bad actions, missing servers, duplicate ids, and invalid defaults.',

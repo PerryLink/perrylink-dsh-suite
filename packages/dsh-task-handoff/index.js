@@ -5,7 +5,7 @@ import {
   listHandoffs,
   normalizeStore,
 } from './lib/logic.js'
-import { readJson, resolveMaybe, writeJson } from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-task-handoff'
 export const inject = ['tools']
@@ -25,7 +25,8 @@ async function loadStore(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'handoff_create',
     description:
       'Create one structured task handoff and append it to the local store. Returns the normalized handoff, including its id, status, and total stored handoffs.',
@@ -88,7 +89,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'handoff_accept',
     description:
       'Mark a stored handoff accepted and record the acceptance time and acceptor. Re-accepting is idempotent.',
@@ -131,7 +132,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'handoff_list',
     description:
       'List stored handoffs, newest first, with optional status, sender, recipient, and text filters.',

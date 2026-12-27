@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   append,
   tail,
@@ -67,7 +68,8 @@ function auditSummary(chain, extra = {}) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'audit_append',
     description:
       'Append one event to the hash-chained JSONL audit stream and return its sequence, hash, chain validity, record count, and last hash.',
@@ -128,7 +130,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'audit_tail',
     description:
       'Read the most recent audit records with chain validity, record count, last hash, and any broken links.',
@@ -166,7 +168,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Tail audit stream', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'audit_export',
     description:
       'Export the audit stream as JSONL or simple CEF, with chain validity, record count, and last hash.',

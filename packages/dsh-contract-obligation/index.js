@@ -6,11 +6,7 @@ import {
   ledgerDue,
   normalizeLedger,
 } from './lib/logic.js'
-import {
-  readJson,
-  resolveMaybe,
-  writeJson,
-} from './lib/util.js'
+import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-contract-obligation'
 export const inject = ['tools']
@@ -32,7 +28,8 @@ async function loadLedger(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'obligation_extract',
     description:
       'Extract contract obligation clauses that contain 应/须/负责, shall/must, a relative deadline (within N days, N日内), or a date. Returns each clause with the responsible party, deadline, and line number. Read-only.',
@@ -71,7 +68,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'obligation_ledger',
     description:
       'Maintain a JSON obligation ledger. action=add appends extracted or supplied obligations (deduplicated, with due dates); action=list returns all items; action=due returns open items due within N days, including overdue ones. add writes the ledger file; list and due only read it.',

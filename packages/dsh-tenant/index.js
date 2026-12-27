@@ -7,13 +7,7 @@ import {
   normalizeRegistry,
   usageSummary,
 } from './lib/logic.js'
-import {
-  appendJsonl,
-  readJson,
-  readJsonl,
-  resolveMaybe,
-  writeJson,
-} from './lib/util.js'
+import { appendJsonl, readJson, readJsonl, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
 export const name = 'dsh-tenant'
 export const inject = ['tools']
@@ -40,7 +34,8 @@ function tokenCount(value) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'tenant_bind',
     description:
       'Bind one agent to a tenant from the tenant registry and persist the binding. Returns ok, the tenant agent count, and a reason; denied binds are audited but leave the registry unchanged.',
@@ -109,7 +104,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'tenant_check',
     description:
       'Check whether an agent may use a resource under a tenant. Returns allow or deny with a machine-readable code and reason; the decision is appended to the audit log unless dryRun is true.',
@@ -182,7 +177,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'tenant_list',
     description:
       'List tenants with their plan, workspace root, limits, and bound agent count, plus usage aggregated from the tenant audit log (checks, allow/deny, tokens, and daily-token percentage).',

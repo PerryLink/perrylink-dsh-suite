@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import {
   generateSbom,
   verifySbom,
@@ -81,7 +82,8 @@ const ISSUE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'sbom_generate',
     description:
       'Generate a deterministic file-level SBOM for a plugin directory: one sha256 component per file plus metadata, declared dependencies, and a root hash. Optionally writes the SBOM to outPath.',
@@ -134,7 +136,7 @@ export function apply(ctx) {
     }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'sbom_verify',
     description:
       'Verify a plugin directory against an SBOM. Returns missing files, hash changes with expected/actual values, extra files, and a pass/fail result.',

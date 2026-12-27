@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { registerSuiteTool } from './lib/util.js'
 import { checkEightD, stepGuide, template } from './lib/logic.js'
 
 export const name = 'dsh-8d'
@@ -29,7 +30,8 @@ async function loadInput(args) {
 }
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx?.fiber?.signal?.aborted) return
+  registerSuiteTool(ctx, defineTool({
     name: 'eightd_check',
     description:
       'Check an 8D/CAPA report for all eight disciplines and their key elements. Accepts an object with d1–d8, a JSON file path, or plain text with D1–D8 headings; returns per-step status, findings, and a 0–100 completeness score. Findings are prompts for human review, not a quality verdict.',
@@ -81,7 +83,7 @@ export function apply(ctx) {
     presentCall: () => ({ card: 'generic', title: 'Check 8D / CAPA report', kind: 'other' }),
   }))
 
-  ctx.tools.register(defineTool({
+  registerSuiteTool(ctx, defineTool({
     name: 'eightd_template',
     description:
       'Return a Markdown 8D/CAPA report template with prompts for every discipline, plus the key-element guide used by eightd_check.',
