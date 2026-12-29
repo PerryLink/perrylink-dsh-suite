@@ -22,7 +22,7 @@ const batches = {
     'dsh-mes-connector', 'dsh-predictive-maintenance', 'dsh-permit-to-work',
   ],
   'Batch 4 — workflows, security, migration, vertical': [
-    'dsh-workflow-pack', 'dsh-approval-rules', 'dsh-race', 'dsh-multi-model',
+    'dsh-workflow-pack', 'dsh-approval-rules', 'dsh-race', 'dsh-llm-jury',
     'dsh-sandbox-attest', 'dsh-mcp-broker', 'dsh-mcp-tool-policy', 'dsh-plugin-sbom',
     'dsh-profile-migrate', 'dsh-task-handoff', 'dsh-workspace-index', 'dsh-legal-hold',
     'dsh-ip-portfolio', 'dsh-clinical-trial', 'dsh-grading',

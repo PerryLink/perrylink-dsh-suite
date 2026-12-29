@@ -1,5 +1,5 @@
 {
-  "name": "dsh-multi-model",
+  "name": "dsh-llm-jury",
   "version": "0.1.1",
   "description": "Collect weighted multi-model answers, tally consensus with confidence, and surface disagreement for DeepSeek Harness.",
   "type": "module",
@@ -42,9 +42,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
-    "directory": "packages/dsh-multi-model"
+    "directory": "packages/dsh-llm-jury"
   },
-  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-multi-model#readme",
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-llm-jury#readme",
   "bugs": {
     "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
   },

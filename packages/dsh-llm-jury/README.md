@@ -1,4 +1,4 @@
-# dsh-multi-model
+# dsh-llm-jury
 
 Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
 
@@ -41,7 +41,7 @@ Writes `.dsh-vote/votes.json` (atomic replace) by default. `vote_collect` create
 Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
 
 ```sh
-dsh plugin --profile <name> add ./dsh-multi-model
+dsh plugin --profile <name> add ./dsh-llm-jury
 ```
 
 ## Limitation

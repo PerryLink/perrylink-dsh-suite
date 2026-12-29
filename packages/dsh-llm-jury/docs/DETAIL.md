@@ -1,6 +1,6 @@
 # Multi-model vote — detail
 
-`dsh-multi-model` records answers from several models, clusters equivalent answers, and scores the result by effective weight.
+`dsh-llm-jury` records answers from several models, clusters equivalent answers, and scores the result by effective weight.
 
 ## Implemented
 

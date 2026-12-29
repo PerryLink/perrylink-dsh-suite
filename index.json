@@ -1396,15 +1396,15 @@
       ]
     },
     {
-      "name": "dsh-multi-model",
+      "name": "dsh-llm-jury",
       "title": "Multi-model vote",
       "description": "Collect weighted model answers, tally consensus, and surface disagreement.",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNdWx0aS1tb2RlbCB2b3RlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyMCIvPgogIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iMzAiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjE4IiB5PSIzMiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjE0IiByeD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTMgMThoOE0xMyAyMmgxNE0yMyAzOGg4TTIzIDQyaDE0IiBzdHJva2U9IiNlMmU4ZjAiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNDQgNDJsNCA0IDgtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
       "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-multi-model#readme",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-llm-jury#readme",
       "repository": {
         "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-multi-model"
+        "directory": "packages/dsh-llm-jury"
       },
       "metadata": {
         "keywords": [
@@ -1423,7 +1423,7 @@
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
             "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-multi-model"
+            "path": "packages/dsh-llm-jury"
           },
           "engines": {
             "dsh": ">=0.2.3-0 <0.3.0"

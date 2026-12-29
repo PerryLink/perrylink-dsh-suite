@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-llm-jury
+      name: dsh-llm-jury
+      config: {}
