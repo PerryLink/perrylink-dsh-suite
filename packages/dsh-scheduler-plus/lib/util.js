@@ -116,7 +116,7 @@ export function registerSuiteTool(ctx, tool, pluginName) {
       return baseExecute.call(this, args, nextExec)
     },
   }
-  const label = `${pluginName ?? ctx?.name ?? 'dsh-suite'}: ${tool.name} tool`
+  const label = `${pluginName ?? ctx?.name ?? 'perrylink-dsh-suite'}: ${tool.name} tool`
   if (typeof ctx?.effect === 'function') {
     return ctx.effect(() => ctx.tools.register(wrapped), label)
   }

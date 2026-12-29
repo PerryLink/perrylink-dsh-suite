@@ -1,4 +1,4 @@
-# `@perrylink/dsh-contracts`
+# `perrylink-dsh-contracts`
 
 > **Zero-Runtime Contracts · 非 DSH 终端插件**
 

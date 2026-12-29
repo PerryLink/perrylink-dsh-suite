@@ -1,5 +1,5 @@
 /**
- * Zero-runtime TypeScript contracts for `@perrylink/dsh-contracts`.
+ * Zero-runtime TypeScript contracts for `perrylink-dsh-contracts`.
  * Consumers import strictly via `import type` / `devDependencies`.
  */
 

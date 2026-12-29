@@ -1,6 +1,6 @@
 # Privacy — detail
 
-`dsh-privacy` turns a described processing plan into a reviewable list of privacy gaps. The rules are plain data and pure functions, so the same logic can be reused by a CLI or a batch review.
+`dsh-pia-review` turns a described processing plan into a reviewable list of privacy gaps. The rules are plain data and pure functions, so the same logic can be reused by a CLI or a batch review.
 
 ## Implemented
 

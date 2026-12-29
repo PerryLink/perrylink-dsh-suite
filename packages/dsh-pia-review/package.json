@@ -1,7 +1,7 @@
 {
-  "name": "@perrylink/dsh-agent-identity",
-  "version": "0.1.0",
-  "description": "Per-agent identity registry with scopes, tool allowlists, expiry, and an audit log for DeepSeek Harness.",
+  "name": "dsh-pia-review",
+  "version": "0.1.1",
+  "description": "PIPL/GDPR privacy impact assessment for personal-data processing plans, for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -35,16 +35,17 @@
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
-    "identity",
-    "authorization",
-    "audit"
+    "privacy",
+    "pipl",
+    "gdpr",
+    "dpia"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PerryLink/perrylink-dsh-suite.git",
-    "directory": "packages/dsh-agent-identity"
+    "directory": "packages/dsh-pia-review"
   },
-  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-agent-identity#readme",
+  "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-pia-review#readme",
   "bugs": {
     "url": "https://github.com/PerryLink/perrylink-dsh-suite/issues"
   },

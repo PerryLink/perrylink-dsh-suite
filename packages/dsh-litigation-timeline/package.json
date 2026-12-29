@@ -1,6 +1,6 @@
 {
   "name": "dsh-litigation-timeline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Extract, sort, gap-check, and export litigation timelines from dated text, for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

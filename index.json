@@ -31,7 +31,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -68,7 +68,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "@perrylink/dsh-mcp-gateway",
+      "name": "dsh-mcp-gateway",
       "title": "MCP gateway",
       "description": "Local MCP server registry with tool allow/deny policy and a JSONL audit trail.",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgZ2F0ZXdheSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMzIgOGwxOSA4djEzYzAgMTItOCAyMS0xOSAyNy0xMS02LTE5LTE1LTE5LTI3VjE2bDE5LTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMjciIHI9IjQiIGZpbGw9IiNlMmU4ZjAiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjI3IiByPSI0IiBmaWxsPSIjZTJlOGYwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MyIgcj0iNCIgZmlsbD0iI2Y1OWUwYiIvPgogIDxwYXRoIGQ9Ik0yNSAyOWw1IDEwTTM5IDI5bC01IDEwTTI2IDI3aDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
@@ -105,7 +105,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -141,7 +141,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -177,7 +177,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -214,7 +214,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -229,15 +229,15 @@
       ]
     },
     {
-      "name": "@perrylink/dsh-agent-identity",
+      "name": "dsh-agent-passport",
       "title": "Agent identity",
       "description": "Register per-agent scopes, tool allowlists, and expiry, then audit every authorization check.",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBZ2VudCBpZGVudGl0eSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMTE4MjciLz4KICA8cmVjdCB4PSIxMyIgeT0iMTQiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzNiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyOCIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTYgNDVjMi41LTYgMTIuNS02IDE1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkzYzVmZCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMzUgMjdoMTFNMzUgMzRoMTFNMzUgNDFoNyIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K",
       "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-agent-identity#readme",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-agent-passport#readme",
       "repository": {
         "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-agent-identity"
+        "directory": "packages/dsh-agent-passport"
       },
       "metadata": {
         "keywords": [
@@ -250,13 +250,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
             "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-agent-identity"
+            "path": "packages/dsh-agent-passport"
           },
           "engines": {
             "dsh": ">=0.2.3-0 <0.3.0"
@@ -286,7 +286,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -322,7 +322,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -358,7 +358,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -394,7 +394,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -430,7 +430,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -467,7 +467,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -504,7 +504,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -541,7 +541,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -579,7 +579,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -615,7 +615,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -652,7 +652,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -688,7 +688,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -724,7 +724,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -760,7 +760,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -796,7 +796,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -832,7 +832,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -869,7 +869,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -905,7 +905,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -942,7 +942,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -979,7 +979,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1016,7 +1016,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1052,7 +1052,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1088,7 +1088,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1124,7 +1124,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1161,7 +1161,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1197,7 +1197,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1233,7 +1233,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1270,7 +1270,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1307,7 +1307,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1344,7 +1344,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1381,7 +1381,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1417,7 +1417,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1453,7 +1453,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1490,7 +1490,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1527,7 +1527,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1564,7 +1564,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1579,15 +1579,15 @@
       ]
     },
     {
-      "name": "dsh-privacy",
+      "name": "dsh-pia-review",
       "title": "Privacy impact assessment",
       "description": "Screen a personal-data plan against PIPL/GDPR controls and return findings, missing controls, and an eight-item checklist.",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcml2YWN5IGltcGFjdCBhc3Nlc3NtZW50Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPgogIDxwYXRoIGQ9Ik0zMiAxMGwxOCA3djE0YzAgMTEtNy41IDE5LTE4IDIzLTEwLjUtNC0xOC0xMi0xOC0yM1YxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjMgNDRjMS44LTUgNS4zLTcuNSA5LTcuNXM3LjIgMi41IDkgNy41IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
       "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-privacy#readme",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-pia-review#readme",
       "repository": {
         "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-privacy"
+        "directory": "packages/dsh-pia-review"
       },
       "metadata": {
         "keywords": [
@@ -1601,13 +1601,13 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
             "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-privacy"
+            "path": "packages/dsh-pia-review"
           },
           "engines": {
             "dsh": ">=0.2.3-0 <0.3.0"
@@ -1637,7 +1637,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1673,7 +1673,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1709,7 +1709,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1745,7 +1745,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1781,7 +1781,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1817,7 +1817,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1854,7 +1854,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1891,7 +1891,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1927,7 +1927,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1963,7 +1963,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -1999,7 +1999,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -2035,7 +2035,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -2071,7 +2071,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -2107,7 +2107,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",
@@ -2143,7 +2143,7 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
+          "version": "0.1.1",
           "publishTimestamp": 1796477803,
           "source": {
             "type": "git",

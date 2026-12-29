@@ -1,6 +1,6 @@
 {
   "name": "dsh-permission-migrate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert Claude Code permission allow/deny/ask rules into DSH-style rules and validate them for empty or conflicting entries.",
   "type": "module",
   "main": "./index.js",

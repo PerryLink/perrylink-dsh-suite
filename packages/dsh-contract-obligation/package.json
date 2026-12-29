@@ -1,6 +1,6 @@
 {
   "name": "dsh-contract-obligation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Extract contract obligations and deadlines into a local JSON ledger for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

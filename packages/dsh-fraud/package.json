@@ -1,6 +1,6 @@
 {
   "name": "dsh-fraud",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rule-based transaction fraud scan: duplicates, rounded amounts, off-hours, split payments, vendor-employee matches and thresholds, for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

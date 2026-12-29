@@ -1,6 +1,6 @@
-# @perrylink/dsh-suite
+# perrylink-dsh-suite
 
-[![npm version](https://img.shields.io/npm/v/@perrylink/dsh-suite?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/@perrylink/dsh-suite)
+[![npm version](https://img.shields.io/npm/v/perrylink-dsh-suite?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/perrylink-dsh-suite)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![dshfind downloads](https://dshfind.com/api/badge/PerryLink/perrylink-dsh-suite?metric=downloads)](https://dshfind.com/plugins/PerryLink/perrylink-dsh-suite?ref=badge)
 
@@ -19,27 +19,27 @@
 1. 在 DSH profile 中安装插件：
 
 ```bash
-dsh plugin --profile <name> add @perrylink/dsh-suite
+dsh plugin --profile <name> add perrylink-dsh-suite
 ```
 
 2. 确认插件已挂载：
 
 ```bash
 # macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 '@perrylink/dsh-suite'
+dsh --profile <name> --dump-config | grep -A4 'perrylink-dsh-suite'
 # Windows PowerShell
-dsh --profile <name> --dump-config | Select-String '@perrylink/dsh-suite' -Context 0,4
+dsh --profile <name> --dump-config | Select-String 'perrylink-dsh-suite' -Context 0,4
 ```
 
 3. 卸载命令：
 
 ```bash
-dsh plugin --profile <name> remove @perrylink/dsh-suite
+dsh plugin --profile <name> remove perrylink-dsh-suite
 ```
 
 ### 装完后第一句试试
 
-> 使用 @perrylink/dsh-suite 对当前工作区执行一次快速检查并输出结构化摘要。
+> 使用 perrylink-dsh-suite 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ### 从 DSH Desktop 市场安装
 
@@ -72,7 +72,7 @@ dsh plugin --profile <name> remove @perrylink/dsh-suite
 | `dsh-forget` | `forget_plan`, `forget_apply` | 9 |
 | `dsh-hybrid-retrieval` | `retrieval_index`, `retrieval_query` | 9 |
 | `dsh-run-replay` | `replay_plan`, `replay_diff` | 10 |
-| `dsh-privacy` | `privacy_assess`, `privacy_checklist` | 9 |
+| `dsh-pia-review` | `privacy_assess`, `privacy_checklist` | 9 |
 | `dsh-8d` | `eightd_check`, `eightd_template` | 9 |
 | `dsh-sanctions` | `sanctions_screen`, `sanctions_list` | 11 |
 | `dsh-litigation-timeline` | `timeline_extract`, `timeline_gaps`, `timeline_export` | 11 |

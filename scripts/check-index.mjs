@@ -12,7 +12,7 @@ if (index.format !== 1) errors.push('format must be 1')
 if (!Array.isArray(index.plugins)) errors.push('plugins must be an array')
 
 // The index lists DSH plugins only; internal contract packages are not plugins.
-const nonPluginDirs = new Set(['dsh-contracts'])
+const nonPluginDirs = new Set(['perrylink-dsh-contracts'])
 const dirs = fs.readdirSync('packages')
   .filter((dir) => !nonPluginDirs.has(dir))
   .filter((dir) => fs.existsSync(path.join('packages', dir, 'package.json')))

@@ -1,4 +1,4 @@
-# dsh-privacy
+# dsh-pia-review
 
 Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
 
@@ -41,7 +41,7 @@ This plugin writes no state and makes no network calls. It reads only the option
 Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
 
 ```sh
-dsh plugin --profile <name> add ./dsh-privacy
+dsh plugin --profile <name> add ./dsh-pia-review
 ```
 
 ## Limitation

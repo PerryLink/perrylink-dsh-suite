@@ -49,7 +49,7 @@ Reference implementations: `packages/dsh-egress` and `packages/dsh-check-engine`
 }
 ```
 
-For the scoped package `@perrylink/dsh-mcp-gateway`, use that exact `name`; the directory can stay `dsh-mcp-gateway`.
+Use the exact npm package name in `name`; keep the package directory name matching it.
 
 ## cordis.patch.yml
 

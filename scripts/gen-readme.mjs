@@ -5,14 +5,14 @@ import { execFileSync } from 'node:child_process'
 const batches = {
   'Batch 1 — trust, ops, release': [
     'dsh-egress', 'dsh-check-engine', 'dsh-run-trace', 'dsh-compliance-evidence',
-    'dsh-agent-identity', 'dsh-review-inbox', 'dsh-audit-stream', 'dsh-context-atlas',
+    'dsh-agent-passport', 'dsh-review-inbox', 'dsh-audit-stream', 'dsh-context-atlas',
     'dsh-cost-router', 'dsh-grant-check', 'dsh-contract-obligation', 'dsh-tax-reconcile',
     'dsh-mcp-gateway', 'dsh-certify',
   ],
   'Batch 2 — security, platform, vertical': [
     'dsh-run-diff', 'dsh-incident', 'dsh-run-alert', 'dsh-vuln-scan',
     'dsh-permission-migrate', 'dsh-data-guard', 'dsh-injection-lab', 'dsh-tenant',
-    'dsh-forget', 'dsh-hybrid-retrieval', 'dsh-run-replay', 'dsh-privacy',
+    'dsh-forget', 'dsh-hybrid-retrieval', 'dsh-run-replay', 'dsh-pia-review',
     'dsh-8d', 'dsh-sanctions', 'dsh-litigation-timeline',
   ],
   'Batch 3 — data, audit, regulated work': [

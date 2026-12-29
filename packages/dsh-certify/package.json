@@ -1,6 +1,6 @@
 {
   "name": "dsh-certify",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Static plugin quality scorecard for DeepSeek Harness bundles, with weighted checks and findings.",
   "type": "module",
   "main": "./index.js",

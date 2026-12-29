@@ -1,6 +1,6 @@
 {
   "name": "dsh-context-atlas",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Context composition map for transcripts: tokens by role and section, duplicates, compaction events, and recommendations.",
   "type": "module",
   "main": "./index.js",

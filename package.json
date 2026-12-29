@@ -1,6 +1,6 @@
 {
-  "name": "@perrylink/dsh-suite",
-  "version": "0.1.0",
+  "name": "perrylink-dsh-suite",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "PerryLink DSH suite: 59 Host-only DeepSeek Harness plugins (batches 1-4).",

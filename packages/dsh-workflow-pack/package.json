@@ -1,6 +1,6 @@
 {
   "name": "dsh-workflow-pack",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reusable workflow templates with dependency validation, cycle detection, and topological planning for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

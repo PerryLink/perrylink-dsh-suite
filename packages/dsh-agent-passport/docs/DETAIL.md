@@ -1,6 +1,6 @@
 # Agent identity — detail
 
-`dsh-agent-identity` gives each agent a registry entry (identity label, scopes, allowed tools, expiry) and a callable check that records its decision.
+`dsh-agent-passport` gives each agent a registry entry (identity label, scopes, allowed tools, expiry) and a callable check that records its decision.
 
 ## Implemented
 

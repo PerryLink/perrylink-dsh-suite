@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
 const packagesDir = path.join(root, 'packages')
-const nonPluginDirs = new Set(['dsh-contracts'])
+const nonPluginDirs = new Set(['perrylink-dsh-contracts'])
 
 const entries = await fs.readdir(packagesDir, { withFileTypes: true })
 let upgraded = 0

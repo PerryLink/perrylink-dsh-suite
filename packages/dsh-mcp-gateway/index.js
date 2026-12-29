@@ -7,7 +7,7 @@ import {
 } from './lib/logic.js'
 import { appendJsonl, readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
-export const name = '@perrylink/dsh-mcp-gateway'
+export const name = 'dsh-mcp-gateway'
 export const inject = ['tools']
 
 const DEFAULT_REGISTRY_PATH = '.dsh-mcp/registry.json'

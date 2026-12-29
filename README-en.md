@@ -40,7 +40,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-check-engine` | `check_run`, `check_packs` | 8 |
 | `dsh-run-trace` | `trace_summarize`, `trace_failures` | 8 |
 | `dsh-compliance-evidence` | `evidence_collect`, `evidence_gaps` | 8 |
-| `@perrylink/dsh-agent-identity` | `identity_bind`, `identity_check`, `identity_list` | 8 |
+| `dsh-agent-passport` | `identity_bind`, `identity_check`, `identity_list` | 8 |
 | `dsh-review-inbox` | `review_enqueue`, `review_list`, `review_decide` | 8 |
 | `dsh-audit-stream` | `audit_append`, `audit_tail`, `audit_export` | 9 |
 | `dsh-context-atlas` | `context_atlas` | 8 |
@@ -48,7 +48,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-grant-check` | `grant_check` | 8 |
 | `dsh-contract-obligation` | `obligation_extract`, `obligation_ledger` | 8 |
 | `dsh-tax-reconcile` | `tax_reconcile` | 8 |
-| `@perrylink/dsh-mcp-gateway` | `mcp_registry`, `mcp_check` | 11 |
+| `dsh-mcp-gateway` | `mcp_registry`, `mcp_check` | 11 |
 | `dsh-certify` | `certify_plugin` | 8 |
 
 ### Batch 2 — security, platform, vertical
@@ -66,7 +66,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-forget` | `forget_plan`, `forget_apply` | 9 |
 | `dsh-hybrid-retrieval` | `retrieval_index`, `retrieval_query` | 9 |
 | `dsh-run-replay` | `replay_plan`, `replay_diff` | 10 |
-| `dsh-privacy` | `privacy_assess`, `privacy_checklist` | 9 |
+| `dsh-pia-review` | `privacy_assess`, `privacy_checklist` | 9 |
 | `dsh-8d` | `eightd_check`, `eightd_template` | 9 |
 | `dsh-sanctions` | `sanctions_screen`, `sanctions_list` | 11 |
 | `dsh-litigation-timeline` | `timeline_extract`, `timeline_gaps`, `timeline_export` | 11 |

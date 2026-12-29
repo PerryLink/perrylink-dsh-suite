@@ -1,6 +1,6 @@
 {
   "name": "dsh-grading",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Weighted rubric grading for DeepSeek Harness: validate criteria, turn submissions into scoring sheets, and summarize human-provided scores.",
   "type": "module",
   "main": "./index.js",
