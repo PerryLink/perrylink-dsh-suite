@@ -1,6 +1,6 @@
 {
   "name": "dsh-mes-connector",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Offline MES/ERP field mapping and validation for JSON records, for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

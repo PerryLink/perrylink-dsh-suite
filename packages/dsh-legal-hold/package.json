@@ -1,6 +1,6 @@
 {
   "name": "dsh-legal-hold",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Track legal-hold matters, custodians, sources, and releases with local completeness checks for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
