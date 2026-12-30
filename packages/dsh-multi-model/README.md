@@ -1,6 +1,8 @@
-# dsh-multi-model
+# @perrylink/dsh-multi-model
 
 Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+
+> **Naming isolation & migration notice:** To avoid npm bare-name collisions, this package is scoped as `@perrylink/dsh-multi-model` (the directory stays `packages/dsh-multi-model` and the Cordis plugin row keeps `id: dsh-multi-model`).
 
 Collect answers from several models, tally them with weights and confidence, and surface agreement and disagreement. The plugin stores votes in JSON and computes the tally locally.
 

@@ -2,7 +2,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools'
 import { collectVote, summarizeVotes, tallyVotes } from './lib/logic.js'
 import { readJson, resolveMaybe, writeJson, registerSuiteTool } from './lib/util.js'
 
-export const name = 'dsh-multi-model'
+export const name = '@perrylink/dsh-multi-model'
 export const inject = ['tools']
 
 const DEFAULT_VOTES_PATH = '.dsh-vote/votes.json'

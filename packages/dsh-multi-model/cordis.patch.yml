@@ -1,4 +1,4 @@
 - insert:
     - id: dsh-multi-model
-      name: dsh-multi-model
+      name: '@perrylink/dsh-multi-model'
       config: {}
