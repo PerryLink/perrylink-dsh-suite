@@ -98,7 +98,7 @@ Each package is a Host-only bundle: `index.js` registers tools with `defineTool`
 | `dsh-workflow-pack` | `workflow_pack_list`, `workflow_plan`, `workflow_validate` | 12 |
 | `dsh-approval-rules` | `approval_evaluate`, `approval_rules` | 11 |
 | `dsh-race` | `race_plan`, `race_score` | 11 |
-| `dsh-multi-model` | `vote_collect`, `vote_tally` | 11 |
+| `@perrylink/dsh-multi-model` | `vote_collect`, `vote_tally` | 11 |
 | `dsh-sandbox-attest` | `sandbox_attest`, `sandbox_drift` | 13 |
 | `dsh-mcp-broker` | `mcp_broker_issue`, `mcp_broker_revoke`, `mcp_broker_list` | 14 |
 | `dsh-mcp-tool-policy` | `mcp_policy_check`, `mcp_policy_rules` | 14 |

@@ -1,6 +1,6 @@
 {
   "name": "@perrylink/dsh-mcp-gateway",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local MCP server registry with tool-call policy checks and a JSONL audit for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
