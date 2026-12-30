@@ -1,6 +1,6 @@
 {
   "name": "dsh-approval-rules",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Declarative allow/ask/deny approval rules with deny-first precedence for DeepSeek Harness tool calls.",
   "type": "module",
   "main": "./index.js",

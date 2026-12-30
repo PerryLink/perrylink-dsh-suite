@@ -31,16 +31,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-egress"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -68,16 +68,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-check-engine"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -106,15 +106,15 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-mcp-gateway"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -141,16 +141,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-run-trace"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -177,16 +177,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-data-contract"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -214,16 +214,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-8d"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -251,15 +251,15 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-agent-passport"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -286,16 +286,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-approval-rules"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -322,16 +322,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-audit-stream"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -358,16 +358,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-audit-workpaper"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -394,16 +394,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-certify"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -430,16 +430,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-citation-graph"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -467,16 +467,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-claim-review"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -504,16 +504,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-clinical-pathway"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -541,16 +541,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-clinical-trial"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -579,16 +579,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-compliance-evidence"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -615,16 +615,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-context-atlas"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -652,16 +652,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-contract-obligation"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -688,16 +688,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-cost-router"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -724,16 +724,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-data-guard"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -760,16 +760,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-data-repro"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -796,16 +796,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-entity"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -832,16 +832,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-etl"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -870,15 +870,15 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-fin-statement"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -905,16 +905,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-forget"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -942,16 +942,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-fraud"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -979,16 +979,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-grading"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1016,16 +1016,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-grant-check"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1052,16 +1052,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-hybrid-retrieval"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1088,16 +1088,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-incident"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1124,16 +1124,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-injection-lab"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1161,16 +1161,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-ip-portfolio"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1197,16 +1197,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-lab-notebook"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1233,16 +1233,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-legal-hold"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1270,127 +1270,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-litigation-timeline"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-mcp-broker",
-      "title": "MCP lease broker",
-      "description": "Local MCP credential lease ledger with expiry and scope validation.",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgbGVhc2UgYnJva2VyIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zMiAxM3Y4bTAgMjJ2OE0xMyAzMmg4bTIyIDBoOCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiNmNTllMGIiLz4KICA8cGF0aCBkPSJNMzkgMjVsNi02bS0yMCAyNmwtNiA2IiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
-      "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-broker#readme",
-      "repository": {
-        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-mcp-broker"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh-plugin",
-          "deepseek-harness",
-          "mcp",
-          "lease",
-          "credential",
-          "broker"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-mcp-broker"
-          },
-          "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-mcp-tool-policy",
-      "title": "MCP tool policy",
-      "description": "Per-server and per-tool allow/ask/deny rules for MCP calls.",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgdG9vbCBwb2xpY3kiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTIwIDE0aDI0bDggOHYyOEgyMHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0IDE0djloOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcgMzFoMTBtMCAwbC00LTRtNCA0bC00IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiMyMmM1NWUiLz4KICA8Y2lyY2xlIGN4PSIzNSIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNmNTllMGIiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNlZjQ0NDQiLz4KPC9zdmc+Cg==",
-      "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-tool-policy#readme",
-      "repository": {
-        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-mcp-tool-policy"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh-plugin",
-          "deepseek-harness",
-          "mcp",
-          "policy",
-          "tool",
-          "security"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-mcp-tool-policy"
-          },
-          "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-mes-connector",
-      "title": "MES connector",
-      "description": "Map and validate MES/ERP JSON records offline with a declarative field mapping.",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNRVMgY29ubmVjdG9yIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTYiIGhlaWdodD0iMzYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjM5IiB5PSIxNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjVoMTZtMCAwLTQtNG00IDQtNCA0TTQwIDM5SDI0bTAgMCA0LTRtLTQgNCA0IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
-      "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mes-connector#readme",
-      "repository": {
-        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-mes-connector"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh-plugin",
-          "deepseek-harness",
-          "mes",
-          "erp",
-          "mapping",
-          "manufacturing"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-mes-connector"
-          },
-          "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1418,15 +1307,126 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-llm-jury"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mcp-broker",
+      "title": "MCP lease broker",
+      "description": "Local MCP credential lease ledger with expiry and scope validation.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgbGVhc2UgYnJva2VyIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjE5IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0zMiAxM3Y4bTAgMjJ2OE0xMyAzMmg4bTIyIDBoOCIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjUiIGZpbGw9IiNmNTllMGIiLz4KICA8cGF0aCBkPSJNMzkgMjVsNi02bS0yMCAyNmwtNiA2IiBzdHJva2U9IiMyMmM1NWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-broker#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mcp-broker"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mcp",
+          "lease",
+          "credential",
+          "broker"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
+            "path": "packages/dsh-mcp-broker"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mcp-tool-policy",
+      "title": "MCP tool policy",
+      "description": "Per-server and per-tool allow/ask/deny rules for MCP calls.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNQ1AgdG9vbCBwb2xpY3kiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHBhdGggZD0iTTIwIDE0aDI0bDggOHYyOEgyMHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTQ0IDE0djloOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjcgMzFoMTBtMCAwbC00LTRtNCA0bC00IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiMyMmM1NWUiLz4KICA8Y2lyY2xlIGN4PSIzNSIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNmNTllMGIiLz4KICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjQ1IiByPSIxLjgiIGZpbGw9IiNlZjQ0NDQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mcp-tool-policy#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mcp-tool-policy"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mcp",
+          "policy",
+          "tool",
+          "security"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
+            "path": "packages/dsh-mcp-tool-policy"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-mes-connector",
+      "title": "MES connector",
+      "description": "Map and validate MES/ERP JSON records offline with a declarative field mapping.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNRVMgY29ubmVjdG9yIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTYiIGhlaWdodD0iMzYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjM5IiB5PSIxNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjM2IiByeD0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTc4YmZhIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjQgMjVoMTZtMCAwLTQtNG00IDQtNCA0TTQwIDM5SDI0bTAgMCA0LTRtLTQgNCA0IDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-mes-connector#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-mes-connector"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "mes",
+          "erp",
+          "mapping",
+          "manufacturing"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
+            "path": "packages/dsh-mes-connector"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1453,16 +1453,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-permission-migrate"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1490,90 +1490,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-permit-to-work"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-plugin-sbom",
-      "title": "Plugin SBOM",
-      "description": "Deterministic file-level SBOM generation and verification for plugin directories.",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbHVnaW4gU0JPTSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMTggMTJoMjBsMTAgMTB2MzBIMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zOCAxMnYxMWgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgMzFoMTZNMjQgMzdoMTJNMjQgNDNoOSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ2IiBjeT0iNDciIHI9IjkiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQyIDQ3bDMgMyA1LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
-      "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-plugin-sbom#readme",
-      "repository": {
-        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-plugin-sbom"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh-plugin",
-          "deepseek-harness",
-          "sbom",
-          "supply-chain",
-          "hash",
-          "verification"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-plugin-sbom"
-          },
-          "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
-          }
-        }
-      ]
-    },
-    {
-      "name": "dsh-predictive-maintenance",
-      "title": "Predictive maintenance",
-      "description": "Score asset maintenance risk and build a maintenance plan from runtime, cycle, temperature, vibration, and service-age summaries.",
-      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcmVkaWN0aXZlIG1haW50ZW5hbmNlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFjMTkxNyIvPgogIDxwYXRoIGQ9Ik0xNSA0MmExNyAxNyAwIDEgMSAzNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmYjkyM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDQybDEwLTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZjkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MiIgcj0iMy41IiBmaWxsPSIjZmFmYWY5Ii8+CiAgPHBhdGggZD0iTTIyIDQ2aDIwIiBzdHJva2U9IiM3ODcxNmMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
-      "author": "PerryLink",
-      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-predictive-maintenance#readme",
-      "repository": {
-        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-        "directory": "packages/dsh-predictive-maintenance"
-      },
-      "metadata": {
-        "keywords": [
-          "dsh-plugin",
-          "deepseek-harness",
-          "maintenance",
-          "reliability",
-          "manufacturing",
-          "risk"
-        ]
-      },
-      "versions": [
-        {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
-            "path": "packages/dsh-predictive-maintenance"
-          },
-          "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1602,15 +1528,89 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-pia-review"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-sbom",
+      "title": "Plugin SBOM",
+      "description": "Deterministic file-level SBOM generation and verification for plugin directories.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbHVnaW4gU0JPTSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwZjE3MmEiLz4KICA8cGF0aCBkPSJNMTggMTJoMjBsMTAgMTB2MzBIMTh6IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0zOCAxMnYxMWgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMjQgMzFoMTZNMjQgMzdoMTJNMjQgNDNoOSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjQ2IiBjeT0iNDciIHI9IjkiIGZpbGw9IiMwZjE3MmEiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTQyIDQ3bDMgMyA1LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1OWUwYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-plugin-sbom#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-plugin-sbom"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "sbom",
+          "supply-chain",
+          "hash",
+          "verification"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
+            "path": "packages/dsh-plugin-sbom"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-predictive-maintenance",
+      "title": "Predictive maintenance",
+      "description": "Score asset maintenance risk and build a maintenance plan from runtime, cycle, temperature, vibration, and service-age summaries.",
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcmVkaWN0aXZlIG1haW50ZW5hbmNlIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzFjMTkxNyIvPgogIDxwYXRoIGQ9Ik0xNSA0MmExNyAxNyAwIDEgMSAzNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmYjkyM2MiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDQybDEwLTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmYWZhZjkiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0MiIgcj0iMy41IiBmaWxsPSIjZmFmYWY5Ii8+CiAgPHBhdGggZD0iTTIyIDQ2aDIwIiBzdHJva2U9IiM3ODcxNmMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+      "author": "PerryLink",
+      "homepage": "https://github.com/PerryLink/perrylink-dsh-suite/tree/main/packages/dsh-predictive-maintenance#readme",
+      "repository": {
+        "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+        "directory": "packages/dsh-predictive-maintenance"
+      },
+      "metadata": {
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "maintenance",
+          "reliability",
+          "manufacturing",
+          "risk"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/PerryLink/perrylink-dsh-suite",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
+            "path": "packages/dsh-predictive-maintenance"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1637,16 +1637,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-profile-migrate"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1673,16 +1673,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-race"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1710,15 +1710,15 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-review-inbox"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1745,16 +1745,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-run-alert"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1781,16 +1781,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-run-diff"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1817,16 +1817,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-run-replay"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1855,15 +1855,15 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-sanctions"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1891,16 +1891,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-sandbox-attest"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1927,16 +1927,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-scheduler-plus"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1963,16 +1963,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-task-handoff"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -1999,16 +1999,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-tax-reconcile"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -2035,16 +2035,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-tenant"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -2071,16 +2071,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-vuln-scan"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -2107,16 +2107,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-workflow-pack"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]
@@ -2143,16 +2143,16 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1796477803,
+          "version": "0.1.2",
+          "publishTimestamp": 1798649492,
           "source": {
             "type": "git",
             "url": "https://github.com/PerryLink/perrylink-dsh-suite",
-            "commit": "59ebac02e69c2d2bde4b2264ebae4841ced87531",
+            "commit": "5ba3fdbc7a00c31f7c75a795ca5cadb2a974d048",
             "path": "packages/dsh-workspace-index"
           },
           "engines": {
-            "dsh": ">=0.2.3-0 <0.3.0"
+            "dsh": ">=0.3.0-rc.4 <0.5.0-0"
           }
         }
       ]

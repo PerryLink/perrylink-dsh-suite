@@ -1,6 +1,6 @@
 {
   "name": "dsh-forget",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Plan and apply record retention rules (delete, redact, keep) for DeepSeek Harness workspaces.",
   "type": "module",
   "main": "./index.js",

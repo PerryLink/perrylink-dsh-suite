@@ -1,6 +1,6 @@
 {
   "name": "dsh-hybrid-retrieval",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Build and query a BM25-ish keyword index with tag filters for DeepSeek Harness documents.",
   "type": "module",
   "main": "./index.js",

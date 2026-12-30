@@ -1,6 +1,6 @@
 {
   "name": "dsh-predictive-maintenance",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Weighted maintenance risk scoring and horizon planning from asset runtime summaries, for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

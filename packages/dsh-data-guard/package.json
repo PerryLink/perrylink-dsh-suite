@@ -1,6 +1,6 @@
 {
   "name": "dsh-data-guard",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local regex detection and redaction of phone numbers, emails, ID cards, bank cards, and API keys for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
