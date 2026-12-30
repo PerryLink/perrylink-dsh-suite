@@ -100,7 +100,8 @@ export async function withScopedAbort(fiberSignal, execSignal, fn) {
 }
 
 /**
- * Fuse Cordis 4.x Fiber abort signal with a per-invocation tool execution signal.
+ * Fuse Cordis 4.x Fiber abort signal with a per-invocation tool execution signal
+ * using a bounded AbortController (avoids static multi-signal combinator listener retention).
  * Prefer `withScopedAbort` for high-frequency calls on long-lived `fiber.signal`.
  * @param {AbortSignal | undefined} fiberSignal
  * @param {AbortSignal | undefined} execSignal
@@ -110,7 +111,28 @@ export function mergeSignals(fiberSignal, execSignal) {
   const signals = [fiberSignal, execSignal].filter(Boolean)
   if (signals.length === 0) return undefined
   if (signals.length === 1) return signals[0]
-  return typeof AbortSignal.any === 'function' ? AbortSignal.any(signals) : signals[0]
+  const controller = new AbortController()
+  const listeners = []
+  const cleanup = () => {
+    for (const [sig, fn] of listeners) {
+      sig.removeEventListener('abort', fn)
+    }
+    listeners.length = 0
+  }
+  for (const sig of signals) {
+    if (sig.aborted) {
+      controller.abort(sig.reason)
+      cleanup()
+      return controller.signal
+    }
+    const onAbort = () => {
+      controller.abort(sig.reason)
+      cleanup()
+    }
+    sig.addEventListener('abort', onAbort, { once: true })
+    listeners.push([sig, onAbort])
+  }
+  return controller.signal
 }
 
 const MUTATING_TOOL_SUFFIX = /_(?:add|append|apply|approve|bind|collect|create|decide|enqueue|index|merge|open|pack|record|run|update)$/
@@ -134,8 +156,9 @@ export function isReadOnlyToolName(toolName) {
  * @param {string} [pluginName]
  */
 export function registerSuiteTool(ctx, tool, pluginName) {
-  const fiberSignal = ctx?.fiber?.signal
-  if (fiberSignal?.aborted) return () => {}
+  const fiber = ctx?.fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed === true || fiber?.isLive === false || fiberSignal?.aborted) return () => {}
   const baseExecute = tool.execute
   const wrapped = {
     ...tool,
