@@ -62,14 +62,14 @@ const TIMELINE_PARAM = {
 }
 
 async function writeText(file, text) {
-  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })
   const tmp = `${file}.tmp`
-  await fs.writeFile(tmp, text, 'utf8')
+  await fs.writeFile(tmp, text, { encoding: 'utf8', mode: 0o600 })
   await fs.rename(tmp, file)
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'incident_open',
     description:
@@ -193,6 +193,7 @@ export function apply(ctx) {
         text: `incident report: ${value.total} total, ${value.open} open, ${value.resolved} resolved, MTTR ${value.measured > 0 ? `${value.mttrHours} h` : 'n/a'}${value.written ? ` — wrote ${value.path}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => !(typeof args?.outPath === 'string' && args.outPath.trim()),
     async execute(args) {
       const file = stateFile(args)
       const state = await readJson(file, { incidents: [] })

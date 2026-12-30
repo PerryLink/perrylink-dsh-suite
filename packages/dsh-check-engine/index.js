@@ -35,7 +35,7 @@ async function inputData(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'check_run',
     description:
@@ -80,7 +80,22 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ruleId: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                message: { type: 'string', required: true },
+                kind: { type: 'string', required: true },
+                line: { type: 'integer' },
+                match: { type: 'string' },
+                field: { type: 'string' },
+                value: { oneOf: [{ type: 'string' }, { type: 'number' }, { type: 'boolean' }, { type: 'null' }, { type: 'array' }, { type: 'object', additionalProperties: true }] },
+                min: { type: 'number' },
+                max: { type: 'number' },
+              },
+            },
           },
           sarif: { type: 'object', additionalProperties: true, description: 'Present when format is sarif.' },
         },
@@ -90,6 +105,7 @@ export function apply(ctx) {
         text: `check ${value.pack.id}: ${value.summary.total} findings (${value.summary.critical} critical, ${value.summary.high} high, ${value.summary.medium} medium)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { pack } = await loadPack(args)
       if (!pack || !Array.isArray(pack.rules) || pack.rules.length === 0) {
@@ -114,11 +130,26 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          packs: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          packs: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                name: { type: 'string', required: true },
+                version: { type: 'string', required: true },
+                rules: { type: 'integer', required: true },
+                source: { type: 'string' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{ type: 'text', text: `available packs: ${value.packs.map((pack) => pack.id).join(', ')}` }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const packs = []
       for (const id of BUILT_INS) {

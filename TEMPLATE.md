@@ -73,9 +73,11 @@ export const inject = ['tools']
 const DEFAULT_STATE = '.dsh-<short>/state.json'
 
 export function apply(ctx) {
-  ctx.tools.register(defineTool({
+  if (ctx.fiber?.isDisposed || ctx.fiber?.signal?.aborted) return
+  ctx.effect(() => ctx.tools.register(defineTool({
     name: '<unique_tool_name>',
-    description: '<what it does and returns; do not describe internals>',
+    description: '<what it does and returns; <=180 chars; do not describe internals>',
+    isConcurrencySafe: () => true, // set only for pure/read-only tools; never async
     parameters: {
       path: { type: 'string', description: 'State file; defaults to .dsh-<short>/state.json.' },
       limit: { type: 'integer', description: 'Max records; defaults to 20.' },
@@ -86,18 +88,29 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           total: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                summary: { type: 'string', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{ type: 'text', text: `<short summary: ${value.total} items>` }],
     },
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args?.path ?? DEFAULT_STATE)
-      // read/write with util helpers
+      // read/write with util helpers (use withScopedAbort for combined signals)
       return { total: 0, items: [] }
     },
     presentCall: (args) => ({ card: 'generic', title: '<human title>', kind: 'other', rawInput: args }),
-  }))
+  })), `${name}: <unique_tool_name>`)
 }
 ```
 

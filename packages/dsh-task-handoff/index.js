@@ -25,7 +25,7 @@ async function loadStore(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'handoff_create',
     description:
@@ -48,7 +48,33 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          handoff: { type: 'object', required: true, additionalProperties: true },
+          handoff: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              task: { type: 'string', required: true },
+              from: { type: 'string', required: true },
+              to: { type: 'string', required: true },
+              context: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  goal: { type: 'string', required: true },
+                  done: { type: 'array', required: true, items: { type: 'string' } },
+                  pending: { type: 'array', required: true, items: { type: 'string' } },
+                  files: { type: 'array', required: true, items: { type: 'string' } },
+                  decisions: { type: 'array', required: true, items: { type: 'string' } },
+                },
+              },
+              createdAt: { type: 'string', required: true },
+              status: { type: 'string', required: true },
+              acceptedAt: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+              acceptedBy: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+            },
+          },
           total: { type: 'integer', required: true },
         },
       },
@@ -104,7 +130,33 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          handoff: { type: 'object', required: true, additionalProperties: true },
+          handoff: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              task: { type: 'string', required: true },
+              from: { type: 'string', required: true },
+              to: { type: 'string', required: true },
+              context: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  goal: { type: 'string', required: true },
+                  done: { type: 'array', required: true, items: { type: 'string' } },
+                  pending: { type: 'array', required: true, items: { type: 'string' } },
+                  files: { type: 'array', required: true, items: { type: 'string' } },
+                  decisions: { type: 'array', required: true, items: { type: 'string' } },
+                },
+              },
+              createdAt: { type: 'string', required: true },
+              status: { type: 'string', required: true },
+              acceptedAt: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+              acceptedBy: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+            },
+          },
           total: { type: 'integer', required: true },
           alreadyAccepted: { type: 'boolean', required: true },
         },
@@ -151,7 +203,36 @@ export function apply(ctx) {
         properties: {
           total: { type: 'integer', required: true },
           returned: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                task: { type: 'string', required: true },
+                from: { type: 'string', required: true },
+                to: { type: 'string', required: true },
+                context: {
+                  type: 'object',
+                  required: true,
+                  additionalProperties: false,
+                  properties: {
+                    goal: { type: 'string', required: true },
+                    done: { type: 'array', required: true, items: { type: 'string' } },
+                    pending: { type: 'array', required: true, items: { type: 'string' } },
+                    files: { type: 'array', required: true, items: { type: 'string' } },
+                    decisions: { type: 'array', required: true, items: { type: 'string' } },
+                  },
+                },
+                createdAt: { type: 'string', required: true },
+                status: { type: 'string', required: true },
+                acceptedAt: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+                acceptedBy: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -159,6 +240,7 @@ export function apply(ctx) {
         text: `handoffs: ${value.returned} of ${value.total} shown`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { store } = await loadStore(args)
       const items = listHandoffs(store, args)

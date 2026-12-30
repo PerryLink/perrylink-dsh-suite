@@ -30,11 +30,11 @@ async function loadInput(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'eightd_check',
     description:
-      'Check an 8D/CAPA report for all eight disciplines and their key elements. Accepts an object with d1–d8, a JSON file path, or plain text with D1–D8 headings; returns per-step status, findings, and a 0–100 completeness score. Findings are prompts for human review, not a quality verdict.',
+      'Check an 8D/CAPA report for all eight disciplines and their key elements. Accepts an object with d1–d8, a JSON file path, or plain text with D1–D8 headings; returns per-step status, findings…',
     parameters: {
       input: {
         type: 'object',
@@ -50,8 +50,40 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          findings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          steps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          findings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                step: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                kind: { type: 'string', required: true, enum: ['missing-step', 'missing-element', 'too-brief'] },
+                severity: { type: 'string', required: true, enum: ['high', 'medium', 'low'] },
+                message: { type: 'string', required: true },
+                element: { type: 'string' },
+                chars: { type: 'integer' },
+                minChars: { type: 'integer' },
+              },
+            },
+          },
+          steps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                step: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                status: { type: 'string', required: true, enum: ['pass', 'partial', 'missing'] },
+                chars: { type: 'integer', required: true },
+                presentElements: { type: 'array', required: true, items: { type: 'string' } },
+                missingElements: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
           summary: {
             type: 'object',
             required: true,
@@ -77,6 +109,7 @@ export function apply(ctx) {
         text: `8D check: ${value.summary.score}/100 — ${value.summary.pass}/8 steps pass, ${value.summary.partial} partial, ${value.summary.missing} missing, ${value.summary.findings} findings${value.summary.ready ? '; ready for review' : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return checkEightD(await loadInput(args))
     },
@@ -94,7 +127,32 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           template: { type: 'string', required: true },
-          steps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          steps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                step: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                minChars: { type: 'integer', required: true },
+                elements: {
+                  type: 'array',
+                  required: true,
+                  items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      id: { type: 'string', required: true },
+                      label: { type: 'string', required: true },
+                      severity: { type: 'string', required: true, enum: ['high', 'medium', 'low'] },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -102,6 +160,7 @@ export function apply(ctx) {
         text: `8D template: ${value.steps.length} disciplines, ${value.template.length} characters`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute() {
       return { template: template(), steps: stepGuide() }
     },

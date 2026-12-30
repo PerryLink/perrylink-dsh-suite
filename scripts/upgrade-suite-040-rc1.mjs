@@ -41,11 +41,11 @@ for (const entry of entries) {
     }
   }
 
-  // 2. Add Cordis 4.x Fiber abort guard at the start of apply(ctx)
-  if (!next.includes('ctx?.fiber?.signal?.aborted')) {
+  // 2. Add Cordis 4.x Fiber disposal + abort guard at the start of apply(ctx)
+  if (!next.includes('ctx?.fiber?.isDisposed')) {
     next = next.replace(
       /(export\s+(?:async\s+)?function\s+apply\s*\(\s*ctx[^)]*\)\s*\{\r?\n)/,
-      `$1  if (ctx?.fiber?.signal?.aborted) return\n`,
+      `$1  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return\n`,
     )
   }
 

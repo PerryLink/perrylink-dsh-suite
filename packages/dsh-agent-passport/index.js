@@ -27,7 +27,7 @@ function displayIdentity(identity) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'identity_bind',
     description:
@@ -173,6 +173,7 @@ export function apply(ctx) {
           : `identity registry: ${value.total} agents — ${value.agents.map((agent) => `${agent.agentId}${agent.expired ? ' (expired)' : ''}`).join(', ')}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const registry = await readJson(registryFile(args), { agents: {} })
       const agents = listIdentities(registry, args?.now)

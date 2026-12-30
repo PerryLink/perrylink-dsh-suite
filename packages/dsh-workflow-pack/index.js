@@ -83,7 +83,7 @@ async function loadTemplateDirectory(dir) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'workflow_pack_list',
     description:
@@ -101,7 +101,18 @@ export function apply(ctx) {
           templates: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                name: { type: 'string', required: true },
+                stepCount: { type: 'integer', required: true },
+                valid: { type: 'boolean', required: true },
+                errorCount: { type: 'integer', required: true },
+                source: { type: 'string', required: true },
+              },
+            },
           },
         },
       },
@@ -112,6 +123,7 @@ export function apply(ctx) {
           : `workflow templates (${value.total}): ${value.templates.map((item) => `${item.id} (${item.stepCount} steps${item.valid ? '' : ', invalid'})`).join(', ')}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const dir = templatesDir(args)
       const { raws, sourceById, malformed } = await loadTemplateDirectory(dir)
@@ -135,7 +147,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'workflow_plan',
     description:
-      'Load a workflow template and return its topological plan: ordered layers of independent steps, total order, cycles, and blocked steps. Resolves a template id, a template path, or an inline template object.',
+      'Load a workflow template and return its topological plan: ordered layers of independent steps, total order, cycles, and blocked steps. Resolves a template id, a template path, or an inline…',
     parameters: {
       templateId: { type: 'string', description: 'Template id from the templates directory; defaults to release.' },
       templatePath: { type: 'string', description: 'Path to a template JSON file; overrides templateId.' },
@@ -152,12 +164,62 @@ export function apply(ctx) {
           name: { type: 'string', required: true },
           valid: { type: 'boolean', required: true },
           totalSteps: { type: 'integer', required: true },
-          layers: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          layers: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                level: { type: 'integer', required: true },
+                steps: {
+                  type: 'array',
+                  required: true,
+                  items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      id: { type: 'string', required: true },
+                      title: { type: 'string', required: true },
+                      dependsOn: { type: 'array', required: true, items: { type: 'string' } },
+                      inputs: { type: 'array', required: true, items: { type: 'string' } },
+                    },
+                  },
+                },
+              },
+            },
+          },
           order: { type: 'array', required: true, items: { type: 'string' } },
           cycles: { type: 'array', required: true, items: { type: 'string' } },
           blocked: { type: 'array', required: true, items: { type: 'string' } },
-          missingDependencies: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          missingDependencies: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stepId: { type: 'string', required: true },
+                dependency: { type: 'string', required: true },
+              },
+            },
+          },
+          errors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                stepId: { type: 'string' },
+                count: { type: 'integer' },
+                dependency: { type: 'string' },
+                cycle: { type: 'array', items: { type: 'string' } },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -165,6 +227,7 @@ export function apply(ctx) {
         text: `${value.id || 'workflow'}: ${value.totalSteps} steps in ${value.layers.length} layers${value.valid ? '' : ' — invalid'}${value.blocked.length ? `; blocked: ${value.blocked.join(', ')}` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { template, source } = await loadTemplate(args)
       return { source, ...planWorkflow(template) }
@@ -196,7 +259,22 @@ export function apply(ctx) {
           id: { type: 'string', required: true },
           valid: { type: 'boolean', required: true },
           stepCount: { type: 'integer', required: true },
-          errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          errors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                stepId: { type: 'string' },
+                count: { type: 'integer' },
+                dependency: { type: 'string' },
+                cycle: { type: 'array', items: { type: 'string' } },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -204,6 +282,7 @@ export function apply(ctx) {
         text: `${value.id || 'workflow'}: ${value.valid ? 'valid' : `invalid (${value.errors.length} error${value.errors.length === 1 ? '' : 's'})`} — ${value.stepCount} steps`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { template, source } = await loadTemplate(args)
       const validation = validateWorkflow(template)

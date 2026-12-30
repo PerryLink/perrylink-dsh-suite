@@ -28,11 +28,11 @@ async function loadLedger(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'obligation_extract',
     description:
-      'Extract contract obligation clauses that contain 应/须/负责, shall/must, a relative deadline (within N days, N日内), or a date. Returns each clause with the responsible party, deadline, and line number. Read-only.',
+      'Extract contract obligation clauses that contain 应/须/负责, shall/must, a relative deadline (within N days, N日内), or a date. Returns each clause with the responsible party, deadline, and line…',
     parameters: {
       text: { type: 'string', description: 'Inline contract text to scan.' },
       textPath: { type: 'string', description: 'Path to a UTF-8 contract file; ignored when text is set.' },
@@ -44,7 +44,21 @@ export function apply(ctx) {
         properties: {
           total: { type: 'integer', required: true },
           withDeadline: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                party: { type: 'string', required: true },
+                obligation: { type: 'string', required: true },
+                deadline: { type: 'string', required: true },
+                clause: { type: 'string', required: true },
+                line: { type: 'integer', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -52,6 +66,7 @@ export function apply(ctx) {
         text: `obligations: ${value.total} extracted (${value.withDeadline} with a deadline)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const items = extractObligations(await inputText(args))
       return {
@@ -71,7 +86,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'obligation_ledger',
     description:
-      'Maintain a JSON obligation ledger. action=add appends extracted or supplied obligations (deduplicated, with due dates); action=list returns all items; action=due returns open items due within N days, including overdue ones. add writes the ledger file; list and due only read it.',
+      'Maintain a JSON obligation ledger. action=add appends extracted or supplied obligations (deduplicated, with due dates); action=list returns all items; action=due returns open items due within N…',
     parameters: {
       ledgerPath: { type: 'string', description: 'Ledger JSON path; defaults to .dsh-contract/ledger.json.' },
       action: { type: 'string', required: true, enum: ['add', 'list', 'due'], description: 'add, list, or due.' },
@@ -94,7 +109,27 @@ export function apply(ctx) {
           total: { type: 'integer', required: true },
           added: { type: 'integer', required: true },
           skipped: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                party: { type: 'string', required: true },
+                obligation: { type: 'string', required: true },
+                deadline: { type: 'string', required: true },
+                dueAt: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+                clause: { type: 'string', required: true },
+                line: { oneOf: [{ type: 'integer' }, { type: 'null' }], required: true },
+                status: { type: 'string', required: true, enum: ['open', 'done', 'waived'] },
+                addedAt: { type: 'string', required: true },
+                daysLeft: { type: 'integer' },
+                overdue: { type: 'boolean' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -102,6 +137,7 @@ export function apply(ctx) {
         text: `obligation ledger ${value.action}: ${value.added} added, ${value.skipped} skipped, ${value.items.length} shown; ${value.total} total`,
       }],
     },
+    isConcurrencySafe: (args) => args?.action !== 'add',
     async execute(args) {
       const ledger = await loadLedger(args)
       if (args.action === 'add') {

@@ -25,7 +25,7 @@ async function loadStore(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'hold_create',
     description:
@@ -44,7 +44,21 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          hold: { type: 'object', required: true, additionalProperties: true },
+          hold: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              matter: { type: 'string', required: true },
+              custodians: { type: 'array', required: true, items: { type: 'string' } },
+              sources: { type: 'array', required: true, items: { type: 'string' } },
+              startedAt: { type: 'string', required: true },
+              releasedAt: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+              status: { type: 'string', required: true, enum: ['active', 'released'] },
+              notes: { type: 'string', required: true },
+            },
+          },
           total: { type: 'integer', required: true },
         },
       },
@@ -96,7 +110,34 @@ export function apply(ctx) {
           ok: { type: 'boolean', required: true },
           checked: { type: 'integer', required: true },
           failed: { type: 'integer', required: true },
-          results: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          results: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                matter: { type: 'string', required: true },
+                status: { type: 'string', required: true },
+                ok: { type: 'boolean', required: true },
+                issueCount: { type: 'integer', required: true },
+                issues: {
+                  type: 'array',
+                  required: true,
+                  items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      code: { type: 'string', required: true },
+                      field: { type: 'string', required: true },
+                      message: { type: 'string', required: true },
+                    },
+                  },
+                },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -104,6 +145,7 @@ export function apply(ctx) {
         text: `legal hold check: ${value.checked} checked, ${value.failed} failed${value.failed > 0 ? ` (first: ${value.results.find((result) => !result.ok)?.issues[0]?.code ?? 'unknown'})` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let results
       if (args?.hold && typeof args.hold === 'object') {
@@ -144,7 +186,21 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          hold: { type: 'object', required: true, additionalProperties: true },
+          hold: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              matter: { type: 'string', required: true },
+              custodians: { type: 'array', required: true, items: { type: 'string' } },
+              sources: { type: 'array', required: true, items: { type: 'string' } },
+              startedAt: { type: 'string', required: true },
+              releasedAt: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+              status: { type: 'string', required: true, enum: ['active', 'released'] },
+              notes: { type: 'string', required: true },
+            },
+          },
           total: { type: 'integer', required: true },
           alreadyReleased: { type: 'boolean', required: true },
         },

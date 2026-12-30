@@ -15,7 +15,7 @@ function notebookFile(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'lab_add',
     description:
@@ -95,7 +95,22 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           total: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                ts: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                body: { type: 'string' },
+                tags: { type: 'array', items: { type: 'string' } },
+                attachments: { type: 'array', items: { type: 'string' } },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -103,6 +118,7 @@ export function apply(ctx) {
         text: `lab query: ${value.total} match${value.total === 1 ? '' : 'es'}, showing ${value.items.length}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const entries = await readJsonl(notebookFile(args))
       const matched = queryEntries(entries, {

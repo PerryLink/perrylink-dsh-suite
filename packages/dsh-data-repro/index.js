@@ -85,7 +85,7 @@ function explicitFiles(args, root) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'repro_pack',
     description:
@@ -214,6 +214,7 @@ export function apply(ctx) {
         text: `repro check: ${value.ok ? 'OK' : 'DRIFT'} — ${value.missingCount} missing, ${value.changedCount} changed, ${value.extraCount} extra (${value.scanned} scanned)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const cwd = process.cwd()
       const root = resolveMaybe(cwd, args?.dir ?? '.')

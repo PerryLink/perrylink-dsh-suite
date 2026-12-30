@@ -8,6 +8,7 @@
     "sync": "node scripts/sync-shared.mjs",
     "sync:metadata": "node scripts/sync-metadata.mjs",
     "upgrade:rc1": "node scripts/sync-shared.mjs && node scripts/upgrade-suite-040-rc1.mjs && node scripts/sync-metadata.mjs --write --engines-dsh \">=0.3.0-rc.4 <0.5.0-0\"",
+    "upgrade:041": "node scripts/sync-shared.mjs && node scripts/sync-metadata.mjs --write --engines-dsh \">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0\" --engines-node \"^24.22.3 || >=26.13.1\"",
     "check": "node scripts/check.mjs && node scripts/sync-metadata.mjs && node scripts/check-index.mjs",
     "test": "node --test packages/*/test/*.test.js",
     "smoke": "node scripts/smoke.mjs",

@@ -43,7 +43,7 @@ async function loadIndex(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'index_build',
     description:
@@ -146,6 +146,7 @@ export function apply(ctx) {
         text: `index query: ${value.returned} of ${value.total} match(es)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadIndex(args)
       const result = queryIndex(loaded.index, args.query ?? {})

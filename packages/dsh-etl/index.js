@@ -54,9 +54,49 @@ const PLAN_OUTPUT = {
       source: { type: 'string', required: true },
       ok: { type: 'boolean', required: true },
       order: { type: 'array', required: true, items: { type: 'string' } },
-      steps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-      errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-      warnings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+      steps: {
+        type: 'array',
+        required: true,
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            id: { type: 'string', required: true },
+            type: { type: 'string', required: true, enum: ['extract', 'transform', 'load'] },
+            input: { type: 'string', required: true },
+            output: { type: 'string', required: true },
+            dependsOn: { type: 'array', required: true, items: { type: 'string' } },
+          },
+        },
+      },
+      errors: {
+        type: 'array',
+        required: true,
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            code: { type: 'string', required: true },
+            message: { type: 'string', required: true },
+            step: { type: 'string' },
+            dependency: { type: 'string' },
+          },
+        },
+      },
+      warnings: {
+        type: 'array',
+        required: true,
+        items: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            code: { type: 'string', required: true },
+            message: { type: 'string', required: true },
+            index: { type: 'integer' },
+            step: { type: 'string' },
+          },
+        },
+      },
       cycles: { type: 'array', required: true, items: { type: 'array', items: { type: 'string' } } },
       blocked: { type: 'array', required: true, items: { type: 'string' } },
       summary: {
@@ -80,13 +120,14 @@ const PLAN_OUTPUT = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'etl_plan',
     description:
       'Topologically order an ETL pipeline, detect cycles, duplicate ids, invalid step types, and missing dependencies. Returns the runnable order and structural problems.',
     parameters: PLAN_PARAMETERS,
     output: PLAN_OUTPUT,
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadPipeline(args)
       const plan = planPipeline(loaded.pipeline)
@@ -119,7 +160,22 @@ export function apply(ctx) {
           runId: { type: 'string', required: true },
           ok: { type: 'boolean', required: true },
           order: { type: 'array', required: true, items: { type: 'string' } },
-          steps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          steps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                type: { type: 'string', required: true, enum: ['extract', 'transform', 'load'] },
+                input: { type: 'string', required: true },
+                output: { type: 'string', required: true },
+                status: { type: 'string', required: true, enum: ['succeeded', 'failed', 'blocked'] },
+                error: { type: 'string' },
+              },
+            },
+          },
           summary: {
             type: 'object',
             required: true,
@@ -140,6 +196,7 @@ export function apply(ctx) {
         text: `etl run ${value.runId}: ${value.summary.succeeded} succeeded, ${value.summary.failed} failed, ${value.summary.blocked} blocked${value.recorded ? ' (ledger updated)' : ' (dry run)'}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const loaded = await loadPipeline(args)
       const run = await runPipeline(loaded.pipeline)
@@ -190,8 +247,35 @@ export function apply(ctx) {
         properties: {
           pipelineId: { type: 'string', required: true },
           source: { type: 'string', required: true },
-          nodes: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          edges: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          nodes: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                type: { type: 'string', required: true, enum: ['extract', 'transform', 'load'] },
+                input: { type: 'string', required: true },
+                output: { type: 'string', required: true },
+                dependsOn: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
+          edges: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                from: { type: 'string', required: true },
+                to: { type: 'string', required: true },
+                kind: { type: 'string', required: true, enum: ['dependency', 'data'] },
+                artifact: { type: 'string', required: true },
+              },
+            },
+          },
           summary: {
             type: 'object',
             required: true,
@@ -210,6 +294,7 @@ export function apply(ctx) {
         text: `etl lineage: ${value.summary.nodes} nodes, ${value.summary.edges} edges (${value.summary.dependencyEdges} dependency, ${value.summary.dataEdges} data)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadPipeline(args)
       return { pipelineId: loaded.pipelineId, source: loaded.source, ...lineage(loaded.pipeline) }

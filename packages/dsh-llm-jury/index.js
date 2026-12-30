@@ -26,7 +26,7 @@ function findVote(votes, question) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'vote_collect',
     description:
@@ -99,7 +99,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'vote_tally',
     description:
-      'Tally stored votes with weight × confidence, cluster equivalent answers, and report the winner, agreement, disagreement, and dissent. Tallies one question when question is set, otherwise every stored question.',
+      'Tally stored votes with weight × confidence, cluster equivalent answers, and report the winner, agreement, disagreement, and dissent. Tallies one question when question is set, otherwise every…',
     parameters: {
       question: { type: 'string', description: 'Question to tally; omitted means every stored question.' },
       path: { type: 'string', description: 'Votes JSON path; defaults to .dsh-vote/votes.json.' },
@@ -112,7 +112,114 @@ export function apply(ctx) {
           path: { type: 'string', required: true },
           totalQuestions: { type: 'integer', required: true },
           tallied: { type: 'integer', required: true },
-          tallies: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          tallies: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                question: { type: 'string', required: true },
+                tally: {
+                  type: 'object',
+                  required: true,
+                  additionalProperties: false,
+                  properties: {
+                    question: { type: 'string', required: true },
+                    answerCount: { type: 'integer', required: true },
+                    modelCount: { type: 'integer', required: true },
+                    models: { type: 'array', required: true, items: { type: 'string' } },
+                    groups: {
+                      type: 'array',
+                      required: true,
+                      items: {
+                        type: 'object',
+                        additionalProperties: false,
+                        properties: {
+                          answer: { type: 'string', required: true },
+                          key: { type: 'string', required: true },
+                          count: { type: 'integer', required: true },
+                          models: { type: 'array', required: true, items: { type: 'string' } },
+                          weight: { type: 'number', required: true },
+                          confidence: { type: 'number', required: true },
+                          effectiveWeight: { type: 'number', required: true },
+                          share: { type: 'number', required: true },
+                        },
+                      },
+                    },
+                    winner: {
+                      required: true,
+                      oneOf: [
+                        {
+                          type: 'object',
+                          additionalProperties: false,
+                          properties: {
+                            answer: { type: 'string', required: true },
+                            share: { type: 'number', required: true },
+                            confidence: { type: 'number', required: true },
+                          },
+                        },
+                        { type: 'null' },
+                      ],
+                    },
+                    confidence: { type: 'number', required: true },
+                    agreement: { type: 'number', required: true },
+                    disagreement: { type: 'number', required: true },
+                    totalWeight: { type: 'number', required: true },
+                    totalEffectiveWeight: { type: 'number', required: true },
+                  },
+                },
+                summary: {
+                  type: 'object',
+                  required: true,
+                  additionalProperties: false,
+                  properties: {
+                    question: { type: 'string', required: true },
+                    totalAnswers: { type: 'integer', required: true },
+                    modelCount: { type: 'integer', required: true },
+                    models: { type: 'array', required: true, items: { type: 'string' } },
+                    winner: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+                    winnerShare: { type: 'number', required: true },
+                    confidence: { type: 'number', required: true },
+                    disagreement: { type: 'number', required: true },
+                    consensus: { type: 'string', required: true },
+                    dissent: {
+                      type: 'array',
+                      required: true,
+                      items: {
+                        type: 'object',
+                        additionalProperties: false,
+                        properties: {
+                          answer: { type: 'string', required: true },
+                          models: { type: 'array', required: true, items: { type: 'string' } },
+                          share: { type: 'number', required: true },
+                        },
+                      },
+                    },
+                    groups: {
+                      type: 'array',
+                      required: true,
+                      items: {
+                        type: 'object',
+                        additionalProperties: false,
+                        properties: {
+                          answer: { type: 'string', required: true },
+                          key: { type: 'string', required: true },
+                          count: { type: 'integer', required: true },
+                          models: { type: 'array', required: true, items: { type: 'string' } },
+                          weight: { type: 'number', required: true },
+                          confidence: { type: 'number', required: true },
+                          effectiveWeight: { type: 'number', required: true },
+                          share: { type: 'number', required: true },
+                        },
+                      },
+                    },
+                    summary: { type: 'string', required: true },
+                  },
+                },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -122,6 +229,7 @@ export function apply(ctx) {
           : `vote tally: ${value.tallies.map((item) => `${item.summary.question || 'question'} → ${item.summary.winner ?? 'no valid answers'} (${Math.round(item.summary.winnerShare * 100)}%, ${item.summary.consensus})`).join('; ')}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args?.path ?? DEFAULT_VOTES_PATH)
       const store = await loadStore(file)

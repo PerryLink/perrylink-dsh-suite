@@ -27,11 +27,11 @@ async function loadPolicy(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'route_model',
     description:
-      'Choose a model for one call from a price/quality policy and the remaining budget. Returns the chosen model, its estimated cost, a human-readable reason, and the other candidates with their costs. Does not call any model.',
+      'Choose a model for one call from a price/quality policy and the remaining budget. Returns the chosen model, its estimated cost, a human-readable reason, and the other candidates with their…',
     parameters: {
       policyPath: { type: 'string', description: 'Policy JSON path; defaults to .dsh-cost/policy.json.' },
       tokensIn: { type: 'integer', required: true, description: 'Expected prompt tokens for the call.' },
@@ -73,6 +73,7 @@ export function apply(ctx) {
         text: `route: ${value.model} (est. ${value.estimatedCost}) — ${value.reason}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const policy = await loadPolicy(args)
       return route(policy, {
@@ -114,7 +115,21 @@ export function apply(ctx) {
           priced: { type: 'boolean', required: true },
           entries: { type: 'integer', required: true },
           totalCost: { type: 'number', required: true },
-          byModel: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          byModel: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                model: { type: 'string', required: true },
+                calls: { type: 'integer', required: true },
+                tokensIn: { type: 'number', required: true },
+                tokensOut: { type: 'number', required: true },
+                cost: { type: 'number', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{

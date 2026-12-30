@@ -27,7 +27,7 @@ function topOf(value) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'context_atlas',
     description:
@@ -114,6 +114,7 @@ export function apply(ctx) {
         text: `context atlas: ~${value.totalTokens} tokens in ${value.messageCount} message(s); top section "${value.bySection[0]?.section ?? 'none'}"; ${value.duplicates.length} duplicate paragraph(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let transcript = null
       let source = 'inline transcript'

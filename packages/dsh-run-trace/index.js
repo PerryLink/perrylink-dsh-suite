@@ -30,7 +30,7 @@ function limitOr(value, fallback, max) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'trace_summarize',
     description:
@@ -84,6 +84,7 @@ export function apply(ctx) {
         text: `trace: ${value.total} events, ${value.toolCalls} tool calls, ${value.failures} failures, ${value.durationMs} ms, ${value.tokensIn}/${value.tokensOut} tokens; slowest: ${value.slowestTools[0]?.tool ?? 'none'}${value.slowestTools[0] ? ` (${value.slowestTools[0].durationMs} ms)` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let events = await loadEvents(args)
       if (args?.limit !== undefined) events = events.slice(-limitOr(args.limit, events.length, 100000))
@@ -136,7 +137,24 @@ export function apply(ctx) {
               unknown: { type: 'integer', required: true },
             },
           },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                index: { type: 'integer', required: true },
+                ts: { type: 'string', required: true },
+                type: { type: 'string', required: true },
+                tool: { type: 'string', required: true },
+                status: { type: 'string', required: true },
+                category: { type: 'string', required: true },
+                durationMs: { type: 'number', required: true },
+                error: { type: 'string', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -144,6 +162,7 @@ export function apply(ctx) {
         text: `trace failures: ${value.total}${value.total ? ` (${Object.entries(value.byCategory).filter(([, count]) => count > 0).map(([category, count]) => `${count} ${category}`).join(', ')})` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const report = failures(await loadEvents(args))
       const limit = limitOr(args?.limit, 20, 200)

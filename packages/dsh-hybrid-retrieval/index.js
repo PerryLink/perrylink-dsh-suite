@@ -55,7 +55,7 @@ function resultItem(hit, withExplanation) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'retrieval_index',
     description:
@@ -165,6 +165,7 @@ export function apply(ctx) {
         text: `retrieval query "${value.query}": ${value.total} match(es), showing ${value.results.length}${value.results[0] ? `; top: ${value.results[0].id} (${value.results[0].score})` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const result = queryIndex(await loadIndex(args), {
         query: args?.query,

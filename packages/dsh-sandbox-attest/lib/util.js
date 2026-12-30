@@ -66,7 +66,42 @@ export function toPosix(value) {
 }
 
 /**
+ * Run `fn` with a scoped AbortSignal fused from `fiberSignal` and `execSignal`,
+ * cleaning up all event listeners in `finally` to prevent Node 24/26 listener leaks
+ * on long-lived Cordis `fiber.signal` instances.
+ * @template T
+ * @param {AbortSignal | undefined} fiberSignal
+ * @param {AbortSignal | undefined} execSignal
+ * @param {(signal: AbortSignal | undefined) => Promise<T> | T} fn
+ * @returns {Promise<T>}
+ */
+export async function withScopedAbort(fiberSignal, execSignal, fn) {
+  const signals = [fiberSignal, execSignal].filter(Boolean)
+  if (signals.length === 0) return await fn(undefined)
+  if (signals.length === 1) return await fn(signals[0])
+  const controller = new AbortController()
+  const listeners = []
+  for (const sig of signals) {
+    if (sig.aborted) {
+      controller.abort(sig.reason)
+      break
+    }
+    const onAbort = () => controller.abort(sig.reason)
+    sig.addEventListener('abort', onAbort, { once: true })
+    listeners.push([sig, onAbort])
+  }
+  try {
+    return await fn(controller.signal)
+  } finally {
+    for (const [sig, onAbort] of listeners) {
+      sig.removeEventListener('abort', onAbort)
+    }
+  }
+}
+
+/**
  * Fuse Cordis 4.x Fiber abort signal with a per-invocation tool execution signal.
+ * Prefer `withScopedAbort` for high-frequency calls on long-lived `fiber.signal`.
  * @param {AbortSignal | undefined} fiberSignal
  * @param {AbortSignal | undefined} execSignal
  * @returns {AbortSignal | undefined}
@@ -91,7 +126,7 @@ export function isReadOnlyToolName(toolName) {
 
 /**
  * Register a DSH tool with Cordis 4.x Fiber lifecycle guards, named `ctx.effect`
- * disposer, `AbortSignal.any` signal fusion, and `isConcurrencySafe` metadata.
+ * disposer, scoped AbortController signal fusion, and `isConcurrencySafe` metadata.
  * Falls back cleanly when invoked under minimal test harnesses without `ctx.effect`.
  *
  * @param {object} ctx
@@ -104,16 +139,18 @@ export function registerSuiteTool(ctx, tool, pluginName) {
   const baseExecute = tool.execute
   const wrapped = {
     ...tool,
+    deferLoading: typeof tool.deferLoading === 'boolean' ? tool.deferLoading : true,
     isConcurrencySafe: typeof tool.isConcurrencySafe === 'function'
       ? tool.isConcurrencySafe
       : () => isReadOnlyToolName(tool.name),
     async execute(args, exec) {
-      const signal = mergeSignals(fiberSignal, exec?.signal)
-      if (signal?.aborted) {
-        throw new Error(`${tool.name} aborted`)
-      }
-      const nextExec = signal && exec ? { ...exec, signal } : exec
-      return baseExecute.call(this, args, nextExec)
+      return withScopedAbort(fiberSignal, exec?.signal, async (signal) => {
+        if (signal?.aborted) {
+          throw new Error(`${tool.name} aborted`)
+        }
+        const nextExec = signal && exec ? { ...exec, signal } : exec
+        return await baseExecute.call(this, args, nextExec)
+      })
     },
   }
   const label = `${pluginName ?? ctx?.name ?? 'perrylink-dsh-suite'}: ${tool.name} tool`

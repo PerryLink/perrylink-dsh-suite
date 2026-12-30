@@ -23,7 +23,7 @@ function auditFile(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'egress_check',
     description:
@@ -53,6 +53,7 @@ export function apply(ctx) {
         text: `egress ${value.action.toUpperCase()} ${value.method} ${value.host}${value.matchedRules.length ? ` (rules: ${value.matchedRules.join(', ')})` : ' (default policy)'}${value.audited ? ' — audited' : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const policy = normalizePolicy(await readJson(policyFile(args), DEFAULT_POLICY))
       const result = evaluate(args, policy)
@@ -91,7 +92,25 @@ export function apply(ctx) {
           deny: { type: 'integer', required: true },
           ask: { type: 'integer', required: true },
           topHosts: { type: 'array', required: true, items: { type: 'object', additionalProperties: false, properties: { host: { type: 'string', required: true }, count: { type: 'integer', required: true } } } },
-          recent: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          recent: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: true,
+              properties: {
+                ts: { type: 'string' },
+                action: { type: 'string' },
+                url: { type: 'string' },
+                method: { type: 'string' },
+                host: { type: 'string' },
+                port: { type: 'integer' },
+                path: { type: 'string' },
+                matchedRules: { type: 'array', items: { type: 'string' } },
+                source: { type: 'string' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -99,6 +118,7 @@ export function apply(ctx) {
         text: `egress audit: ${value.total} records (${value.allow} allow, ${value.deny} deny, ${value.ask} ask, ${value.malformed} malformed); top host: ${value.topHosts[0]?.host ?? 'none'}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const records = await readJsonl(auditFile(args))
       const summary = summarizeAudit(records)

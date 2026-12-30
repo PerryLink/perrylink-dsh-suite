@@ -1579,7 +1579,7 @@
       ]
     },
     {
-      "name": "dsh-pia-review",
+      "name": "@perrylink/dsh-pia-review",
       "title": "Privacy impact assessment",
       "description": "Screen a personal-data plan against PIPL/GDPR controls and return findings, missing controls, and an eight-item checklist.",
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcml2YWN5IGltcGFjdCBhc3Nlc3NtZW50Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzExMTgyNyIvPgogIDxwYXRoIGQ9Ik0zMiAxMGwxOCA3djE0YzAgMTEtNy41IDE5LTE4IDIzLTEwLjUtNC0xOC0xMi0xOC0yM1YxN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4YmRmOCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOSIgcj0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjMgNDRjMS44LTUgNS4zLTcuNSA5LTcuNXM3LjIgMi41IDkgNy41IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGQzOTkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",

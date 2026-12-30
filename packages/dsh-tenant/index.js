@@ -34,7 +34,7 @@ function tokenCount(value) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'tenant_bind',
     description:
@@ -66,6 +66,7 @@ export function apply(ctx) {
         text: `tenant bind ${value.ok ? 'OK' : 'DENIED'} ${value.agentId} -> ${value.tenantId}: ${value.reason}${value.audited ? ' — audited' : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const result = bindTenant(await loadRegistry(args), args)
       const audited = args?.dryRun !== true
@@ -138,6 +139,7 @@ export function apply(ctx) {
         text: `tenant check ${value.decision.toUpperCase()} ${value.tenantId}${value.agentId ? ` / ${value.agentId}` : ''}${value.resource ? `: ${value.resource}` : ''} — ${value.reason}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const registry = await loadRegistry(args)
       const result = checkTenant(registry, args)
@@ -248,6 +250,7 @@ export function apply(ctx) {
         text: `tenants: ${value.total} (${value.tenants.map((tenant) => `${tenant.id}:${tenant.agentCount} agents`).join(', ') || 'none'}); checks: ${value.usage.byTenant.reduce((sum, entry) => sum + entry.checks, 0)}, tokens: ${value.usage.byTenant.reduce((sum, entry) => sum + entry.tokens, 0)}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const registry = await loadRegistry(args)
       const tenants = listTenants(registry).map(({ agents, ...entry }) => entry)

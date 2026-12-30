@@ -34,7 +34,7 @@ async function loadActual(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'pathway_check',
     description:
@@ -60,12 +60,30 @@ export function apply(ctx) {
           orderIssues: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stepId: { type: 'string', required: true },
+                afterStepId: { type: 'string', required: true },
+                day: { type: 'number', required: true },
+                afterDay: { type: 'number', required: true },
+              },
+            },
           },
           late: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stepId: { type: 'string', required: true },
+                expectedDays: { type: 'number', required: true },
+                actualDay: { type: 'number', required: true },
+                deviationDays: { type: 'number', required: true },
+              },
+            },
           },
           completionRate: { type: 'integer', required: true },
         },
@@ -75,6 +93,7 @@ export function apply(ctx) {
         text: `pathway ${value.pathway || '(unnamed)'}: ${value.completionRate}% complete, ${value.missing.length} missing, ${value.orderIssues.length} order issues`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return checkPathway(await loadPathway(args), await loadActual(args))
     },
@@ -110,7 +129,20 @@ export function apply(ctx) {
           steps: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stepId: { type: 'string', required: true },
+                expectedDays: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                actualDay: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                deviationDays: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                status: { type: 'string', required: true, enum: ['delayed', 'early', 'on-time', 'unknown'] },
+                reason: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+                reasonRequired: { type: 'boolean', required: true },
+                reasonPlaceholder: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+              },
+            },
           },
         },
       },
@@ -119,6 +151,7 @@ export function apply(ctx) {
         text: `variance for ${value.pathway || '(unnamed)'}: ${value.delayed} delayed, ${value.early} early, ${value.unexplained} unexplained, net ${value.totalDeviationDays} days`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return variance(await loadPathway(args), await loadActual(args), { toleranceDays: args?.toleranceDays })
     },

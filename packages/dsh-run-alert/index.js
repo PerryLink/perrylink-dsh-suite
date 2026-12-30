@@ -106,11 +106,11 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'alert_check',
     description:
-      'Evaluate run-alert rules against current metrics. Returns triggered rules, every untriggered rule with its comparison or missing-data reason, invalid rules, and a summary. Does not call any alerting service.',
+      'Evaluate run-alert rules against current metrics. Returns triggered rules, every untriggered rule with its comparison or missing-data reason, invalid rules, and a summary. Does not call any…',
     parameters: {
       rulesPath: { type: 'string', description: 'Rules JSON path; defaults to .dsh-alert/rules.json.' },
       metrics: {
@@ -143,6 +143,7 @@ export function apply(ctx) {
         }]
       },
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { document } = await loadRules(args)
       const result = checkAlerts(document, args?.metrics)
@@ -186,6 +187,7 @@ export function apply(ctx) {
           : `alert rules: ${value.rules.length} usable, ${value.invalid.length} rejected`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const action = args?.action === 'validate' ? 'validate' : 'list'
       const { document, file } = await loadRules(args)

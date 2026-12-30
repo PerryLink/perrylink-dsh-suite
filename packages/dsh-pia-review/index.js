@@ -26,11 +26,11 @@ async function loadInput(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'privacy_assess',
     description:
-      'Assess a personal-data processing plan against PIPL/GDPR screening controls. Takes data types, purpose, retention days, cross-border transfer, consent, and third parties; returns high/medium/low findings, missing controls, recommendations, and a 0-100 score. This is a review aid, not a legal opinion.',
+      'Assess a personal-data processing plan against PIPL/GDPR screening controls. Takes data types, purpose, retention days, cross-border transfer, consent, and third parties; returns…',
     parameters: {
       inputPath: { type: 'string', description: 'Path to a JSON plan. Ignored when input is supplied.' },
       input: {
@@ -46,8 +46,37 @@ export function apply(ctx) {
         properties: {
           risk: { type: 'string', required: true, enum: ['high', 'medium', 'low'] },
           score: { type: 'integer', required: true },
-          findings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          missingControls: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          findings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                level: { type: 'string', required: true },
+                topic: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                basis: { type: 'string', required: true },
+                recommendation: { type: 'string', required: true },
+              },
+            },
+          },
+          missingControls: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                level: { type: 'string', required: true },
+                control: { type: 'string', required: true },
+                why: { type: 'string', required: true },
+                fix: { type: 'string', required: true },
+              },
+            },
+          },
           recommendations: { type: 'array', required: true, items: { type: 'string' } },
           summary: {
             type: 'object',
@@ -55,7 +84,18 @@ export function apply(ctx) {
             additionalProperties: false,
             properties: {
               dataTypes: { type: 'array', required: true, items: { type: 'string' } },
-              sensitiveTypes: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+              sensitiveTypes: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    id: { type: 'string', required: true },
+                    label: { type: 'string', required: true },
+                  },
+                },
+              },
               purpose: { type: 'string', required: true },
               retentionDays: { type: 'integer', required: true },
               retentionSpecified: { type: 'boolean', required: true },
@@ -78,6 +118,7 @@ export function apply(ctx) {
         text: `privacy ${value.risk.toUpperCase()} risk: ${value.summary.high} high / ${value.summary.medium} medium / ${value.summary.low} low findings, ${value.missingControls.length} missing controls, score ${value.score}/100`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const result = assessPrivacy(await loadInput(args))
       return {
@@ -103,7 +144,22 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           count: { type: 'integer', required: true },
-          items: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          items: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                requirement: { type: 'string', required: true },
+                evidence: { type: 'string', required: true },
+                basis: { type: 'string', required: true },
+                level: { type: 'string', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -111,6 +167,7 @@ export function apply(ctx) {
         text: `privacy checklist: ${value.count} items (${value.items.map((item) => item.id).join(', ')})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute() {
       const items = checklist()
       return { count: items.length, items }

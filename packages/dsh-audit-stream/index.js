@@ -35,8 +35,8 @@ async function readJsonl(file) {
 }
 
 async function appendJsonl(file, record) {
-  await fs.mkdir(path.dirname(file), { recursive: true })
-  await fs.appendFile(file, `${JSON.stringify(record)}\n`, 'utf8')
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })
+  await fs.appendFile(file, `${JSON.stringify(record)}\n`, { encoding: 'utf8', mode: 0o600 })
 }
 
 function resolveMaybe(target) {
@@ -68,7 +68,7 @@ function auditSummary(chain, extra = {}) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'audit_append',
     description:
@@ -95,9 +95,9 @@ export function apply(ctx) {
           lastHash: { type: 'string', required: true },
         },
       },
-      render: (_args, value) => [{
+      render: (args, value) => [{
         type: 'text',
-        text: `audit #${value.seq}: ${value.action} -> ${value.target || '(none)'} hash ${value.hash.slice(0, 12)}… (${value.chainValid ? 'chain valid' : 'chain broken'}, ${value.count} records)`,
+        text: `audit #${value.seq}: ${args?.action ?? 'unknown'} -> ${args?.target || '(none)'} hash ${value.hash.slice(0, 12)}… (${value.chainValid ? 'chain valid' : 'chain broken'}, ${value.count} records)`,
       }],
     },
     async execute(args) {
@@ -149,7 +149,27 @@ export function apply(ctx) {
           lastHash: { type: 'string', required: true },
           malformed: { type: 'integer', required: true },
           problems: { type: 'array', required: true, items: { type: 'string' } },
-          records: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          records: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                seq: { type: 'integer' },
+                ts: { type: 'string' },
+                type: { type: 'string' },
+                actor: { type: 'string' },
+                action: { type: 'string' },
+                target: { type: 'string' },
+                detail: { type: 'object', additionalProperties: true },
+                prevHash: { type: 'string' },
+                hash: { type: 'string' },
+                malformed: { type: 'boolean' },
+                raw: { type: 'string' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -157,6 +177,7 @@ export function apply(ctx) {
         text: `audit tail: ${value.returned}/${value.count} records, ${value.chainValid ? 'chain valid' : `chain broken (${value.problems.length} problem(s))`}, last ${value.lastHash.slice(0, 12)}…`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = streamFile(args)
       const records = await readJsonl(file)
@@ -195,6 +216,7 @@ export function apply(ctx) {
         text: `audit export: ${value.returned}/${value.count} records as ${value.format} (${value.chainValid ? 'chain valid' : 'chain broken'})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = streamFile(args)
       const records = await readJsonl(file)

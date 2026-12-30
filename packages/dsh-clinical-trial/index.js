@@ -39,11 +39,11 @@ const TRIAL_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'trial_check',
     description:
-      'Pre-check a clinical trial document set (protocol, ICF, consent records, AE log, monitoring, deviations) for missing documents, incomplete items, invalid or future dates, date-order problems, and open deviations. This is a document checklist pre-check, not a GCP compliance conclusion.',
+      'Pre-check a clinical trial document set (protocol, ICF, consent records, AE log, monitoring, deviations) for missing documents, incomplete items, invalid or future dates, date-order problems…',
     parameters: TRIAL_PARAMETERS,
     output: {
       schema: {
@@ -72,9 +72,51 @@ export function apply(ctx) {
               precheckClear: { type: 'boolean', required: true },
             },
           },
-          findings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          documents: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          missingDocs: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          findings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                document: { type: 'string', required: true },
+                kind: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                message: { type: 'string', required: true },
+                path: { type: 'string' },
+                field: { type: 'string' },
+                value: { type: 'string' },
+                eventIndex: { type: 'integer' },
+                open: { type: 'integer' },
+              },
+            },
+          },
+          documents: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                key: { type: 'string', required: true },
+                label: { type: 'string', required: true },
+                present: { type: 'boolean', required: true },
+                kind: { type: 'string', required: true },
+              },
+            },
+          },
+          missingDocs: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                key: { type: 'string', required: true },
+                label: { type: 'string', required: true },
+              },
+            },
+          },
           disclaimer: { type: 'string', required: true },
         },
       },
@@ -83,6 +125,7 @@ export function apply(ctx) {
         text: `trial_check: ${value.summary.present}/${value.summary.documents} document(s) present, ${value.summary.findings} finding(s) — ${value.summary.critical} critical, ${value.summary.high} high. ${value.disclaimer}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return checkTrial(await loadTrial(args), inputOptions(args))
     },
@@ -109,7 +152,18 @@ export function apply(ctx) {
           present: { type: 'integer', required: true },
           missing: { type: 'integer', required: true },
           completeness: { type: 'integer', required: true },
-          missingDocs: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          missingDocs: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                key: { type: 'string', required: true },
+                label: { type: 'string', required: true },
+              },
+            },
+          },
           findings: {
             type: 'object',
             required: true,
@@ -133,6 +187,7 @@ export function apply(ctx) {
         text: `trial_summary: ${value.present}/${value.total} document(s) present (${value.completeness}%), ${value.missing} missing, ${value.findings.blocking} blocking finding(s). ${value.disclaimer}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return summarizeTrial(await loadTrial(args), inputOptions(args))
     },

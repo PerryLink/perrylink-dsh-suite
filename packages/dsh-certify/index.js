@@ -59,11 +59,11 @@ async function detectFiles(dir, entries) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'certify_plugin',
     description:
-      'Score a plugin directory for packaging completeness. Checks package.json, README, LICENSE, tests, icon, locale resources, and cordis.patch.yml; returns a 0-100 score, grade, per-check detail, and findings.',
+      'Score a plugin directory for packaging completeness. Checks package.json, README, LICENSE, tests, icon, locale resources, and cordis.patch.yml; returns a 0-100 score, grade, per-check detail…',
     parameters: {
       pluginDir: {
         type: 'string',
@@ -128,6 +128,7 @@ export function apply(ctx) {
         text: `certify ${value.pluginDir}: ${value.score}/100 (${value.grade}) — ${value.findings.length} finding(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const requested = String(args?.pluginDir ?? '').trim()
       if (!requested) throw new Error('pluginDir is required')

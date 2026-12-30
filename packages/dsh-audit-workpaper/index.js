@@ -29,7 +29,7 @@ function safeName(value) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'workpaper_create',
     description:
@@ -59,7 +59,72 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          workpaper: { type: 'object', required: true, additionalProperties: true },
+          workpaper: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              period: { type: 'string', required: true },
+              accounts: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    code: { type: 'string', required: true },
+                    name: { type: 'string', required: true },
+                    amount: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                    material: { type: 'boolean', required: true },
+                  },
+                },
+              },
+              samples: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    id: { type: 'string', required: true },
+                    account: { type: 'string', required: true },
+                    amount: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                    evidenceIds: { type: 'array', required: true, items: { type: 'string' } },
+                    note: { type: 'string', required: true },
+                  },
+                },
+              },
+              evidence: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    id: { type: 'string', required: true },
+                    type: { type: 'string', required: true },
+                    ref: { type: 'string', required: true },
+                    date: { type: 'string', required: true },
+                  },
+                },
+              },
+              conclusions: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    account: { type: 'string', required: true },
+                    text: { type: 'string', required: true },
+                  },
+                },
+              },
+              materiality: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              createdAt: { type: 'string', required: true },
+            },
+          },
           total: { type: 'integer', required: true },
           replaced: { type: 'boolean', required: true },
         },
@@ -103,8 +168,36 @@ export function apply(ctx) {
         properties: {
           id: { type: 'string', required: true },
           ok: { type: 'boolean', required: true },
-          issues: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          issues: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                severity: { type: 'string', required: true, enum: ['error', 'warning'] },
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                ref: { type: 'string' },
+              },
+            },
+          },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              errors: { type: 'integer', required: true },
+              warnings: { type: 'integer', required: true },
+              accounts: { type: 'integer', required: true },
+              samples: { type: 'integer', required: true },
+              evidence: { type: 'integer', required: true },
+              conclusions: { type: 'integer', required: true },
+              auditedAccounts: { type: 'integer', required: true },
+              coveredAccounts: { type: 'integer', required: true },
+              coverageRatio: { type: 'number', required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -112,6 +205,7 @@ export function apply(ctx) {
         text: `workpaper ${value.id}: ${value.ok ? 'OK' : 'ISSUES'} — ${value.summary.errors} errors, ${value.summary.warnings} warnings, coverage ${value.summary.coveredAccounts}/${value.summary.accounts}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const workpapers = await readWorkpapers(stateFile(args))
       const workpaper = workpapers.find((item) => item.id === args?.id)

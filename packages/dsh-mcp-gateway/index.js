@@ -50,7 +50,7 @@ function summarize(registry) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'mcp_registry',
     description:
@@ -132,6 +132,7 @@ export function apply(ctx) {
         text: `mcp registry: ${value.count} server(s)${value.added ? ', added' : ''}${value.updated ? ', updated' : ''}${value.error ? ` — ${value.error}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.action !== 'add',
     async execute(args) {
       const file = registryFile(args)
       const registry = normalizeRegistry(await readJson(file, { servers: [] }))

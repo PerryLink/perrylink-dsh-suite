@@ -59,7 +59,7 @@ function planItems(plan) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'forget_plan',
     description:
@@ -106,6 +106,7 @@ export function apply(ctx) {
         text: `forget plan: ${value.total} records — ${value.delete} delete, ${value.redact} redact, ${value.keep} keep (${value.malformed} malformed)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const plan = planForget(await loadRecords(args), await loadRules(args), args?.now)
       return {
@@ -161,6 +162,7 @@ export function apply(ctx) {
         text: `forget apply${value.dryRun ? ' (dry run)' : ''}: ${value.delete} delete, ${value.redact} redact, ${value.applied} records remain${value.written ? ` -> ${value.outputPath}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun !== false,
     async execute(args) {
       const records = await loadRecords(args)
       const plan = planForget(records, await loadRules(args), args?.now)

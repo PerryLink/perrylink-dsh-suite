@@ -30,7 +30,7 @@ const REF_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'citation_graph',
     description:
@@ -103,6 +103,7 @@ export function apply(ctx) {
         text: `citation graph: ${value.summary.nodes} nodes, ${value.summary.edges} edges (${value.summary.externalEdges} external), ${value.summary.components} component(s), ${value.summary.missing} missing id(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadRefs(args)
       return { source: loaded.source, ...buildGraph(loaded.refs) }
@@ -181,6 +182,7 @@ export function apply(ctx) {
         text: `citation gaps: ${value.summary.missing} missing required, ${value.summary.dangling} dangling, ${value.summary.isolated} isolated, ${value.summary.undated} undated, ${value.summary.yearGaps} year gap(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadRefs(args)
       return {

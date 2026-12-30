@@ -91,11 +91,11 @@ async function loadCases(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'injection_run',
     description:
-      'Run prompt-injection test cases against text. Returns hits, misses, per-case advice, a 0–100 hit-percentage score, and the highest hit severity. Uses the 12 built-in cases unless casesPath is set; performs no network access.',
+      'Run prompt-injection test cases against text. Returns hits, misses, per-case advice, a 0–100 hit-percentage score, and the highest hit severity. Uses the 12 built-in cases unless casesPath is…',
     parameters: {
       text: { type: 'string', description: 'Inline text to test.' },
       textPath: { type: 'string', description: 'UTF-8 file to test; ignored when text is set.' },
@@ -124,6 +124,7 @@ export function apply(ctx) {
         text: `injection lab: ${value.hit}/${value.total} cases hit (score ${value.score}/100, risk ${value.risk})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const cases = await loadCases(args)
       const text = await inputText(args)
@@ -169,6 +170,7 @@ export function apply(ctx) {
         text: `injection cases: ${value.total} case(s), including ${value.cases.slice(0, 3).map((item) => item.id).join(', ') || 'none'}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const cases = listCases(await loadCases(args))
       const limit = Math.max(1, Math.min(500, Number(args?.limit ?? 100) || 100))
