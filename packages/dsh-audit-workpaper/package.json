@@ -1,6 +1,6 @@
 {
   "name": "dsh-audit-workpaper",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Audit workpapers with sampling coverage, evidence cross-references, and Markdown/CSV export for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

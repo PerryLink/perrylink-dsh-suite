@@ -1,6 +1,6 @@
 {
   "name": "dsh-scheduler-plus",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Interval jobs with dependencies, retries, and dispatch tracking layered on top of the official DSH schedule.",
   "type": "module",
   "main": "./index.js",

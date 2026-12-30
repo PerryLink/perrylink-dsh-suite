@@ -1,6 +1,6 @@
 {
   "name": "dsh-etl",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Declarative ETL pipeline planning, run ledger, and lineage for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
