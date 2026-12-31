@@ -1,6 +1,6 @@
 {
   "name": "perrylink-dsh-contracts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-runtime JSON Schemas and TypeScript type contracts for the PerryLink DSH plugin family (perrylink.report/v1).",
   "license": "Apache-2.0",
   "type": "module",

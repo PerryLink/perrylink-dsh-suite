@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-passport",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Per-agent identity registry with scopes, tool allowlists, expiry, and an audit log for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
