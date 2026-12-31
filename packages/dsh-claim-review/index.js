@@ -22,7 +22,7 @@ async function readJson(file) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'claim_check',
     description:
@@ -43,7 +43,32 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ruleId: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                kind: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                type: { type: 'string' },
+                allowedTypes: { type: 'array', items: { type: 'string' } },
+                document: { type: 'string' },
+                amount: { type: 'number' },
+                minAmount: { type: 'number' },
+                maxAmount: { type: 'number' },
+                field: { type: 'string' },
+                value: { type: 'string' },
+                service: { type: 'string' },
+                submitted: { type: 'string' },
+                lagDays: { type: 'integer' },
+                maxSubmissionLagDays: { type: 'integer' },
+                diagnosis: { type: 'string' },
+                diagnosisWhitelist: { type: 'array', items: { type: 'string' } },
+                diagnosisPatterns: { type: 'array', items: { type: 'string' } },
+                patterns: { type: 'array', items: { type: 'string' } },
+              },
+            },
           },
           summary: {
             type: 'object',
@@ -65,6 +90,7 @@ export function apply(ctx) {
         text: `claim ${value.claimId || '(no id)'}: ${value.ok ? 'ok' : 'review needed'} — ${value.summary.total} findings (${value.summary.high} high, ${value.summary.medium} medium)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let claim = args?.claim
       if (!claim || typeof claim !== 'object' || Array.isArray(claim)) {
@@ -104,7 +130,15 @@ export function apply(ctx) {
           byType: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                type: { type: 'string', required: true },
+                count: { type: 'integer', required: true },
+                amount: { type: 'number', required: true },
+              },
+            },
           },
           duplicateIds: { type: 'array', required: true, items: { type: 'string' } },
           missingDocuments: { type: 'integer', required: true },
@@ -113,7 +147,11 @@ export function apply(ctx) {
           dateRange: {
             type: 'object',
             required: true,
-            additionalProperties: true,
+            additionalProperties: false,
+            properties: {
+              from: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+              to: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+            },
           },
         },
       },
@@ -122,6 +160,7 @@ export function apply(ctx) {
         text: `claims: ${value.count} (${value.malformed} malformed), total ${value.totalAmount}, ${value.duplicateIds.length} duplicate ids`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let claims = args?.claims
       if (!Array.isArray(claims)) {

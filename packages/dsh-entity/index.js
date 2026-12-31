@@ -41,7 +41,7 @@ const RECORD_SOURCE_PARAMETERS = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'entity_resolve',
     description:
@@ -109,6 +109,7 @@ export function apply(ctx) {
         text: `entity resolve: ${value.summary.clusters} cluster(s) from ${value.summary.usable} record(s), ${value.summary.matchedLinks} matched link(s), ${value.summary.singletons} singleton(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadRecords(args)
       const result = resolveEntities(loaded.records, { threshold: args?.threshold })
@@ -184,6 +185,7 @@ export function apply(ctx) {
         text: `entity merge: ${value.summary.entities} canonical entity(ies), ${value.summary.unmatched} unmatched, ${value.summary.invalidClusters} invalid cluster(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const loaded = await loadRecords(args)
       if (loaded.missing) throw new Error(`records not found: ${loaded.source}`)

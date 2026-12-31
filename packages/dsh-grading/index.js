@@ -37,11 +37,11 @@ async function loadScores(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'grade_submission',
     description:
-      'Grade one submission against a rubric. With scores (id→score map or an array of { id, score, comment }), returns clamped weighted totals, percentage, level, pending criteria, and feedback. Without scores, returns a pending scoring sheet.',
+      'Grade one submission against a rubric. With scores (id→score map or an array of { id, score, comment }), returns clamped weighted totals, percentage, level, pending criteria, and feedback.',
     parameters: {
       submission: {
         type: 'object',
@@ -86,9 +86,39 @@ export function apply(ctx) {
           scoredCriteria: { type: 'integer', required: true },
           totalWeight: { type: 'number', required: true },
           pending: { type: 'array', required: true, items: { type: 'string' } },
-          byCriterion: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          byCriterion: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                name: { type: 'string', required: true },
+                weight: { type: 'number', required: true },
+                maxScore: { type: 'number', required: true },
+                score: { ...NULLABLE_NUMBER, required: true },
+                weighted: { ...NULLABLE_NUMBER, required: true },
+                status: { type: 'string', required: true },
+                comment: { type: 'string', required: true },
+                answer: { type: 'string' },
+              },
+            },
+          },
           ignoredScores: { type: 'array', required: true, items: { type: 'string' } },
-          rubricErrors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          rubricErrors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                criterionId: { type: 'string' },
+              },
+            },
+          },
           warnings: { type: 'array', required: true, items: { type: 'string' } },
           feedbackSummary: { type: 'string', required: true },
         },
@@ -100,6 +130,7 @@ export function apply(ctx) {
           : `grade_submission: ${value.submissionId} — scoring sheet, ${value.pending.length} criterion/criteria pending`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const [submission, rubric, scores] = await Promise.all([
         loadSubmission(args),
@@ -148,9 +179,47 @@ export function apply(ctx) {
           criteriaCount: { type: 'integer', required: true },
           totalWeight: { type: 'number', required: true },
           maxTotal: { type: 'number', required: true },
-          criteria: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          warnings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          criteria: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                name: { type: 'string', required: true },
+                weight: { type: 'number', required: true },
+                maxScore: { type: 'number', required: true },
+                description: { type: 'string', required: true },
+              },
+            },
+          },
+          errors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                criterionId: { type: 'string' },
+              },
+            },
+          },
+          warnings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                criterionId: { type: 'string' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -158,6 +227,7 @@ export function apply(ctx) {
         text: `grade_rubric: ${value.valid ? 'valid' : 'invalid'} — ${value.criteriaCount} criterion/criteria, total weight ${value.totalWeight}, ${value.errors.length} error(s), ${value.warnings.length} warning(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const validation = validateRubric(await loadRubric(args))
       return {

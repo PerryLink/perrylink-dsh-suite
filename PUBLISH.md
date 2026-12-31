@@ -38,7 +38,7 @@ npm trust github <package> \
 |---|---|
 | `v0.1.0` | Publish every package at `0.1.0` (all 59 must match) |
 | `dsh-egress@0.1.0` | Publish one package |
-| `@perrylink/dsh-mcp-gateway@0.1.0` | Publish the scoped package |
+| `dsh-mcp-gateway@0.1.0` | Publish only the MCP gateway |
 
 The `release` workflow validates the tag against every selected package, then runs a matrix publish with `npm publish --provenance --access public --ignore-scripts` and `permissions: id-token: write`, under the `npm-publish` environment.
 
@@ -60,7 +60,7 @@ npm run check
 
 ## Scope
 
-`@perrylink/dsh-mcp-gateway` is scoped; the other 58 packages are unscoped `dsh-*`. Both publish with `--access public`.
+All packages use unscoped bare names; publish with `--access public`.
 
 ## What provenance does and does not prove
 

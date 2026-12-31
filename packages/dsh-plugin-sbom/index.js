@@ -28,9 +28,9 @@ async function readJsonFile(file) {
 }
 
 async function writeJson(file, value) {
-  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })
   const tmp = `${file}.tmp`
-  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
   await fs.rename(tmp, file)
 }
 
@@ -82,7 +82,7 @@ const ISSUE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'sbom_generate',
     description:
@@ -110,6 +110,7 @@ export function apply(ctx) {
         text: `sbom ${value.name}@${value.version}: ${value.componentCount} file component(s), root ${value.rootHash.slice(0, 12)}…${value.written ? ` — written to ${value.outPath}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => !args?.outPath,
     async execute(args) {
       const root = resolveMaybe(process.cwd(), args.pluginDir)
       const outPath = args?.outPath ? resolveMaybe(process.cwd(), args.outPath) : ''
@@ -175,6 +176,7 @@ export function apply(ctx) {
           : `sbom verify FAIL: ${value.missing.length} missing, ${value.changed.length} changed, ${value.extra.length} extra${value.error ? ` — ${value.error}` : ''}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       let sbom
       if (args?.sbom !== undefined && args.sbom !== null && typeof args.sbom === 'object') {

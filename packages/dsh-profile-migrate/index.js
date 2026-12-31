@@ -35,7 +35,7 @@ function planOutput(plan) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'profile_export',
     description:
@@ -53,7 +53,29 @@ export function apply(ctx) {
           version: { type: 'integer', required: true },
           pluginCount: { type: 'integer', required: true },
           enabledCount: { type: 'integer', required: true },
-          profile: { type: 'object', required: true, additionalProperties: true },
+          profile: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              version: { type: 'integer', required: true },
+              plugins: {
+                type: 'array',
+                required: true,
+                items: {
+                  type: 'object',
+                  additionalProperties: false,
+                  properties: {
+                    name: { type: 'string', required: true },
+                    version: { type: 'string', required: true },
+                    enabled: { type: 'boolean', required: true },
+                    config: { type: 'object', required: true, additionalProperties: true },
+                  },
+                },
+              },
+              settings: { type: 'object', required: true, additionalProperties: true },
+            },
+          },
           outputPath: { type: 'string', required: true },
           written: { type: 'boolean', required: true },
         },
@@ -63,6 +85,7 @@ export function apply(ctx) {
         text: `profile export v${value.version}: ${value.pluginCount} plugins (${value.enabledCount} enabled)${value.written ? ` -> ${value.outputPath}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => !args?.outPath,
     async execute(args) {
       const { value } = await loadProfile(args, 'input', 'inputPath', 'profile')
       const profile = exportProfile(value)
@@ -90,7 +113,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'profile_import',
     description:
-      'Diff an exported profile against a current profile and return added, removed, changed, conflict, and unchanged entries. Writes the merged profile to currentPath only when dryRun is false; conflicts are kept at the current version.',
+      'Diff an exported profile against a current profile and return added, removed, changed, conflict, and unchanged entries. Writes the merged profile to currentPath only when dryRun is false…',
     parameters: {
       exported: { type: 'object', additionalProperties: true, description: 'Inline exported profile.' },
       exportPath: { type: 'string', description: 'Exported profile JSON path; ignored when exported is set.' },
@@ -106,13 +129,95 @@ export function apply(ctx) {
           dryRun: { type: 'boolean', required: true },
           applied: { type: 'boolean', required: true },
           writtenPath: { type: 'string', required: true },
-          added: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          removed: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          changed: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          conflict: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          added: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string', required: true },
+                version: { type: 'string', required: true },
+                enabled: { type: 'boolean', required: true },
+                config: { type: 'object', required: true, additionalProperties: true },
+              },
+            },
+          },
+          removed: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string', required: true },
+                version: { type: 'string', required: true },
+                enabled: { type: 'boolean', required: true },
+                config: { type: 'object', required: true, additionalProperties: true },
+              },
+            },
+          },
+          changed: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string', required: true },
+                changes: { type: 'array', required: true, items: { type: 'string' } },
+                from: {
+                  type: 'object',
+                  required: true,
+                  additionalProperties: false,
+                  properties: {
+                    name: { type: 'string', required: true },
+                    version: { type: 'string', required: true },
+                    enabled: { type: 'boolean', required: true },
+                    config: { type: 'object', required: true, additionalProperties: true },
+                  },
+                },
+                to: {
+                  type: 'object',
+                  required: true,
+                  additionalProperties: false,
+                  properties: {
+                    name: { type: 'string', required: true },
+                    version: { type: 'string', required: true },
+                    enabled: { type: 'boolean', required: true },
+                    config: { type: 'object', required: true, additionalProperties: true },
+                  },
+                },
+              },
+            },
+          },
+          conflict: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                name: { type: 'string', required: true },
+                currentVersion: { type: 'string', required: true },
+                importVersion: { type: 'string', required: true },
+              },
+            },
+          },
           unchanged: { type: 'array', required: true, items: { type: 'string' } },
           settingsChanged: { type: 'boolean', required: true },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              added: { type: 'integer', required: true },
+              removed: { type: 'integer', required: true },
+              changed: { type: 'integer', required: true },
+              conflict: { type: 'integer', required: true },
+              unchanged: { type: 'integer', required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -120,6 +225,7 @@ export function apply(ctx) {
         text: `profile import ${value.applied ? 'applied' : 'plan'}: +${value.summary.added} -${value.summary.removed} ~${value.summary.changed} conflicts ${value.summary.conflict}${value.writtenPath ? ` -> ${value.writtenPath}` : ' (dry run)'}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun !== false,
     async execute(args) {
       const exported = await loadProfile(args, 'exported', 'exportPath', 'exported profile')
       const validation = validateProfile(exported.value)
@@ -171,7 +277,18 @@ export function apply(ctx) {
           pluginCount: { type: 'integer', required: true },
           enabledCount: { type: 'integer', required: true },
           settingsKeys: { type: 'integer', required: true },
-          errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          errors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                path: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -181,6 +298,7 @@ export function apply(ctx) {
           : `profile check failed: ${value.errors.length} error(s), first at ${value.errors[0]?.path || 'profile'}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { value } = await loadProfile(args, 'input', 'inputPath', 'profile')
       const normalized = exportProfile(value)

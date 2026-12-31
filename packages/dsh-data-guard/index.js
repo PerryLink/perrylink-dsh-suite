@@ -111,7 +111,7 @@ async function inputText(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'data_scan',
     description:
@@ -143,6 +143,7 @@ export function apply(ctx) {
           : `data guard: ${value.total} finding(s) in ${value.characters} characters (highest: ${value.summary.highest}; types: ${value.summary.byType.map((item) => item.type).join(', ')})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const rules = await loadRules(args)
       const text = await inputText(args)
@@ -166,7 +167,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'data_redact',
     description:
-      'Redact phone numbers, emails, ID cards, bank cards, and API keys from text, replacing each match with [REDACTED:TYPE]. Returns the redacted text, replacement count, and severity summary. Performs no network access.',
+      'Redact phone numbers, emails, ID cards, bank cards, and API keys from text, replacing each match with [REDACTED:TYPE]. Returns the redacted text, replacement count, and severity summary.',
     parameters: {
       text: { type: 'string', description: 'Inline text to redact.' },
       textPath: { type: 'string', description: 'UTF-8 file to redact; ignored when text is set.' },
@@ -194,6 +195,7 @@ export function apply(ctx) {
           : `data guard: redacted ${value.replacements} item(s) (${value.summary.byType.map((item) => `${item.type}×${item.count}`).join(', ')})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const rules = await loadRules(args)
       const text = await inputText(args)

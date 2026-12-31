@@ -30,11 +30,11 @@ async function loadAssets(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'maintenance_score',
     description:
-      'Score one asset from 0 to 100 for maintenance risk using runtime hours, cycles, temperature, vibration, and days since service. Returns the score, level, per-metric reasons, and missing metrics. Uses default or caller-supplied thresholds; it does not read sensors.',
+      'Score one asset from 0 to 100 for maintenance risk using runtime hours, cycles, temperature, vibration, and days since service. Returns the score, level, per-metric reasons, and missing…',
     parameters: {
       asset: {
         type: 'object',
@@ -62,10 +62,34 @@ export function apply(ctx) {
           reasons: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                metric: { type: 'string', required: true },
+                label: { type: 'string', required: true },
+                value: { type: 'number', required: true },
+                unit: { type: 'string', required: true },
+                severity: { type: 'string', required: true },
+                warn: { type: 'number', required: true },
+                critical: { type: 'number', required: true },
+                points: { type: 'number', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
           },
           missing: { type: 'array', required: true, items: { type: 'string' } },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              scored: { type: 'integer', required: true },
+              triggered: { type: 'integer', required: true },
+              missing: { type: 'integer', required: true },
+              weightedPoints: { type: 'number', required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -73,6 +97,7 @@ export function apply(ctx) {
         text: `maintenance ${value.id}: risk ${value.score}/100 (${value.level}), ${value.reasons.length} triggered, ${value.missing.length} metrics missing`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const asset = await loadAsset(args)
       return scoreAsset(asset, args?.thresholds)
@@ -88,7 +113,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'maintenance_plan',
     description:
-      'Score and rank a list of assets into a maintenance plan for a day horizon. Returns due items with due bands, recommendations, and reasons, plus counts for deferred and monitor-only assets. Heuristic planning, not a live monitoring feed.',
+      'Score and rank a list of assets into a maintenance plan for a day horizon. Returns due items with due bands, recommendations, and reasons, plus counts for deferred and monitor-only assets.',
     parameters: {
       assets: {
         type: 'array',
@@ -113,14 +138,71 @@ export function apply(ctx) {
           items: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                score: { type: 'integer', required: true },
+                level: { type: 'string', required: true },
+                dueInDays: { type: 'integer', required: true },
+                action: { type: 'string', required: true },
+                topMetric: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+                recommendation: { type: 'string', required: true },
+                reasons: {
+                  type: 'array',
+                  required: true,
+                  items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      metric: { type: 'string', required: true },
+                      label: { type: 'string', required: true },
+                      value: { type: 'number', required: true },
+                      unit: { type: 'string', required: true },
+                      severity: { type: 'string', required: true },
+                      warn: { type: 'number', required: true },
+                      critical: { type: 'number', required: true },
+                      points: { type: 'number', required: true },
+                      message: { type: 'string', required: true },
+                    },
+                  },
+                },
+                missing: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
           },
           warnings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                index: { type: 'integer' },
+              },
+            },
           },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              assets: { type: 'integer', required: true },
+              scored: { type: 'integer', required: true },
+              included: { type: 'integer', required: true },
+              immediate: { type: 'integer', required: true },
+              urgent: { type: 'integer', required: true },
+              planned: { type: 'integer', required: true },
+              watch: { type: 'integer', required: true },
+              monitor: { type: 'integer', required: true },
+              deferred: { type: 'integer', required: true },
+              incomplete: { type: 'integer', required: true },
+              horizonDays: { type: 'integer', required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -128,6 +210,7 @@ export function apply(ctx) {
         text: `maintenance plan (${value.horizonDays}d): ${value.items.length} due, ${value.summary.immediate} immediate, ${value.summary.deferred} deferred, ${value.summary.monitor} monitor-only`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const assets = await loadAssets(args)
       return planMaintenance(assets, { horizonDays: args?.horizonDays })

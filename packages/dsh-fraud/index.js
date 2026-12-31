@@ -62,11 +62,11 @@ const RULES_SCHEMA = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'fraud_scan',
     description:
-      'Scan transactions for duplicate invoices, rounded amounts, weekend/holiday dates, split payments, vendor-employee name matches and over-threshold amounts. Returns findings, a 0-100 risk score and a summary.',
+      'Scan transactions for duplicate invoices, rounded amounts, weekend/holiday dates, split payments, vendor-employee name matches and over-threshold amounts. Returns findings, a 0-100 risk score…',
     parameters: {
       txns: {
         type: 'array',
@@ -85,7 +85,25 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ruleId: { type: 'string', required: true },
+                code: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                txnIds: { type: 'array', required: true, items: { type: 'string' } },
+                invoiceId: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                vendor: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                employee: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                amount: { type: 'number' },
+                total: { type: 'number' },
+                threshold: { type: 'number' },
+                windowDays: { type: 'integer' },
+                date: { oneOf: [{ type: 'string' }, { type: 'null' }] },
+                message: { type: 'string', required: true },
+              },
+            },
           },
           score: { type: 'integer', required: true },
           summary: {
@@ -114,6 +132,7 @@ export function apply(ctx) {
         text: `fraud scan: score ${value.score}/100 — ${value.summary.total} findings on ${value.summary.flaggedTransactions}/${value.summary.scanned} transactions`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const txns = await loadTransactions(args)
       const loaded = await loadRules(args)
@@ -154,12 +173,26 @@ export function apply(ctx) {
           errors: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                field: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
           },
           warnings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                field: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
           },
           rules: RULES_SCHEMA,
         },
@@ -169,6 +202,7 @@ export function apply(ctx) {
         text: `fraud rules (${value.source}): ${value.valid ? 'valid' : `${value.errors.length} errors`} — ${value.warnings.length} warnings`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const action = args?.action === 'validate' ? 'validate' : 'list'
       const loaded = await loadRules(args)

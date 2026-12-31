@@ -45,11 +45,11 @@ async function loadNames(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'sanctions_screen',
     description:
-      'Screen names against a local sanctions-style list. Normalises case, spaces, punctuation, and diacritics, then compares token sets; returns each hit with a 0–100 score, match type, matched alias, list, and country, plus unmatched names and a summary. Every hit is for human review, not a legal determination.',
+      'Screen names against a local sanctions-style list. Normalises case, spaces, punctuation, and diacritics, then compares token sets; returns each hit with a 0–100 score, match type, matched…',
     parameters: {
       names: { type: 'array', items: { type: 'string' }, description: 'Names to screen.' },
       namesPath: { type: 'string', description: 'Path to a names JSON array, { names: [...] }, or one-name-per-line file; ignored when names is supplied.' },
@@ -61,7 +61,26 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          hits: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          hits: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                query: { type: 'string', required: true },
+                entryId: { type: 'string', required: true },
+                entryName: { type: 'string', required: true },
+                matchedName: { type: 'string', required: true },
+                matchedAlias: { oneOf: [{ type: 'string' }, { type: 'null' }], required: true },
+                matchType: { type: 'string', required: true },
+                score: { type: 'integer', required: true },
+                band: { type: 'string', required: true },
+                list: { type: 'string', required: true },
+                country: { type: 'string', required: true },
+              },
+            },
+          },
           unmatched: { type: 'array', required: true, items: { type: 'string' } },
           summary: {
             type: 'object',
@@ -87,6 +106,7 @@ export function apply(ctx) {
         text: `sanctions screen: ${value.hits.length} hit(s) for ${value.summary.names} name(s) against ${value.summary.entries} entries (${value.summary.high} high, ${value.summary.medium} medium, ${value.summary.low} low)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = listFile(args)
       let raw
@@ -128,9 +148,45 @@ export function apply(ctx) {
           total: { type: 'integer', required: true },
           malformed: { type: 'integer', required: true },
           aliases: { type: 'integer', required: true },
-          lists: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          countries: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          entries: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          lists: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                list: { type: 'string', required: true },
+                count: { type: 'integer', required: true },
+              },
+            },
+          },
+          countries: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                country: { type: 'string', required: true },
+                count: { type: 'integer', required: true },
+              },
+            },
+          },
+          entries: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                name: { type: 'string', required: true },
+                aliases: { type: 'array', required: true, items: { type: 'string' } },
+                country: { type: 'string', required: true },
+                list: { type: 'string', required: true },
+              },
+            },
+          },
           truncated: { type: 'boolean', required: true },
         },
       },
@@ -141,6 +197,7 @@ export function apply(ctx) {
           : `sanctions list not found: ${value.path}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = listFile(args)
       let exists = true

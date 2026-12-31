@@ -21,11 +21,11 @@ async function loadPermit(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'permit_check',
     description:
-      'Check a permit-to-work record offline. Verifies required fields, built-in high-risk controls (hot work, confined space, working at height, electrical, excavation, lifting), required approvals, validity period, and expiry at a given time. Returns findings, missing controls/approvals, and a ready/pending/expired/blocked decision.',
+      'Check a permit-to-work record offline. Verifies required fields, built-in high-risk controls (hot work, confined space, working at height, electrical, excavation, lifting), required approvals…',
     parameters: {
       permit: {
         type: 'object',
@@ -53,11 +53,41 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                severity: { type: 'string', required: true },
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                index: { type: 'integer' },
+                type: { type: 'string' },
+                control: { type: 'string' },
+                hazards: { type: 'integer' },
+                start: { type: 'string' },
+                end: { type: 'string' },
+                role: { type: 'string' },
+                at: { type: 'string' },
+                status: { type: 'string' },
+              },
+            },
           },
           missingControls: { type: 'array', required: true, items: { type: 'string' } },
           missingApprovals: { type: 'array', required: true, items: { type: 'string' } },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              findings: { type: 'integer', required: true },
+              critical: { type: 'integer', required: true },
+              high: { type: 'integer', required: true },
+              medium: { type: 'integer', required: true },
+              low: { type: 'integer', required: true },
+              info: { type: 'integer', required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -65,6 +95,7 @@ export function apply(ctx) {
         text: `permit ${value.id || '(no id)'}: ${value.decision} — ${value.findings.length} findings, ${value.missingControls.length} missing controls, ${value.missingApprovals.length} missing approvals`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const permit = await loadPermit(args)
       return checkPermit(permit, args?.now)
@@ -80,7 +111,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'permit_approve',
     description:
-      'Record one approval on a permit-to-work JSON file. Rejects duplicate, future-dated, expired, terminal, or control-blocked permits. Writes the updated permit to outPath, or back to permitPath when outPath is omitted, and returns the resulting check decision.',
+      'Record one approval on a permit-to-work JSON file. Rejects duplicate, future-dated, expired, terminal, or control-blocked permits. Writes the updated permit to outPath, or back to permitPath…',
     parameters: {
       permitPath: {
         type: 'string',
@@ -109,7 +140,25 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                severity: { type: 'string', required: true },
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                index: { type: 'integer' },
+                type: { type: 'string' },
+                control: { type: 'string' },
+                hazards: { type: 'integer' },
+                start: { type: 'string' },
+                end: { type: 'string' },
+                role: { type: 'string' },
+                at: { type: 'string' },
+                status: { type: 'string' },
+              },
+            },
           },
           permit: { type: 'object', additionalProperties: true },
           error: { type: 'string' },

@@ -19,7 +19,7 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'approval_evaluate',
     description:
@@ -38,7 +38,19 @@ export function apply(ctx) {
         properties: {
           action: { type: 'string', required: true, enum: ['allow', 'ask', 'deny'] },
           matched: { type: 'array', required: true, items: { type: 'string' } },
-          matchedRules: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          matchedRules: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                action: { type: 'string', required: true, enum: ['allow', 'ask', 'deny'] },
+                reason: { type: 'string', required: true },
+              },
+            },
+          },
           matchedRuleId: { type: 'string', required: true },
           reason: { type: 'string', required: true },
           defaultApplied: { type: 'boolean', required: true },
@@ -51,6 +63,7 @@ export function apply(ctx) {
         text: `approval ${value.action.toUpperCase()} for ${value.matched.length ? value.matched.join(', ') : 'no matching rule'} — ${value.reason}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { input, source } = await loadRules(args)
       const result = evaluateApproval(input, args)
@@ -76,7 +89,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'approval_rules',
     description:
-      'List and validate approval rules. Returns normalized rules and one error per missing/duplicate id, invalid action, risk, tool filter, or amount threshold. Use mode validate to return only the verdict and issues.',
+      'List and validate approval rules. Returns normalized rules and one error per missing/duplicate id, invalid action, risk, tool filter, or amount threshold. Use mode validate to return only the…',
     parameters: {
       mode: { type: 'string', enum: ['list', 'validate'], description: 'list (default) returns rules plus issues; validate returns only the verdict and issues.' },
       path: { type: 'string', description: 'Rules JSON path; defaults to .dsh-approval/rules.json.' },
@@ -91,9 +104,48 @@ export function apply(ctx) {
           source: { type: 'string', required: true },
           count: { type: 'integer', required: true },
           valid: { type: 'boolean', required: true },
-          errors: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          warnings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          rules: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          errors: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                index: { type: 'integer' },
+                ruleId: { type: 'string' },
+              },
+            },
+          },
+          warnings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
+          },
+          rules: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                tool: { type: 'string', required: true },
+                risk: { type: 'string', required: true },
+                amountOver: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                action: { type: 'string', required: true },
+                reason: { type: 'string', required: true },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -103,6 +155,7 @@ export function apply(ctx) {
           : `approval rules: ${value.count} rules (${value.valid ? 'valid' : `${value.errors.length} errors`}); ${value.rules.map((rule) => `${rule.id}:${rule.action}`).join(', ')}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { input, source } = await loadRules(args)
       const mode = args?.mode === 'validate' ? 'validate' : 'list'

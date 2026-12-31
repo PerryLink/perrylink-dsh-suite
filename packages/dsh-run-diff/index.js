@@ -84,7 +84,7 @@ async function loadTrace(args, inlineKey, pathKey, fallback) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'diff_runs',
     description:
@@ -193,6 +193,7 @@ export function apply(ctx) {
         ].join('; '),
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const a = await loadTrace(args, 'a', 'aPath', DEFAULT_A_PATH)
       const b = await loadTrace(args, 'b', 'bPath', DEFAULT_B_PATH)

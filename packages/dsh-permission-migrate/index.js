@@ -88,11 +88,11 @@ async function loadRules(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'permission_migrate',
     description:
-      'Convert a Claude Code settings permissions block (allow, deny, ask) into DSH-style rules {action, tool, pattern, raw}. Returns the rules, per-action counts, migration warnings, and a JSON or YAML rendering.',
+      'Convert a Claude Code settings permissions block (allow, deny, ask) into DSH-style rules {action, tool, pattern, raw}. Returns the rules, per-action counts, migration warnings, and a JSON or…',
     parameters: {
       settingsPath: {
         type: 'string',
@@ -136,6 +136,7 @@ export function apply(ctx) {
         text: `permission migrate: ${value.total} rules (${value.byAction.allow} allow, ${value.byAction.deny} deny, ${value.byAction.ask} ask), ${value.warnings.length} warning(s), format ${value.format}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const settings = await loadSettings(args)
       const migrated = migrateSettings(settings)
@@ -198,6 +199,7 @@ export function apply(ctx) {
         text: `permission validate: ${value.valid ? 'valid' : 'invalid'} — ${value.errors} error(s), ${value.warnings} warning(s) across ${value.total} rules`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const rules = await loadRules(args)
       return validateRules(rules)

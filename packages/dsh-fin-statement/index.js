@@ -30,7 +30,7 @@ async function loadStatement(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'statement_check',
     description:
@@ -49,7 +49,23 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                assets: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                liabilities: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                equity: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                liabilitiesAndEquity: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                reported: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                computed: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                difference: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           summary: {
             type: 'object',
@@ -64,13 +80,75 @@ export function apply(ctx) {
               info: { type: 'integer', required: true },
             },
           },
-          totals: { type: 'object', required: true, additionalProperties: true },
-          checks: { type: 'object', required: true, additionalProperties: true },
+          totals: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              assets: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              liabilities: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              equity: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              revenue: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              expenses: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              netIncome: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+            },
+          },
+          checks: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              balance: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  checked: { type: 'boolean', required: true },
+                  ok: { type: 'boolean', required: true },
+                  assets: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  liabilities: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  equity: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  liabilitiesAndEquity: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  difference: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                },
+              },
+              netIncome: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  checked: { type: 'boolean', required: true },
+                  ok: { type: 'boolean', required: true },
+                  reported: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  computed: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                  difference: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+                },
+              },
+            },
+          },
           tolerance: { type: 'number', required: true },
           anomalies: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                value: { type: 'number' },
+                assets: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                liabilities: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                equity: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                liabilitiesAndEquity: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                reported: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                computed: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                difference: { oneOf: [{ type: 'number' }, { type: 'null' }] },
+                netIncome: { type: 'number' },
+              },
+            },
           },
         },
       },
@@ -79,6 +157,7 @@ export function apply(ctx) {
         text: `statement: ${value.ok ? 'balanced' : 'review needed'} — ${value.summary.total} findings (${value.summary.high} high), ${value.anomalies.length} anomalies`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const statement = await loadStatement(args)
       return {
@@ -102,8 +181,29 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          totals: { type: 'object', required: true, additionalProperties: true },
-          ratios: { type: 'object', required: true, additionalProperties: true },
+          totals: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              assets: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              liabilities: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              equity: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              revenue: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              expenses: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              netIncome: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+            },
+          },
+          ratios: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              debtRatio: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              netMargin: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+              expenseRatio: { oneOf: [{ type: 'number' }, { type: 'null' }], required: true },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -111,6 +211,7 @@ export function apply(ctx) {
         text: `debt ${value.ratios.debtRatio ?? 'n/a'}, net margin ${value.ratios.netMargin ?? 'n/a'}, expense ${value.ratios.expenseRatio ?? 'n/a'}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const result = ratios(await loadStatement(args))
       return {

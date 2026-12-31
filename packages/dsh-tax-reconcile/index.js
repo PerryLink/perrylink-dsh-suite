@@ -23,7 +23,7 @@ async function loadRecords(args, inlineKey, pathKey, defaultPath, rootKey) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'tax_reconcile',
     description:
@@ -71,27 +71,96 @@ export function apply(ctx) {
           matched: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                no: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                amount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                tax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           missingInFiling: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                no: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                amount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                tax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           missingInLedger: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                no: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                amount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                tax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           amountDiffs: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                no: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                amount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                tax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                deltaFiling: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                deltaLedger: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           taxDiffs: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                no: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                amount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                tax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                filingTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerAmount: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                ledgerTax: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                deltaFiling: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+                deltaLedger: { required: true, oneOf: [{ type: 'number' }, { type: 'null' }] },
+              },
+            },
           },
           summary: {
             type: 'object',
@@ -126,6 +195,7 @@ export function apply(ctx) {
         text: `tax reconciliation: ${value.summary.matched} matched, ${value.summary.missingInFiling} missing in filing, ${value.summary.missingInLedger} missing in ledger, ${value.summary.amountDiffs} amount diffs, ${value.summary.taxDiffs} tax diffs — ${value.summary.ok ? 'balanced' : 'needs review'}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const invoices = await loadRecords(args, 'invoices', 'invoicesPath', DEFAULT_INVOICES_PATH, 'invoices')
       const filings = await loadRecords(args, 'filings', 'filingsPath', DEFAULT_FILINGS_PATH, 'filings')

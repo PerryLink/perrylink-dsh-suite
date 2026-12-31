@@ -1,6 +1,6 @@
 # MCP gateway — detail
 
-`@perrylink/dsh-mcp-gateway` keeps a local inventory of MCP servers and a tool-call policy, so an agent can ask before reaching a server. It is a decision and audit tool, not a network component.
+`dsh-mcp-gateway` keeps a local inventory of MCP servers and a tool-call policy, so an agent can ask before reaching a server. It is a decision and audit tool, not a network component.
 
 ## Implemented
 

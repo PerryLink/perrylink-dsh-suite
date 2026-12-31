@@ -25,9 +25,9 @@ async function readJsonFile(file) {
 }
 
 async function writeJsonFile(file, value) {
-  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })
   const tmp = `${file}.tmp`
-  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
   await fs.rename(tmp, file)
 }
 
@@ -79,11 +79,11 @@ const ATTESTATION_SCHEMA = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'sandbox_attest',
     description:
-      'Build a normalized sandbox attestation from an inline config or config file. Returns the attestation, its canonical JSON, a sha256 digest, and validation warnings; optionally writes the result to outPath.',
+      'Build a normalized sandbox attestation from an inline config or config file. Returns the attestation, its canonical JSON, a sha256 digest, and validation warnings; optionally writes the result…',
     parameters: {
       config: {
         type: 'object',
@@ -119,6 +119,7 @@ export function apply(ctx) {
         text: `sandbox attestation ${value.attestation.sandboxMode}: sha256 ${value.hash.slice(0, 12)}… (${value.valid ? 'valid' : `${value.errors.length} error(s)`})${value.written ? ` — written to ${value.outPath}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => !args?.outPath,
     async execute(args) {
       let config
       if (args?.config !== undefined && args.config !== null && typeof args.config === 'object') {
@@ -214,6 +215,7 @@ export function apply(ctx) {
           : 'sandbox drift: no changes',
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const baseline = await loadSnapshot(args?.baseline, args?.baselinePath, 'baseline')
       const current = await loadSnapshot(args?.current, args?.currentPath, 'current')

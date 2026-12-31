@@ -55,11 +55,11 @@ const RULE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'mcp_policy_check',
     description:
-      'Evaluate one MCP server/tool pair against the local policy. Returns allow, ask, or deny with all matching rules and the winning reason; unmatched calls use the policy default (ask unless configured otherwise).',
+      'Evaluate one MCP server/tool pair against the local policy. Returns allow, ask, or deny with all matching rules and the winning reason; unmatched calls use the policy default (ask unless…',
     parameters: {
       server: { type: 'string', required: true, description: 'MCP server name.' },
       tool: { type: 'string', required: true, description: 'MCP tool name.' },
@@ -98,6 +98,7 @@ export function apply(ctx) {
         text: `mcp policy ${value.action.toUpperCase()} ${value.server}/${value.tool}${value.matchedIds.length ? ` (rules: ${value.matchedIds.join(', ')})` : ` (default: ${value.defaultAction})`} — ${value.reason}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args?.path ?? DEFAULT_POLICY_PATH)
       const { policy, source } = await loadPolicy(file)
@@ -156,6 +157,7 @@ export function apply(ctx) {
           : `mcp policy: ${value.total} rule(s) — ${value.byAction.allow} allow, ${value.byAction.ask} ask, ${value.byAction.deny} deny; default ${value.defaultAction}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args?.path ?? DEFAULT_POLICY_PATH)
       const { policy, source } = await loadPolicy(file)

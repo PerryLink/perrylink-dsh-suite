@@ -28,11 +28,11 @@ function asOfIso(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'ip_add',
     description:
-      'Add one asset to a local IP portfolio JSON file. The asset type must be patent, trademark, or copyright; the id is generated when omitted and suffixed when duplicated. Returns the stored asset and the new total.',
+      'Add one asset to a local IP portfolio JSON file. The asset type must be patent, trademark, or copyright; the id is generated when omitted and suffixed when duplicated. Returns the stored asset…',
     parameters: {
       portfolioPath: {
         type: 'string',
@@ -53,7 +53,22 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          asset: { type: 'object', required: true, additionalProperties: true },
+          asset: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              type: { type: 'string', required: true, enum: ASSET_TYPES },
+              title: { type: 'string', required: true },
+              owner: { type: 'string' },
+              jurisdiction: { type: 'string' },
+              filedAt: { type: 'string' },
+              grantedAt: { type: 'string' },
+              renewalAt: { type: 'string' },
+              status: { type: 'string', required: true, enum: ASSET_STATUSES },
+            },
+          },
           total: { type: 'integer', required: true },
           path: { type: 'string', required: true },
         },
@@ -95,7 +110,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'ip_check',
     description:
-      'Check an IP portfolio for missing fields, invalid dates, date-order problems, expired assets, assets inside the renewal window, and missing renewal dates. Returns severity counts and a sorted finding list.',
+      'Check an IP portfolio for missing fields, invalid dates, date-order problems, expired assets, assets inside the renewal window, and missing renewal dates. Returns severity counts and a sorted…',
     parameters: {
       portfolioPath: {
         type: 'string',
@@ -128,7 +143,26 @@ export function apply(ctx) {
               renewalDue: { type: 'integer', required: true },
             },
           },
-          findings: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          findings: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                assetId: { type: 'string', required: true },
+                kind: { type: 'string', required: true },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                value: { type: 'string' },
+                filedAt: { type: 'string' },
+                grantedAt: { type: 'string' },
+                renewalAt: { type: 'string' },
+                daysLeft: { type: 'integer' },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -136,6 +170,7 @@ export function apply(ctx) {
         text: `ip_check: ${value.summary.assets} asset(s), ${value.summary.findings} finding(s) — ${value.summary.expired} expired, ${value.summary.renewalDue} renewal-due`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const portfolio = await loadPortfolio(args)
       return checkPortfolio(portfolio, {
@@ -168,7 +203,23 @@ export function apply(ctx) {
           format: { type: 'string', required: true },
           rows: { type: 'integer', required: true },
           content: { type: 'string', required: true },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              assets: { type: 'integer', required: true },
+              findings: { type: 'integer', required: true },
+              critical: { type: 'integer', required: true },
+              high: { type: 'integer', required: true },
+              medium: { type: 'integer', required: true },
+              low: { type: 'integer', required: true },
+              info: { type: 'integer', required: true },
+              missingFields: { type: 'integer', required: true },
+              expired: { type: 'integer', required: true },
+              renewalDue: { type: 'integer', required: true },
+            },
+          },
           outPath: { type: 'string', description: 'Present when outPath was supplied.' },
           bytes: { type: 'integer', description: 'Present when outPath was supplied.' },
         },
@@ -180,6 +231,7 @@ export function apply(ctx) {
           : `ip_report: ${value.format}, ${value.rows} row(s)`,
       }],
     },
+    isConcurrencySafe: (args) => !(typeof args?.outPath === 'string' && args.outPath.trim()),
     async execute(args) {
       const portfolio = await loadPortfolio(args)
       const report = reportPortfolio(portfolio, {

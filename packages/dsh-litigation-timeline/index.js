@@ -59,11 +59,11 @@ function bounds(events) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'timeline_extract',
     description:
-      'Extract dated events from text and return them in chronological order. Recognises 2026-01-02, 2026年1月2日, Jan 2, 2026, and 2 January 2026. Event text is the remainder of the date line; a leading label before the date is used when nothing follows.',
+      'Extract dated events from text and return them in chronological order. Recognises 2026-01-02, 2026年1月2日, Jan 2, 2026, and 2 January 2026. Event text is the remainder of the date line; a leading…',
     parameters: {
       text: { type: 'string', description: 'Inline text to scan.' },
       textPath: { type: 'string', description: 'Path to a UTF-8 file; ignored when text is supplied.' },
@@ -73,7 +73,21 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          events: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          events: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                date: { type: 'string', required: true },
+                text: { type: 'string', required: true },
+                raw: { type: 'string', required: true },
+                line: { type: 'integer', required: true },
+                index: { type: 'integer', required: true },
+              },
+            },
+          },
           count: { type: 'integer', required: true },
           firstDate: { type: 'string', required: true },
           lastDate: { type: 'string', required: true },
@@ -86,6 +100,7 @@ export function apply(ctx) {
           : `timeline extract: ${value.count} event(s), ${value.firstDate} → ${value.lastDate}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { events, count, firstDate, lastDate } = bounds(extractTimeline(await loadText(args)))
       return { events, count, firstDate, lastDate }
@@ -96,7 +111,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'timeline_gaps',
     description:
-      'Check a timeline for the largest gap between consecutive events and for expected litigation stages that never appear. Accepts a timeline array, a { events } JSON file, or extracted text. Default stages: filing, service, answer, discovery, trial, judgment.',
+      'Check a timeline for the largest gap between consecutive events and for expected litigation stages that never appear. Accepts a timeline array, a { events } JSON file, or extracted text.',
     parameters: {
       timeline: { type: 'array', items: { type: 'object', additionalProperties: true }, description: 'Timeline events with date and text.' },
       timelinePath: { type: 'string', description: 'Path to a timeline JSON array or { events } file; ignored when timeline is supplied.' },
@@ -121,9 +136,46 @@ export function apply(ctx) {
           lastDate: { type: 'string', required: true },
           spanDays: { type: 'integer', required: true },
           largestGapDays: { type: 'integer', required: true },
-          gaps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          matchedStages: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
-          missingStages: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          gaps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                from: { type: 'string', required: true },
+                to: { type: 'string', required: true },
+                days: { type: 'integer', required: true },
+                fromEvent: { type: 'string', required: true },
+                toEvent: { type: 'string', required: true },
+              },
+            },
+          },
+          matchedStages: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stage: { type: 'string', required: true },
+                date: { type: 'string', required: true },
+                text: { type: 'string', required: true },
+              },
+            },
+          },
+          missingStages: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                stage: { type: 'string', required: true },
+                keywords: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
           missingStageNames: { type: 'array', required: true, items: { type: 'string' } },
           stageCoverage: { type: 'integer', required: true },
           expectedStages: { type: 'integer', required: true },
@@ -134,6 +186,7 @@ export function apply(ctx) {
         text: `timeline gaps: ${value.events} event(s), ${value.spanDays} days, largest gap ${value.largestGapDays} days; ${value.missingStages.length} stage(s) missing, coverage ${value.stageCoverage}%`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const timeline = await loadTimeline(args)
       const stages = Array.isArray(args?.stages) && args.stages.length > 0 ? args.stages : DEFAULT_STAGES
@@ -173,6 +226,7 @@ export function apply(ctx) {
         text: `timeline export: ${value.count} event(s) as ${value.format}${value.outputPath ? ` → ${value.outputPath}` : ''}`,
       }],
     },
+    isConcurrencySafe: (args) => !args?.outputPath,
     async execute(args) {
       const events = await loadTimeline(args)
       const format = args?.format === 'csv' ? 'csv' : 'md'

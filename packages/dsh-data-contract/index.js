@@ -38,7 +38,7 @@ const INLINE_JSON = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'contract_validate',
     description:
@@ -102,6 +102,7 @@ export function apply(ctx) {
         text: `contract ${value.contract.name}: ${value.valid ? 'valid' : `${value.summary.findings} finding(s)`} across ${value.summary.records} record(s)`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return validateContract(await loadData(args), await loadContract(args))
     },
@@ -181,6 +182,7 @@ export function apply(ctx) {
         text: `contract diff ${value.a.name} -> ${value.b.name}: +${value.summary.added} -${value.summary.removed} ~${value.summary.changed}, ${value.summary.unchanged} unchanged`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return diffContracts(await loadSide(args, 'a'), await loadSide(args, 'b'))
     },

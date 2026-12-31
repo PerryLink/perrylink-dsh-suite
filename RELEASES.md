@@ -10,7 +10,7 @@ All packages share one version. `v0.1.0` means all 59 packages at `0.1.0`; `v0.2
 |---|---|
 | `v0.1.0` | Publish every package whose `package.json` is `0.1.0` |
 | `dsh-egress@0.1.0` | Publish only `dsh-egress` |
-| `@perrylink/dsh-mcp-gateway@0.1.0` | Publish only the scoped gateway |
+| `dsh-mcp-gateway@0.1.0` | Publish only the MCP gateway |
 
 The release workflow validates that the tag version matches every selected package before it starts publishing.
 

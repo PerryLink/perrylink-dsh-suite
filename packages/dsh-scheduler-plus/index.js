@@ -47,7 +47,7 @@ function jobSummary(job) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'job_add',
     description:
@@ -65,7 +65,22 @@ export function apply(ctx) {
         type: 'object',
         additionalProperties: false,
         properties: {
-          job: { type: 'object', required: true, additionalProperties: true },
+          job: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              id: { type: 'string', required: true },
+              intervalMinutes: { type: 'number', required: true },
+              command: { type: 'string', required: true },
+              dependsOn: { type: 'array', required: true, items: { type: 'string' } },
+              retries: { type: 'integer', required: true },
+              status: { type: 'string', required: true },
+              nextRun: { type: 'string', required: true },
+              lastRun: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+              failures: { type: 'integer', required: true },
+            },
+          },
           total: { type: 'integer', required: true },
         },
       },
@@ -108,7 +123,28 @@ export function apply(ctx) {
           due: { type: 'integer', required: true },
           running: { type: 'integer', required: true },
           failed: { type: 'integer', required: true },
-          jobs: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          jobs: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                intervalMinutes: { type: 'number', required: true },
+                command: { type: 'string', required: true },
+                dependsOn: { type: 'array', required: true, items: { type: 'string' } },
+                retries: { type: 'integer', required: true },
+                status: { type: 'string', required: true },
+                nextRun: { type: 'string', required: true },
+                lastRun: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+                lastStatus: { required: true, oneOf: [{ type: 'string' }, { type: 'null' }] },
+                failures: { type: 'integer', required: true },
+                due: { type: 'boolean', required: true },
+                blockedBy: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
         },
       },
       render: (_args, value) => [{
@@ -116,6 +152,7 @@ export function apply(ctx) {
         text: `jobs: ${value.total} total, ${value.due} due, ${value.running} running, ${value.failed} failed`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const jobs = await readJobs(stateFile(args))
       const now = new Date().toISOString()
@@ -189,6 +226,7 @@ export function apply(ctx) {
           : `job ${value.mode}: ${value.dispatched.length} dispatched, ${value.skipped.length} skipped, ${value.remainingDue} due`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const file = stateFile(args)
       const jobs = await readJobs(file)

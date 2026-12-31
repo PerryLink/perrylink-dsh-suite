@@ -1,6 +1,6 @@
 {
   "name": "dsh-review-inbox",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local human-review queue with risk, assignee, and SLA tracking for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",
@@ -25,11 +25,15 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "capabilities": []
+    "capabilities": [
+      "tools:register",
+      "fs:read",
+      "fs:write"
+    ]
   },
   "engines": {
     "dsh": ">=0.3.0-rc.4 <0.5.0-0",
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "license": "Apache-2.0",
   "keywords": [

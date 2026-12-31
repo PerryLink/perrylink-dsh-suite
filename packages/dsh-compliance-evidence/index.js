@@ -61,11 +61,11 @@ function gapOutput(report) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'evidence_collect',
     description:
-      'Scan a directory of JSONL audit records, map each record to SOC 2, ISO 27001, or MLPS controls, and return an evidence pack with per-item SHA-256, a pack digest, gaps, and Markdown. Optionally writes the pack as JSON.',
+      'Scan a directory of JSONL audit records, map each record to SOC 2, ISO 27001, or MLPS controls, and return an evidence pack with per-item SHA-256, a pack digest, gaps, and Markdown. Optionally…',
     parameters: {
       evidenceDir: { type: 'string', required: true, description: 'Directory containing *.jsonl evidence records.' },
       controlsPath: { type: 'string', description: `Control definitions JSON; defaults to eight built-in controls. Example: ${DEFAULT_CONTROLS_PATH}.` },
@@ -84,7 +84,22 @@ export function apply(ctx) {
           files: { type: 'array', required: true, items: { type: 'string' } },
           gapCount: { type: 'integer', required: true },
           coveredControls: { type: 'integer', required: true },
-          gaps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          gaps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                framework: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                status: { type: 'string', required: true, enum: ['missing', 'partial'] },
+                coveredEvidence: { type: 'array', required: true, items: { type: 'string' } },
+                missingEvidence: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
           markdown: { type: 'string', required: true },
           outputPath: { type: 'string', required: true },
         },
@@ -94,6 +109,7 @@ export function apply(ctx) {
         text: `evidence: ${value.itemCount} items from ${value.recordCount} records (${value.files.length} files); ${value.controlCount} controls, ${value.coveredControls} covered, ${value.gapCount} incomplete; sha256 ${value.sha256.slice(0, 12)}…`,
       }],
     },
+    isConcurrencySafe: (args) => !args?.outputPath,
     async execute(args) {
       const dir = resolveMaybe(process.cwd(), args.evidenceDir)
       const controls = await loadControls(args)
@@ -153,7 +169,22 @@ export function apply(ctx) {
           total: { type: 'integer', required: true },
           covered: { type: 'integer', required: true },
           incomplete: { type: 'integer', required: true },
-          gaps: { type: 'array', required: true, items: { type: 'object', additionalProperties: true } },
+          gaps: {
+            type: 'array',
+            required: true,
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                id: { type: 'string', required: true },
+                framework: { type: 'string', required: true },
+                title: { type: 'string', required: true },
+                status: { type: 'string', required: true, enum: ['missing', 'partial'] },
+                coveredEvidence: { type: 'array', required: true, items: { type: 'string' } },
+                missingEvidence: { type: 'array', required: true, items: { type: 'string' } },
+              },
+            },
+          },
           markdown: { type: 'string', required: true },
         },
       },
@@ -162,6 +193,7 @@ export function apply(ctx) {
         text: `evidence gaps: ${value.covered}/${value.total} controls covered, ${value.incomplete} incomplete`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args.evidencePath)
       const pack = await readJson(file, null)

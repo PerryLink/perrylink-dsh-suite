@@ -33,11 +33,11 @@ async function loadChecklist(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'grant_check',
     description:
-      'Check a grant application against a declarative checklist. Built-in checklist: nsfc (8 items: rationale, research content, research basis, budget, ethics, timeline, references, signatures). Returns findings and a pass/fail/skip summary. Section and regex rules read the text; sum rules read a structured budget object.',
+      'Check a grant application against a declarative checklist. Built-in checklist: nsfc (8 items: rationale, research content, research basis, budget, ethics, timeline, references, signatures).',
     parameters: {
       text: { type: 'string', description: 'Inline application text to check.' },
       textPath: { type: 'string', description: 'Path to a UTF-8 application file; ignored when text is set.' },
@@ -81,7 +81,28 @@ export function apply(ctx) {
           findings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                ruleId: { type: 'string', required: true },
+                type: { type: 'string', required: true, enum: ['section', 'regex', 'sum'] },
+                severity: { type: 'string', required: true, enum: ['critical', 'high', 'medium', 'low', 'info'] },
+                status: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                section: { type: 'string' },
+                length: { type: 'integer' },
+                minChars: { type: 'integer' },
+                line: { type: 'integer' },
+                excerpt: { type: 'string' },
+                itemsField: { type: 'string' },
+                totalField: { type: 'string' },
+                invalidIndexes: { type: 'array', items: { type: 'integer' } },
+                sum: { type: 'number' },
+                total: { type: 'number' },
+                difference: { type: 'number' },
+              },
+            },
           },
         },
       },
@@ -90,6 +111,7 @@ export function apply(ctx) {
         text: `grant ${value.checklist.id}: ${value.summary.score}/100 — ${value.summary.passed}/${value.summary.rules} rules passed, ${value.summary.failed} failed, ${value.summary.skipped} skipped, ${value.summary.findings} findings`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const checklist = await loadChecklist(args)
       const result = checkGrant(

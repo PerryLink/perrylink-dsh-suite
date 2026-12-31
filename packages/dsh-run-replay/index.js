@@ -87,7 +87,7 @@ function stepSchema() {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'replay_plan',
     description:
@@ -117,6 +117,7 @@ export function apply(ctx) {
         text: `replay plan: ${value.total} steps (${value.tools.join(', ') || 'none'})${value.written ? ` -> ${value.planPath}` : ' (dry run)'}`,
       }],
     },
+    isConcurrencySafe: (args) => args?.dryRun === true,
     async execute(args) {
       const plan = planReplay(await loadEvents(args))
       const file = planFile(args)
@@ -230,6 +231,7 @@ export function apply(ctx) {
         text: `replay diff ${value.ok ? 'OK' : 'DIFF'}: ${value.expected} expected, ${value.actual} actual; ${value.counts.missing} missing, ${value.counts.order} out of order, ${value.counts.mismatch} mismatched, ${value.counts.unexpected} unexpected`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return diffReplay(await loadPlan(args), await loadActual(args))
     },

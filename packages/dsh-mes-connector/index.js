@@ -22,11 +22,11 @@ async function loadRecords(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'mes_map',
     description:
-      'Map flat JSON records through an offline MES/ERP field mapping. Applies direct, number, date, or uppercase transforms, returns mapped records plus row errors and mapping validation errors. Reads local JSON only; it does not connect to a live MES.',
+      'Map flat JSON records through an offline MES/ERP field mapping. Applies direct, number, date, or uppercase transforms, returns mapped records plus row errors and mapping validation errors.',
     parameters: {
       records: {
         type: 'array',
@@ -53,7 +53,32 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           ok: { type: 'boolean', required: true },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              inputRows: { type: 'integer', required: true },
+              mappedRows: { type: 'integer', required: true },
+              fields: { type: 'integer', required: true },
+              rules: { type: 'integer', required: true },
+              transforms: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  direct: { type: 'integer', required: true },
+                  number: { type: 'integer', required: true },
+                  date: { type: 'integer', required: true },
+                  uppercase: { type: 'integer', required: true },
+                },
+              },
+              errors: { type: 'integer', required: true },
+              mappingErrors: { type: 'integer', required: true },
+              warnings: { type: 'integer', required: true },
+              ok: { type: 'boolean', required: true },
+            },
+          },
           records: {
             type: 'array',
             required: true,
@@ -62,17 +87,49 @@ export function apply(ctx) {
           errors: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                row: { type: 'integer' },
+                source: { type: 'string' },
+                target: { type: 'string' },
+                transform: { type: 'string' },
+              },
+            },
           },
           mappingErrors: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                index: { type: 'integer' },
+                name: { type: 'string' },
+                source: { type: 'string' },
+                target: { type: 'string' },
+                transform: { type: 'string' },
+              },
+            },
           },
           warnings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                field: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
           },
         },
       },
@@ -81,6 +138,7 @@ export function apply(ctx) {
         text: `MES map: ${value.summary.mappedRows}/${value.summary.inputRows} rows mapped, ${value.summary.errors} row errors, ${value.summary.mappingErrors} mapping errors`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const records = await loadRecords(args)
       const mapping = await loadMapping(args)
@@ -97,7 +155,7 @@ export function apply(ctx) {
   registerSuiteTool(ctx, defineTool({
     name: 'mes_validate',
     description:
-      'Validate an MES/ERP field mapping offline. Reports missing or ill-typed field lists and rules, unknown transforms, undeclared source/target fields, duplicate targets, and unused fields. Does not read or write records.',
+      'Validate an MES/ERP field mapping offline. Reports missing or ill-typed field lists and rules, unknown transforms, undeclared source/target fields, duplicate targets, and unused fields. Does…',
     parameters: {
       mapping: {
         type: 'object',
@@ -112,16 +170,57 @@ export function apply(ctx) {
         additionalProperties: false,
         properties: {
           ok: { type: 'boolean', required: true },
-          summary: { type: 'object', required: true, additionalProperties: true },
+          summary: {
+            type: 'object',
+            required: true,
+            additionalProperties: false,
+            properties: {
+              sourceFields: { type: 'integer', required: true },
+              targetFields: { type: 'integer', required: true },
+              rules: { type: 'integer', required: true },
+              transforms: {
+                type: 'object',
+                required: true,
+                additionalProperties: false,
+                properties: {
+                  direct: { type: 'integer', required: true },
+                  number: { type: 'integer', required: true },
+                  date: { type: 'integer', required: true },
+                  uppercase: { type: 'integer', required: true },
+                },
+              },
+            },
+          },
           errors: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+                field: { type: 'string' },
+                index: { type: 'integer' },
+                name: { type: 'string' },
+                source: { type: 'string' },
+                target: { type: 'string' },
+                transform: { type: 'string' },
+              },
+            },
           },
           warnings: {
             type: 'array',
             required: true,
-            items: { type: 'object', additionalProperties: true },
+            items: {
+              type: 'object',
+              additionalProperties: false,
+              properties: {
+                code: { type: 'string', required: true },
+                field: { type: 'string', required: true },
+                message: { type: 'string', required: true },
+              },
+            },
           },
         },
       },
@@ -130,6 +229,7 @@ export function apply(ctx) {
         text: `MES mapping: ${value.ok ? 'valid' : 'invalid'} — ${value.errors.length} errors, ${value.warnings.length} warnings, ${value.summary.rules} rules`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return validateMapping(args?.mapping)
     },

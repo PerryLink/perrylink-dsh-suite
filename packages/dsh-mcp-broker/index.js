@@ -32,9 +32,9 @@ async function readJson(file, fallback) {
 }
 
 async function writeJson(file, value) {
-  await fs.mkdir(path.dirname(file), { recursive: true })
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 })
   const tmp = `${file}.tmp`
-  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
+  await fs.writeFile(tmp, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
   await fs.rename(tmp, file)
 }
 
@@ -53,7 +53,7 @@ const LEASE_SCHEMA = {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'mcp_broker_issue',
     description:
@@ -212,6 +212,7 @@ export function apply(ctx) {
         text: `mcp leases: ${value.total} shown (${value.all} total; ${value.active} active, ${value.revoked} revoked, ${value.expired} expired) from ${value.path}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const file = resolveMaybe(process.cwd(), args?.path ?? DEFAULT_LEASES_PATH)
       const broker = await readJson(file, { leases: [] })

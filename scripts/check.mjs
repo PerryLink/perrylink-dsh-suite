@@ -6,8 +6,8 @@ const packagesDir = path.join(root, 'packages')
 const errors = []
 const toolNames = new Map()
 let count = 0
-// `@perrylink/dsh-contracts` is a zero-runtime contract package, not a DSH plugin.
-const nonPluginPackages = new Set(['@perrylink/dsh-contracts'])
+// `perrylink-dsh-contracts` is a zero-runtime contract package, not a DSH plugin.
+const nonPluginPackages = new Set(['perrylink-dsh-contracts'])
 
 const entries = await fs.readdir(packagesDir, { withFileTypes: true })
 for (const entry of entries.filter((item) => item.isDirectory())) {

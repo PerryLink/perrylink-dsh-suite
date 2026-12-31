@@ -6,7 +6,7 @@ const repo = 'PerryLink/perrylink-dsh-suite'
 const web = `https://github.com/${repo}`
 const git = `https://github.com/${repo}`
 const packagesDir = path.resolve(process.cwd(), 'packages')
-const nonPluginDirs = new Set(['dsh-contracts'])
+const nonPluginDirs = new Set(['perrylink-dsh-contracts'])
 const flagships = [
   'dsh-egress',
   'dsh-check-engine',

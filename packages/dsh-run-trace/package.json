@@ -25,11 +25,13 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "capabilities": []
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "engines": {
     "dsh": ">=0.3.0-rc.4 <0.5.0-0",
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "license": "Apache-2.0",
   "keywords": [

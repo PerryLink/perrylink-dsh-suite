@@ -66,7 +66,7 @@ async function loadDeps(args) {
 }
 
 export function apply(ctx) {
-  if (ctx?.fiber?.signal?.aborted) return
+  if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
   registerSuiteTool(ctx, defineTool({
     name: 'vuln_scan',
     description:
@@ -135,6 +135,7 @@ export function apply(ctx) {
           : `vuln scan: ${value.vulnerable} vulnerabilit${value.vulnerable === 1 ? 'y' : 'ies'} across ${value.dependencies} dependencies (highest: ${value.highest})`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { file: dbFile, db } = await loadDb(args)
       const deps = await loadDeps(args)
@@ -209,6 +210,7 @@ export function apply(ctx) {
           : `vuln db: ${value.total} advisor${value.total === 1 ? 'y' : 'ies'} at ${value.dbPath}`,
       }],
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const { file, db } = await loadDb(args)
       const filter = String(args?.package ?? '').trim().toLowerCase()
