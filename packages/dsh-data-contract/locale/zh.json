@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "数据契约",
-    "description": "按字段契约校验 JSON 数据，并比较两个契约版本的差异。"
+    "description": "按字段契约校验 JSON 数据，并比较两个契约版本的差异。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

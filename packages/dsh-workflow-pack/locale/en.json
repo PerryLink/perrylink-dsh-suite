@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Workflow pack",
-    "description": "Reusable workflow templates with dependency validation and topological planning."
+    "description": "Reusable workflow templates with dependency validation and topological planning.",
+    "detail": "docs/MARKET-en.md"
   }
 }

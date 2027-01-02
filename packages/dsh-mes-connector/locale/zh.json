@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "MES 映射连接器",
-    "description": "用声明式字段映射离线转换并校验 MES/ERP JSON 记录。"
+    "description": "用声明式字段映射离线转换并校验 MES/ERP JSON 记录。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

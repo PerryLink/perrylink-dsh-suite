@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Contract obligations",
-    "description": "Extract contract obligations and deadlines, then track them in a local ledger."
+    "description": "Extract contract obligations and deadlines, then track them in a local ledger.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Prompt-injection lab",
-    "description": "Offline prompt-injection test cases with hit, miss, and risk scoring."
+    "description": "Offline prompt-injection test cases with hit, miss, and risk scoring.",
+    "detail": "docs/MARKET-en.md"
   }
 }

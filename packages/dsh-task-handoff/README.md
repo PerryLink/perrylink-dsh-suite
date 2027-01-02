@@ -1,59 +1,56 @@
 # dsh-task-handoff
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Record structured task handoffs between agents (or people): what the task is, who sends it, who receives it, what is done, what is pending, which files matter, and which decisions must be honored. Handoffs can be accepted and rendered as Markdown.
+面向 DSH（DeepSeek Shell）的本地结构化任务交接插件，用于在不同智能体、会话或轮班协作者之间记录交接目标、已完成项、待办事项、关联文件与关键决策。
 
-## Tools
+> **独立性声明**：本插件为 PerryLink 维护的独立社区项目，与 DeepSeek 及 DSH 官方团队无隶属关系。
 
-- `handoff_create` — create a handoff and append it to the store.
-- `handoff_accept` — mark a handoff accepted with an acceptor and timestamp; idempotent.
-- `handoff_list` — list handoffs newest first, filtered by `status`, `to`, `from`, or `q`.
+## 核心能力
 
-## Handoff shape
+- **创建交接单（`handoff_create`）**：生成结构化交接记录 `{ id, task, from, to, context: { goal, done, pending, files, decisions }, createdAt, status: "pending" }` 并追加到本地存储。
+- **确认接手（`handoff_accept`）**：将指定交接单标记为已接手，写入 `acceptedAt` 与 `acceptedBy`，重复确认保持幂等。
+- **按条件检索（`handoff_list`）**：按最新时间倒序展示交接单，支持按 `status`、`to`、`from` 或关键词 `q` 过滤，并输出易读的 Markdown 摘要。
+
+## 安装与配置
+
+```bash
+dsh plugin --profile <name> add dsh-task-handoff
+# 或从本地 monorepo 克隆路径安装
+dsh plugin --profile <name> add ./packages/dsh-task-handoff
+```
+
+权限声明：`tools:register`、`fs:read`、`fs:write`。兼容性：DSH `>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`。
+
+## 使用示例
 
 ```json
 {
-  "id": "ho-1a2b3c4d5e",
-  "task": "Finish the parser",
-  "from": "planner",
-  "to": "builder",
-  "context": {
-    "goal": "Ship a green parser test suite.",
-    "done": ["API sketch"],
-    "pending": ["Implement lexer"],
-    "files": ["src/parser.js"],
-    "decisions": ["No new dependencies"]
-  },
-  "createdAt": "2026-01-01T00:00:00.000Z",
-  "status": "pending"
+  "tool": "handoff_create",
+  "arguments": {
+    "task": "完成发布前回归检查",
+    "from": "agent-build",
+    "to": "agent-qa",
+    "context": {
+      "goal": "确认核心链路测试全部通过",
+      "done": ["已更新依赖清单"],
+      "pending": ["执行冒烟用例"],
+      "files": ["package.json", "test/smoke.test.js"],
+      "decisions": ["暂不升级主版本号"]
+    }
+  }
 }
 ```
 
-Accepted handoffs also carry `acceptedAt` and `acceptedBy`.
+接手方可先调用 `handoff_list`（按 `to: "agent-qa"` 与 `status: "pending"` 过滤），确认上下文后再调用 `handoff_accept` 完成接手登记。
 
-## State file
+## 本地存储与边界
 
-- `.dsh-handoff/handoffs.json` — `{ "version": 1, "handoffs": [] }`. Override with the `path` parameter.
+- **本地存储**：默认保存在 `.dsh-handoff/handoffs.json`（结构 `{ "version": 1, "handoffs": [] }`），支持通过 `path` 参数覆写路径。
+- **使用边界**：定位为本地协作交接台账而非消息总线；不会主动通知接收方、强制对方阅读或跨主机同步；采用纯 JSON 文件且无并发文件锁，多进程并发写入可能相互覆盖。
 
-## Install
+## 文档与许可
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-task-handoff
-```
-
-## Limitation
-
-This is a local coordination record, not a message bus: it does not notify the receiving agent, enforce that the receiver reads the handoff, or sync between machines. The store is plain JSON with no locking, so concurrent writers can overwrite each other. A handoff is only as complete as the caller makes it.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+- 详细技术说明：`docs/DETAIL.md`
+- 市场与展示素材：`docs/MARKET-zh.md`、`docs/MARKET-en.md`、`docs/SCREENSHOT-STORYBOARD.md`
+- 开源协议：Apache-2.0

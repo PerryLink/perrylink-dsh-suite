@@ -1,59 +1,45 @@
-# dsh-pia-review
+# @perrylink/dsh-pia-review
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A PIPL/GDPR screening tool for personal-data processing plans. It takes a short plan description and returns risk findings, missing controls, concrete recommendations, and an eight-item privacy checklist. It is meant to make a review conversation concrete before a lawyer or DPO is involved.
+面向个人信息处理方案的 PIPL/GDPR 隐私影响初筛与八项控制清单 DSH 插件（包名 `@perrylink/dsh-pia-review`，版本 `0.1.1`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何监管机构、律所无隶属或背书关系。
 
-- `privacy_assess` — takes `input` or `inputPath` (a JSON plan) and returns `risk`, `score`, `findings` (high/medium/low), `missingControls`, `recommendations`, and a normalised `summary`.
-- `privacy_checklist` — returns the eight-item control checklist with evidence to request and the legal anchor for each item.
+## 功能概览
 
-## Input
+`@perrylink/dsh-pia-review` 不写入状态文件、不发起网络请求（仅读取可选 `inputPath`），注册两个工具：
 
-```json
-{
-  "dataTypes": ["姓名", "邮箱", "人脸模板"],
-  "purpose": "门禁通行与访客管理",
-  "retentionDays": 365,
-  "crossBorder": { "countries": ["SG"], "mechanism": "标准合同 SCC" },
-  "consent": { "level": "explicit", "evidence": "opt-in 2026-01-01 v3", "separate": true },
-  "thirdParties": [{ "name": "门禁设备商", "dpa": true, "crossBorder": false }]
-}
+- `privacy_assess`：接收 `input` 或 `inputPath`（含可选 `dataTypes`、`purpose`、`retentionDays`、`crossBorder`、`consent`、`thirdParties`，未知值自动规范化），返回 `risk`、`score`、`findings`（high/medium/low）、`missingControls`、`recommendations` 与 `summary`。核查项涵盖：数据清单/目的/同意基础/留存期缺失、敏感个人信息（生物识别/健康/金融账户/特定身份/行踪轨迹/宗教/未满 14 岁未成年人）缺少单独同意、跨境传输缺少目的地或合规路径（安全评估/标准合同/认证/充分性认定）、第三方缺少 DPA 及 DPIA 触发条件。
+- `privacy_checklist`：返回八项控制清单，并附每项需索取的佐证材料与法规锚点。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add @perrylink/dsh-pia-review
 ```
 
-Fields may be omitted. `consent` accepts `true`/`false`, a level string (`none`, `implied`, `explicit`, `written`, `unknown`), or an object. `crossBorder` accepts a boolean, a mechanism string, or `{ countries, mechanism, required }`. `thirdParties` accepts strings, objects, or a count. Unknown values are normalised rather than rejected.
+或在 monorepo 中通过本地路径安装：
 
-## What is checked
-
-- Missing data inventory, purpose, consent/lawful basis, retention period.
-- Sensitive personal information without separate consent (biometrics, health, financial accounts, specific identity, location, religion, minors under 14).
-- Cross-border transfers without destinations or a recognised path (security assessment, standard contract, certification, adequacy).
-- Third parties without a data processing agreement, including cross-border chains.
-- DPIA triggers for sensitive data, cross-border transfers, and entrusted processing.
-
-## State files
-
-This plugin writes no state and makes no network calls. It reads only the optional `inputPath` JSON file.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-pia-review
+```bash
+dsh plugin --profile <name> add ./packages/dsh-pia-review
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`
 
-The assessment is a **screening aid, not legal advice**. It sees only the fields supplied to it: it cannot verify consent records, contracts, security measures, retention jobs, or the accuracy of the plan. Keyword-based sensitive-data detection will miss unusual wording and may over-match some terms. Scores are a heuristic for prioritising review, not a compliance certification, and a high score does not prove compliance with PIPL, GDPR, or any other law. For a real processing activity, consult a qualified privacy lawyer or DPO and complete a jurisdiction-specific DPIA.
+## 快速上手
 
-## Test
+1. 用 `privacy_assess` 输入个人信息处理方案 JSON，获取风险项、缺失控制与整改建议。
+2. 用 `privacy_checklist` 获取八项标准核查清单，供法务或 DPO 评审前准备证据。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与免责声明
 
-## DSH 兼容性
+- 仅作隐私评审前置初筛辅助，不构成法律意见，评分亦不构成 PIPL/GDPR 合规认证。
+- 仅依据传入字段与关键词做启发式识别，无法核验真实同意记录、合同文本、安全措施或留存清理任务；实际业务请咨询具备资质的隐私律师或 DPO 并完成法域特定 DPIA。
 
-- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`）。
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

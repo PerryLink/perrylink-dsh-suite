@@ -1,78 +1,50 @@
 # dsh-claim-review
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A deterministic pre-review checklist for medical and insurance claims. Given one claim and optional rules, it reports missing documents, amount problems, impossible or late dates, and a diagnosis that does not match the stated patterns. A second tool summarizes a batch of claims for a quick workload and exposure view.
+**DeepSeek Harness 医疗与保险理赔预审插件。** 按确定性规则核查理赔单的必备材料、理赔类型、金额边界、日期逻辑与诊断匹配，并支持批量汇总统计。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `claim_check` — check one claim from `claim` (inline object) or `claimPath` (JSON file). Optional `rules` / `rulesPath`. Returns `claimId`, `ok`, `findings`, and a severity `summary`.
-- `claim_summary` — summarize `claims` (inline array) or `claimsPath` (JSON array): count, total/average amount, amount by type, duplicate ids, missing documents/dates/diagnoses, and date range.
-
-## Claim format
-
-```json
-{
-  "id": "C-001",
-  "type": "medical",
-  "amount": 3200.5,
-  "documents": [
-    "invoice",
-    { "type": "diagnosis", "name": "diagnosis report" },
-    { "code": "ID" }
-  ],
-  "diagnosis": "J06.9 acute upper respiratory infection",
-  "dates": { "service": "2026-11-01", "submitted": "2026-11-05" }
-}
+```bash
+dsh plugin --profile <name> add dsh-claim-review
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-claim-review
 ```
 
-Document matching is case-insensitive and looks at each document's `type`, `name`, and `code` (a plain string is both type and name). Dates accept `YYYY-MM-DD` or an ISO date-time; only the calendar day is used.
+在对话中预审理赔单，例如：
 
-## Rules format
+> 使用 `claim_check` 核查 `./claims/claim-001.json` 的必备材料、金额区间与诊断编码，再用 `claim_summary` 汇总整批理赔通过率。
 
-```json
-{
-  "requiredDocuments": ["invoice", "diagnosis"],
-  "allowedTypes": ["medical", "dental"],
-  "requireDiagnosis": true,
-  "diagnosisPatterns": ["^J06", "acute"],
-  "diagnosisWhitelist": [],
-  "minAmount": 0,
-  "maxAmount": 5000,
-  "maxSubmissionLagDays": 30
-}
+卸载插件：
+
+```bash
+dsh plugin --profile <name> remove dsh-claim-review
 ```
 
-- `requiredDocuments` — every entry must appear among the claim's document type/name/code values.
-- `allowedTypes` — empty means any type; otherwise the claim type must match one entry.
-- `diagnosisPatterns` — case-insensitive regular expressions; at least one must match. An invalid pattern becomes a `rule-error` finding instead of throwing.
-- `diagnosisWhitelist` — case-insensitive exact values. Both patterns and whitelist apply when both are set.
-- `maxAmount: 0` and `maxSubmissionLagDays: 0` mean "no limit".
+## 注册工具
 
-`ok` is `false` when any critical, high, or medium finding exists; low and info findings are advisory.
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `claim_check` | 单笔理赔预审检查 | 输入 `claim` / `claimPath` 与可选 `rules` / `rulesPath`；存在 `critical` / `high` / `medium` 项时返回 `ok: false` |
+| `claim_summary` | 批量理赔汇总统计 | 输入 `claims` / `claimsPath`；输出批次通过率、严重级别分布与异常汇总 |
 
-## State files
+## 核查规则与边界
 
-This plugin writes no state. It only reads the claim, claims array, and optional rules JSON files that you pass by path.
+- **可配置规则字段**：支持 `requiredDocuments`、`allowedTypes`、`requireDiagnosis`、`diagnosisPatterns`、`diagnosisWhitelist`、`minAmount`、`maxAmount` 与 `maxSubmissionLagDays`。
+- **分级判定**：发现 `critical`、`high` 或 `medium` 级别差异时自动标记 `ok: false`。
+- **范围声明**：仅作确定性**预审清单**，**不构成**保险理赔裁决或医疗审核结论；若需检测重复理赔或疑似篡改，请配合 `dsh-fraud` 使用。
 
-## Install
+## 兼容性与安全边界
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.1-alpha.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、无状态只读、无外部网络请求，仅声明 `tools:register` 能力。
+- **详细文档**：更多规则配置与示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
 
-```sh
-dsh plugin --profile <name> add ./dsh-claim-review
+## 开发与许可证
+
+```bash
+pnpm test
 ```
 
-## Limitation
-
-This is a checklist, not an adjudication. It does not read the content of attached documents, cannot verify that a diagnosis is correct for the service, does not detect altered invoices or duplicate claims (use `dsh-fraud`), and does not apply any payer's real policy. Date and amount rules are only as good as the JSON you supply. Findings are not medical, insurance, legal, or payment advice.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

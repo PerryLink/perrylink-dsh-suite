@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Run replay",
-    "description": "Extract replayable tool steps from traces and diff actual runs against expected results."
+    "description": "Extract replayable tool steps from traces and diff actual runs against expected results.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Approval rules",
-    "description": "Declarative allow, ask, and deny rules with deny-first precedence."
+    "description": "Declarative allow, ask, and deny rules with deny-first precedence.",
+    "detail": "docs/MARKET-en.md"
   }
 }

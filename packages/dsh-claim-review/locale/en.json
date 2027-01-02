@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Claim review",
-    "description": "Check medical or insurance claims for required documents, amounts, date logic and diagnosis matching."
+    "description": "Check medical or insurance claims for required documents, amounts, date logic and diagnosis matching.",
+    "detail": "docs/MARKET-en.md"
   }
 }

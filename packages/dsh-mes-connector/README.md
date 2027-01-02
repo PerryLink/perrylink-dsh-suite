@@ -1,60 +1,45 @@
 # dsh-mes-connector
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Offline MES/ERP field mapping. It takes flat JSON records and a declarative mapping, applies a small set of transforms, and returns mapped records plus row errors and mapping validation errors. It reads and writes local JSON only; there is no MES client, network call, or live connector.
+面向扁平 JSON 记录的离线 MES/ERP 声明式字段映射与规则校验 DSH 插件（版本 `0.1.2`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何 MES/ERP/SCADA 厂商无隶属或背书关系。
 
-- `mes_map` — takes `records` or `recordsPath`, and `mapping` or `mappingPath`; returns `ok`, `summary`, mapped `records`, `errors`, `mappingErrors`, and `warnings`.
-- `mes_validate` — takes `mapping`; returns `ok`, `errors`, `warnings`, and a structural `summary`. It does not touch records.
+## 功能概览
 
-## Mapping format
+`dsh-mes-connector` 不写入状态文件，仅消费本地 JSON 输入，注册两个工具：
 
-```json
-{
-  "sourceFields": ["order_no", "qty", "due_date", "line"],
-  "targetFields": ["orderNo", "quantity", "dueDate", "lineCode"],
-  "rules": [
-    { "source": "order_no", "target": "orderNo", "transform": "uppercase" },
-    { "source": "qty", "target": "quantity", "transform": "number" },
-    { "source": "due_date", "target": "dueDate", "transform": "date" },
-    { "source": "line", "target": "lineCode", "transform": "direct" }
-  ]
-}
+- `mes_map`：接收 `records`/`recordsPath` 与 `mapping`/`mappingPath`，按声明式规则执行转换并返回 `ok`、`summary`、映射后的 `records`、`errors`、`mappingErrors` 与 `warnings`。支持四种转换：`direct`（原样复制）、`number`（接受数字与带逗号的数字字符串并返回 JSON 数值）、`date`（解析为 UTC ISO 8601 时间戳）、`uppercase`（转大写字符串）；源/目标字段须在 `sourceFields`/`targetFields` 中声明，目标字段重复会报错（映射继续时首条规则生效）。
+- `mes_validate`：仅校验内联 `mapping` 结构，返回 `ok`、`errors`、`warnings` 与结构化 `summary`，不接触业务记录。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add dsh-mes-connector
 ```
 
-| Transform | Behaviour |
-|---|---|
-| `direct` | Copies the value unchanged. |
-| `number` | Accepts numbers and numeric strings (commas are removed); returns a JSON number. |
-| `date` | Parses the value and returns a UTC ISO 8601 timestamp. |
-| `uppercase` | Converts the value to an uppercase string. |
+或在 monorepo 中通过本地路径安装：
 
-Field names are top-level record keys. Source and target names must be declared in `sourceFields` and `targetFields`; every target should be produced by one rule. A duplicate target is an error, and the first rule wins when mapping still runs.
-
-## State files
-
-This plugin writes no state. `mes_map` reads the records and mapping files given by paths; `mes_validate` reads only the inline mapping.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-mes-connector
+```bash
+dsh plugin --profile <name> add ./packages/dsh-mes-connector
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`
 
-This is an **offline mapping and validation** helper. It does not establish a real-time MES, ERP, SCADA, or OPC connection, does not authenticate to any system, and never sends data anywhere. It cannot discover a vendor's schema, handle nested objects or arrays as source paths, or infer unit conversions. `date` uses JavaScript date parsing and normalizes to UTC, so ambiguous or locale-specific date strings may parse differently than expected. The `number` transform removes commas but does not handle currency symbols. Row errors identify problems; they are not a guarantee that the resulting data is semantically correct for a downstream system.
+## 快速上手
 
-## Test
+1. 用 `mes_validate` 校验声明式 `sourceFields`、`targetFields` 与 `rules` 映射配置。
+2. 用 `mes_map` 对本地 JSON 记录批量执行字段转换，并检查行级 `errors` 与 `warnings`。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与限制
 
-## DSH Compatibility
+- 仅作离线字段映射与校验辅助，不建立实时 MES/ERP/SCADA/OPC 连接，不进行身份认证或网络外发。
+- 仅支持顶层扁平键，不支持嵌套对象/数组路径、厂商 schema 自动发现或单位换算；`date` 依赖 JavaScript 日期解析，`number` 仅去逗号不处理货币符号。
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

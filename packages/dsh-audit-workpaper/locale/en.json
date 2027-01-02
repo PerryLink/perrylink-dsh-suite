@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Audit workpaper",
-    "description": "Workpapers with sampling coverage, evidence cross-references, and Markdown/CSV export."
+    "description": "Workpapers with sampling coverage, evidence cross-references, and Markdown/CSV export.",
+    "detail": "docs/MARKET-en.md"
   }
 }

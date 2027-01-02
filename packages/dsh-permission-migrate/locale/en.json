@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Permission migration",
-    "description": "Convert Claude Code permission rules into DSH-style rules and validate them."
+    "description": "Convert Claude Code permission rules into DSH-style rules and validate them.",
+    "detail": "docs/MARKET-en.md"
   }
 }

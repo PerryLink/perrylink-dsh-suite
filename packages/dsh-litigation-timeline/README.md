@@ -1,73 +1,47 @@
 # dsh-litigation-timeline
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Extract a litigation chronology from case notes, then inspect it: dates are normalised and sorted, gaps between events are measured, expected procedural stages are checked for coverage, and the result can be exported as Markdown or CSV.
+面向诉讼案卷文本的日期事件抽取、阶段缺口分析与 Markdown/CSV 导出 DSH 插件（版本 `0.1.2`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何法院/电子卷宗系统无隶属或背书关系。
 
-- `timeline_extract` — scans `text` or `textPath` and returns dated events in chronological order.
-- `timeline_gaps` — takes a `timeline` array or `timelinePath`, optional `stages`, and returns consecutive gaps, the largest gap, matched stages, missing stages, and stage coverage.
-- `timeline_export` — takes a timeline and `format` (`md` or `csv`), optionally writes `outputPath`, and returns the rendered content.
+## 功能概览
 
-## Date formats
+`dsh-litigation-timeline` 默认不写入状态文件（仅在指定 `outputPath` 时落盘导出），注册三个工具：
 
-| Input | Parsed date |
-|---|---|
-| `2026-01-02` | `2026-01-02` |
-| `2026年1月2日` | `2026-01-02` |
-| `Jan 2, 2026` | `2026-01-02` |
-| `2 January 2026` | `2026-01-02` |
+- `timeline_extract`：扫描 `text` 或 `textPath`，按时间顺序返回 `{ date, text, raw, line, index }`；支持 `2026-01-02`、`2026年1月2日`、`Jan 2, 2026`、`2 January 2026`，跳过非法日历日期（如 `2026-02-30`），单行多日期自动拆分为多条事件。
+- `timeline_gaps`：基于 `timeline`/`timelinePath` 与可选 `stages`，计算相邻时间间隔、最大间隔、已匹配/缺失阶段及阶段覆盖率；内置默认阶段 `filing`/`service`/`answer`/`discovery`/`trial`/`judgment`（含中文别名：立案/送达/答辩/证据交换/开庭/判决）。
+- `timeline_export`：导出 `md` 或 `csv`；仅在传入 `outputPath` 时写盘并自动建父目录；CSV 输出对公式前缀单元格自动加 `'` 防注入。
 
-Invalid calendar dates (for example `2026-02-30`) are skipped. Multiple dates on one line become separate events; the text between dates becomes each event's description. If a line is `判决：2026-06-30`, the label before the date becomes the description.
+## 安装与环境要求
 
-## Timeline event shape
-
-```json
-{ "date": "2026-01-02", "text": "立案受理", "raw": "2026-01-02", "line": 1, "index": 0 }
+```bash
+dsh plugin --profile <name> add dsh-litigation-timeline
 ```
 
-Only `date` and `text` are used by the gap and export tools; other fields are preserved by `sortTimeline`.
+或在 monorepo 中通过本地路径安装：
 
-## Default stages
-
-`filing`, `service`, `answer`, `discovery`, `trial`, `judgment`, with Chinese aliases such as 立案、送达、答辩、证据交换、开庭、判决. Pass `stages` to override them:
-
-```json
-["filing", "service", "trial", "judgment"]
+```bash
+dsh plugin --profile <name> add ./packages/dsh-litigation-timeline
 ```
 
-or, for finer matching:
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`、`fs:read`、`fs:write`
 
-```json
-[
-  { "stage": "filing", "aliases": ["立案", "起诉"] },
-  { "stage": "trial", "aliases": ["开庭", "庭审"] }
-]
-```
+## 快速上手
 
-## State files
+1. 用 `timeline_extract` 从案情纪要或文本文件中抽取带日期事件。
+2. 用 `timeline_gaps` 检查阶段覆盖情况与最大时间间隔。
+3. 用 `timeline_export` 输出 Markdown 或防公式注入的 CSV 时间轴。
 
-The plugin reads `textPath` and `timelinePath` and writes no state by default. `timeline_export` writes only when `outputPath` is supplied; it creates parent directories.
+## 边界与免责声明
 
-## Install
+- 仅作按行、按显式日期驱动的起草辅助工具，不构成法律意见或法院卷宗系统。
+- 不解析相对日期、日期区间或法定诉讼时效/期间规则；阶段匹配基于关键词；间隔仅按自然日计算。
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
+## 文档与许可证
 
-```sh
-dsh plugin --profile <name> add ./dsh-litigation-timeline
-```
-
-## Limitation
-
-Extraction is **line-oriented and date-driven**. It does not understand relative dates ("thirty days after service"), ranges, deadlines computed from rules, or events described without an explicit date, and it cannot tell whether a date is a filing date, a hearing date, or a deadline mentioned in the same sentence. Stage matching is keyword-based, so a stage mentioned in passing counts as covered and a stage described with different wording counts as missing. Gap length is a calendar difference in days, not a legal deadline calculation. The CSV guard prefixes formula-leading cells with an apostrophe, which changes the literal value. This is a drafting aid, not a docket, a deadline calculator, or legal advice; verify every date against the court record and applicable procedural rules.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH 兼容性
-
-- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`）。
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

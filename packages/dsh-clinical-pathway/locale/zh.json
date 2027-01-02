@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "临床路径",
-    "description": "核查临床路径的完成度、步骤顺序与天数偏差，并为变异原因留占位。"
+    "description": "核查临床路径的完成度、步骤顺序与天数偏差，并为变异原因留占位。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

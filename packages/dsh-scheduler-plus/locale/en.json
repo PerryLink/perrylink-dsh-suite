@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Scheduler plus",
-    "description": "Interval jobs with dependencies, retries, and dispatch tracking on top of the official schedule."
+    "description": "Interval jobs with dependencies, retries, and dispatch tracking on top of the official schedule.",
+    "detail": "docs/MARKET-en.md"
   }
 }

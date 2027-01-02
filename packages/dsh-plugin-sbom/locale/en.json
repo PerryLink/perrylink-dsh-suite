@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Plugin SBOM",
-    "description": "Deterministic file-level SBOM generation and verification for plugin directories."
+    "description": "Deterministic file-level SBOM generation and verification for plugin directories.",
+    "detail": "docs/MARKET-en.md"
   }
 }

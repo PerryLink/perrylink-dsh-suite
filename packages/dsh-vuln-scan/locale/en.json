@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Vulnerability scanner",
-    "description": "Offline dependency scanning against a local advisory database."
+    "description": "Offline dependency scanning against a local advisory database.",
+    "detail": "docs/MARKET-en.md"
   }
 }

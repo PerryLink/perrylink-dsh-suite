@@ -1,74 +1,48 @@
 # dsh-predictive-maintenance
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Weighted maintenance risk scoring for asset summaries. It takes a flat snapshot of runtime hours, cycles, temperature, vibration, and days since service, then returns a 0–100 risk score, the reasons behind it, and a horizon-ranked maintenance plan.
+> 面向设备资产快照的启发式预测性维护评分与排程插件。PerryLink 社区第三方插件，与 DSH 官方无隶属关系。
 
-## Tools
+- **版本**：`0.1.2`
+- **兼容性**：DSH `>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`
+- **权限**：`tools:register`
+- **许可证**：Apache-2.0
 
-- `maintenance_score` — takes `asset` or `assetPath`, plus optional `thresholds`; returns `id`, `score`, `level`, `reasons`, `missing`, and `summary`.
-- `maintenance_plan` — takes `assets` or `assetsPath` and optional `horizonDays`; returns due `items`, `warnings`, and `summary` counts.
+## 为什么需要这个插件
 
-## Asset shape
+现场设备巡检与维保排班常面对零散的运行小时、循环次数、温升、振动与距上次维保天数等指标，难以快速排出优先顺序。`dsh-predictive-maintenance` 基于可配置的启发式阈值权重，在本地直接把单台或多台设备快照转化为 0–100 风险分、等级判定与窗口内维护计划，不依赖外部传感器接入或云端建模。
 
-```json
-{
-  "id": "PUMP-07",
-  "runtimeHours": 7200,
-  "cycles": 450000,
-  "temperatureC": 78,
-  "vibrationMm": 4.2,
-  "lastServiceDays": 140
-}
+## 核心能力与工具
+
+| 工具 | 用途 | 关键输入与输出 |
+| --- | --- | --- |
+| `maintenance_score` | 对单台设备资产进行风险评分与分级 | 接收 `asset` 或 `assetPath` 及可选 `thresholds`；返回 `id`、`score`（0–100）、`level`（`low`/`moderate`/`high`/`critical`）、`reasons`、`missing`、`summary` |
+| `maintenance_plan` | 为多台设备生成计划窗口内的维护排程 | 接收 `assets` 或 `assetsPath` 及可选 `horizonDays`（默认 `30`）；返回到期 `items`、`warnings` 与 `summary` 统计（含超出窗口的 `deferred` 与指标缺失的 `incomplete` 计数） |
+
+默认 5 项可选指标与权重（缺失项不计风险并计入 `incomplete`）：`runtimeHours`（权重 25，告警 6000 / 严重 9000）、`cycles`（权重 20，400000 / 600000）、`temperatureC`（权重 15，70 / 90）、`vibrationMm`（权重 25，3.5 / 6）、`lastServiceDays`（权重 15，120 / 180）。等级划分：`low`（<20）、`moderate`（<45）、`high`（<70）、`critical`（≥70）；排期档位：立即（0 天，≥70）、紧急（7 天，≥45）、计划（30 天，≥20）、观察（90 天，>0）、仅监测（0）。
+
+## 安装与启用
+
+```bash
+dsh plugin --profile <name> add dsh-predictive-maintenance
 ```
 
-All five metrics are optional. Missing or non-numeric values are listed in `missing` and add no risk; they also raise the plan's `incomplete` count.
+或从本地 monorepo 目录安装：
 
-## Scoring
-
-Each metric has a weight: runtime hours 25, cycles 20, temperature 15, vibration 25, and days since service 15. Contributions are:
-
-- zero at zero;
-- half the weight at the warning threshold;
-- the full weight at or above the critical threshold;
-- a linear ramp between warning and critical, and below warning.
-
-The weighted total is rounded and clamped to 0–100. Levels are `low` (<20), `moderate` (<45), `high` (<70), and `critical` (≥70). With no custom thresholds, all five metrics at their warning values score 50; all at their critical values score 100.
-
-| Metric | Warn | Critical |
-|---|---|---|
-| runtimeHours | 6000 | 9000 |
-| cycles | 400000 | 600000 |
-| temperatureC | 70 | 90 |
-| vibrationMm | 3.5 | 6 |
-| lastServiceDays | 120 | 180 |
-
-Override any metric with `{ "warn": 5000, "critical": 8000 }`, or pass a bare number to use it as the critical threshold (warning is 75% of it). `reasons` explains every metric that contributes points: `critical` at or above critical, `warning` at or above warning, and `info` for a below-warning contribution.
-
-`maintenance_plan` maps the score to a due band: immediate (0 days, score ≥70), urgent (7 days, ≥45), planned (30 days, ≥20), watch (90 days, >0), or monitor-only (0). The default horizon is 30 days. Bands beyond the horizon are counted as `deferred`.
-
-## State files
-
-This plugin writes no state. It reads the asset or asset array given by path, or uses inline JSON.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-predictive-maintenance
+```bash
+dsh plugin --profile <name> add ./packages/dsh-predictive-maintenance
 ```
 
-## Limitation
+## 快速上手与配置
 
-This is a **heuristic threshold score, not a trained predictive-maintenance model**. It does not connect to sensors, historians, PLCs, SCADA, MES, or any network, and it has no time-series history, trend detection, degradation curve, failure probability, or remaining-useful-life estimate. The default thresholds are examples and are not OEM limits or safety limits. A score of 0 does not prove an asset is healthy, and a high score does not identify the failed component. The plan is prioritisation support only; inspection, engineering judgment, and the site's safety procedures remain authoritative.
+1. **单台设备风险评估**：调用 `maintenance_score`，传入设备指标对象 `asset`（或 `assetPath`），按需通过 `thresholds` 覆盖默认告警与严重阈值。
+2. **批量生成维护计划**：调用 `maintenance_plan`，传入资产数组 `assets`（或 `assetsPath`）与 `horizonDays`（如 `30`），获取窗口内到期项 `items`、缺失提醒 `warnings` 以及 `deferred` 汇总。
 
-## Test
+本插件无全局持久化配置文件，不写入任何磁盘状态。
 
-```sh
-node --test test/*.test.js
-```
+## 边界、安全与文档
 
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+- **纯启发式阈值评分**：并非训练好的机器学习模型，不进行时间序列趋势分析、剩余使用寿命（RUL）预测或替代 OEM 安全限值。
+- **零外部连接与零状态写入**：不连接传感器、历史数据库、PLC、SCADA、MES 或网络，也不在本地写入状态文件。
+- **更多文档**：详见 [docs/DETAIL.md](docs/DETAIL.md)、[docs/MARKET-zh.md](docs/MARKET-zh.md)、[docs/MARKET-en.md](docs/MARKET-en.md) 与 [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)。

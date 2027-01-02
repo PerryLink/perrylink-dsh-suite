@@ -1,51 +1,50 @@
 # dsh-entity
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Entity resolution for small record sets: normalize names, emails, phones, and organizations, cluster likely duplicates with a token/Jaccard threshold, then merge each cluster into a canonical entity with aliases.
+**DeepSeek Harness 轻量级实体解析与归并插件。** 对姓名、邮箱、电话与组织字段进行归一化，按精确匹配与加权词项 Jaccard 相似度对重复记录聚类，并将每个簇合并为带别名的规范实体。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `entity_resolve` — read `records`/`recordsPath`, score every pair, and return clusters plus matched links. `threshold` defaults to `0.7`.
-- `entity_merge` — take `clusters` (usually from `entity_resolve`) plus the same records and return canonical entities, aliases, and unmatched ids.
-
-## Record format
-
-```json
-[
-  { "id": "r1", "name": "Alice Smith", "email": "alice@example.com", "phone": "+1 555 0100", "org": "Acme Labs" },
-  { "id": "r2", "name": "A. Smith", "email": "alice@example.com", "phone": "5550100", "org": "Acme" }
-]
+```bash
+dsh plugin --profile <name> add dsh-entity
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-entity
 ```
 
-The default file is `.dsh-entity/records.json`; it can be a bare array or `{ "records": [...] }`.
+在对话中触发聚类与归并，例如：
 
-## Matching
+> 使用 `entity_resolve` 对 `.dsh-entity/records.json` 进行重复记录聚类（`threshold: 0.7`），再用 `entity_merge` 输出规范实体与别名清单。
 
-Exact email gives a score of at least `0.95`, exact phone `0.85`, and an exact normalized name `0.80`. Otherwise the score is weighted token Jaccard over names (`0.7`), organizations (`0.2`), and email local parts (`0.1`). Links at or above the threshold are merged transitively.
+卸载插件：
 
-## State files
-
-- `.dsh-entity/records.json` — default record source for both tools.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-entity
+```bash
+dsh plugin --profile <name> remove dsh-entity
 ```
 
-## Limitation
+## 注册工具
 
-This release uses deterministic lexical matching only. It does not handle typos with edit distance, pinyin/transliteration, nicknames, or country-code phone equivalence. Common names and shared emails or phones can over-merge at the default threshold, so review clusters before merging. Every pair is compared, so very large record sets are slow. It never edits the source records.
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `entity_resolve` | 两两打分并聚类疑似重复记录 | 输入 `records`/`recordsPath`（默认 `.dsh-entity/records.json`）与可选 `threshold`（默认 `0.7`）；返回聚类 `clusters` 与匹配连边 |
+| `entity_merge` | 将每个聚类合并为带别名的规范实体 | 输入 `clusters` 与同一份记录集；返回规范实体列表、别名映射与未匹配 ID |
 
-## Test
+## 匹配规则与边界
 
-```sh
-node --test test/*.test.js
+- **打分与传递合并**：邮箱精确一致 ≥ `0.95`、电话精确一致 `0.85`、归一化姓名一致 `0.80`；其余按姓名（`0.7`）、组织（`0.2`）、邮箱前缀（`0.1`）加权词项 Jaccard 计算，达阈值的连边按传递闭包合并。
+- **默认输入**：支持数组或 `{ "records": [...] }`，默认读取 `.dsh-entity/records.json`，从不改写源记录。
+- **范围声明**：仅做确定性词法匹配，**不处理**拼写编辑距离、拼音/音译、昵称或国际区号等价；重名或共享邮箱/电话在默认阈值下可能过度合并，且全量两两比对不适合超大规模数据集，合并前请人工复核聚类结果。
+
+## 兼容性与安全边界
+
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、无状态只读、无外部网络请求，仅声明 `tools:register` 能力。
+- **详细文档**：更多参数与示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
+
+## 开发与许可证
+
+```bash
+pnpm test
 ```
 
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

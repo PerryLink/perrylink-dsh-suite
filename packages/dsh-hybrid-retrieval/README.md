@@ -1,58 +1,42 @@
 # dsh-hybrid-retrieval
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A local keyword retrieval tool. It builds a JSON index over `{ id, title, text, tags }` documents, ranks matches with a BM25-ish formula, and supports tag filters and per-result explanations. No embedding service, API key, or network call is involved.
+面向 DSH 的本地词法索引与检索插件：采用类 BM25 评分、CJK 单字+相邻二元组索引与标题加权，支持持久化 JSON 索引与标签过滤。
 
-## Tools
+> **非官方与非隶属声明**：`dsh-hybrid-retrieval` 由 PerryLink 独立维护，属于社区插件，与 DSH 官方项目无官方隶属、背书或授权关系。
 
-- `retrieval_index` — build and persist an index from `docsPath` or inline `docs`; returns the index path, document count, term count, average length, and skipped/duplicate counts.
-- `retrieval_query` — query a persisted `indexPath` (or index `docsPath` in memory); returns `total`, `limit`, and ranked results with `id`, `title`, `tags`, `score`, `snippet`, and `matchedTerms`. Set `explain: true` to add a text explanation to each result.
+## 核心能力
 
-## Documents and index
+- **全量索引构建（`retrieval_index`）**：从 `docsPath` 或内联 `docs` 构建并持久化本地 JSON 索引（接受 JSON 数组、`{ "docs": [...] }`、单对象或 JSONL），返回索引路径、文档数、词项数、平均长度及跳过/重复统计。
+- **词法检索与解释（`retrieval_query`）**：查询已持久化的 `indexPath` 或对 `docsPath` 即时内存建索引，返回 `total`、`limit` 及按得分排序的结果（含 `id`、`title`、`tags`、`score`、`snippet`、`matchedTerms`，可选 `explain: true`）。
+- **类 BM25 评分与 CJK 支持**：拉丁词项常规切分，CJK 连续串索引为单字与相邻二元组（无需外部分词器）；标题词频按 `2×` 加权；支持忽略大小写的标签过滤（`tagMode`: 默认 `any` 或 `all`）。
+- **明文状态存储**：默认使用 `.dsh-hybrid-retrieval/index.json`（明文未加密 JSON，保存规范化文档与词频）与 `.dsh-hybrid-retrieval/docs.json`。
 
-```json
-[
-  { "id": "runbook-1", "title": "Deploy guide", "text": "Release safely with rollback steps", "tags": ["ops", "deploy"] },
-  { "id": "faq-2", "title": "退款政策", "text": "发票、付款与退款说明", "tags": ["finance"] }
-]
+## 安装方式
+
+```bash
+dsh plugin --profile <name> add dsh-hybrid-retrieval
 ```
 
-Documents may be a JSON array, `{ "docs": [...] }`, one JSON object, or JSONL. Text is lower-cased and tokenized; CJK runs are indexed as characters plus adjacent bigrams so `中文检索` matches without a segmenter. Titles contribute twice to term frequency (a light title boost).
+从本地 Monorepo 路径安装：
 
-Filters:
-
-```json
-{ "tags": ["ops"], "tagMode": "any" }
+```bash
+dsh plugin --profile <name> add ./packages/dsh-hybrid-retrieval
 ```
 
-`tagMode` may be `any` (default) or `all`. Tag matching is case-insensitive.
+## 工具与状态文件
 
-## State files
+- **`retrieval_index`**：每次调用执行全量重建并写入 `.dsh-hybrid-retrieval/index.json`（或指定路径）。
+- **`retrieval_query`**：执行词法查询与标签过滤；空查询返回空结果，分数仅在单次查询内具有相对可比性。
 
-- `.dsh-hybrid-retrieval/index.json` — default index path.
-- `.dsh-hybrid-retrieval/docs.json` — default docs path when `docsPath` is omitted.
+## 运行环境与权限
 
-The index stores the normalized documents (including full text) and term frequencies in plain JSON; it is not encrypted.
+- **DSH 版本**：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- **Node.js**：`^24.22.3 || >=26.13.1`
+- **包版本**：`0.1.2`
+- **声明权限**：`tools:register`、`fs:read`、`fs:write`
 
-## Install
+## 使用边界与许可证
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-hybrid-retrieval
-```
-
-## Limitation
-
-This is lexical retrieval, not semantic search: there are no embeddings, vector recall, stemming, synonyms, or a reranker. CJK support is a character/bigram heuristic, not linguistic segmentation. An empty query returns no results, and the index is rebuilt in full on every `retrieval_index` call — fine for thousands of documents, not for a large corpus. Scores are comparable within one query, not across queries or indexes.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH 兼容性
-
-- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`）。
+本插件仅做纯词法检索，不包含向量/嵌入、词干提取、同义词扩展或重排器；持久化索引为明文未加密 JSON，请勿存放未脱敏机密数据。本项目采用 Apache-2.0 许可证。

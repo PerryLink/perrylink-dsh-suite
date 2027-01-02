@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Agent identity",
-    "description": "Register per-agent scopes, tool allowlists, and expiry, then audit every authorization check."
+    "description": "Register per-agent scopes, tool allowlists, and expiry, then audit every authorization check.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "MCP 网关",
-    "description": "本地 MCP 服务器注册表，按工具做允许/拒绝策略判断并写入 JSONL 审计。"
+    "description": "本地 MCP 服务器注册表，按工具做允许/拒绝策略判断并写入 JSONL 审计。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

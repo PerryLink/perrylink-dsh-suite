@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Check engine",
-    "description": "Run declarative rule packs against text or JSON, with findings and SARIF output."
+    "description": "Run declarative rule packs against text or JSON, with findings and SARIF output.",
+    "detail": "docs/MARKET-en.md"
   }
 }
