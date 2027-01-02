@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "MCP gateway",
-    "description": "Local MCP server registry with tool allow/deny policy and a JSONL audit trail."
+    "description": "Local MCP server registry with tool allow/deny policy and a JSONL audit trail.",
+    "detail": "docs/MARKET-en.md"
   }
 }

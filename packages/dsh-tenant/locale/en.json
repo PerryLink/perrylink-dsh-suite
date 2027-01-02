@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Tenant registry",
-    "description": "Bind agents to tenants, check workspace isolation, and summarize per-tenant usage."
+    "description": "Bind agents to tenants, check workspace isolation, and summarize per-tenant usage.",
+    "detail": "docs/MARKET-en.md"
   }
 }

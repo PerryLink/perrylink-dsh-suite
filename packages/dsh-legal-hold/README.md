@@ -1,54 +1,48 @@
 # dsh-legal-hold
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Keep a local register of legal-hold matters: who must preserve data, which sources are in scope, when the hold started, and when it was released. A completeness check flags holds that are missing custodians, sources, or dates.
+面向诉讼保全/法律保留台账的本地登记、完整性核查与解除记录 DSH 插件（版本 `0.1.3`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何司法/取证平台无隶属或背书关系。
 
-- `hold_create` — create a hold and append it to the store.
-- `hold_check` — check one inline hold, one stored hold by id, or every stored hold.
-- `hold_release` — release a stored hold with a release time and optional note; idempotent.
+## 功能概览
 
-## Hold shape
+`dsh-legal-hold` 将法律保留记录存储在本地 `.dsh-legal-hold/holds.json`（`{ "version": 1, "holds": [] }`，可通过 `path` 覆盖），并注册三个工具：
 
-```json
-{
-  "id": "lh-1a2b3c4d5e",
-  "matter": "Case 2026-001",
-  "custodians": ["alice", "bob"],
-  "sources": ["email", "sharepoint:legal"],
-  "startedAt": "2026-01-01T00:00:00.000Z",
-  "releasedAt": null,
-  "status": "active",
-  "notes": "Preserve all correspondence."
-}
+- `hold_create`：创建包含 `{ id, matter, custodians, sources, startedAt, releasedAt, status, notes }` 的保留记录并追加写入台账。
+- `hold_check`：校验单条内联记录、指定 `id` 或全部已存记录，报告 `missing-matter`、`missing-custodians`、`missing-sources`、`missing-startedAt` 与 `invalid-startedAt`。
+- `hold_release`：按 `id` 解除指定保留记录，写入解除时间与可选备注（幂等操作）。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add dsh-legal-hold
 ```
 
-`hold_check` reports `missing-matter`, `missing-custodians`, `missing-sources`, `missing-startedAt`, and `invalid-startedAt`.
+或在 monorepo 中通过本地路径安装：
 
-## State file
-
-- `.dsh-legal-hold/holds.json` — `{ "version": 1, "holds": [] }`. Override with the `path` parameter.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-legal-hold
+```bash
+dsh plugin --profile <name> add ./packages/dsh-legal-hold
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`、`fs:read`、`fs:write`
 
-This is a record-keeping aid, not legal advice and not an evidence-preservation system. It does not place holds on any system, notify custodians, collect or freeze data, verify that a source exists, or prove that preservation happened. It stores plain JSON with no locking or audit trail; a real legal hold still needs approval from counsel and the systems that actually hold the data.
+## 快速上手
 
-## Test
+1. 调用 `hold_create` 登记案件名称（`matter`）、保管人（`custodians`）、数据源（`sources`）及开始时间。
+2. 调用 `hold_check` 对台账字段完整性与时间戳有效性进行批量核查。
+3. 案件结案或范围变更后，调用 `hold_release` 记录解除时间与备注。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与免责声明
 
-## DSH Compatibility
+- 仅作为本地台账记录辅助工具，不构成法律意见，亦非电子取证或证据保全系统。
+- 不会实际下发保全指令、不会通知保管人、不会冻结任何邮箱/云盘/系统数据。
+- 本地 JSON 文件不提供并发锁或防篡改审计链。
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Multi-model vote",
-    "description": "Collect weighted model answers, tally consensus, and surface disagreement."
+    "description": "Collect weighted model answers, tally consensus, and surface disagreement.",
+    "detail": "docs/MARKET-en.md"
   }
 }

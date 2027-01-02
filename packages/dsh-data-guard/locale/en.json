@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Sensitive data guard",
-    "description": "Detect and redact phone numbers, emails, ID cards, bank cards, and API keys."
+    "description": "Detect and redact phone numbers, emails, ID cards, bank cards, and API keys.",
+    "detail": "docs/MARKET-en.md"
   }
 }

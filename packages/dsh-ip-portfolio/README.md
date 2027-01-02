@@ -1,60 +1,41 @@
 # dsh-ip-portfolio
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A local IP register for patents, trademarks, and copyrights. It stores a plain JSON portfolio, checks completeness and date logic, highlights renewals inside a configurable window, and renders Markdown or CSV reports.
+面向 DSH 的本地知识产权组合台账插件：管理专利、商标与著作权资产，核查字段完整度与续费窗口，并导出 Markdown 或 CSV 报告。
 
-## Tools
+> **非官方与非隶属声明**：`dsh-ip-portfolio` 由 PerryLink 独立维护，属于社区插件，与 DSH 官方项目无官方隶属、背书或授权关系。
 
-- `ip_add` — add an asset to the portfolio; the id is generated when omitted and suffixed when duplicated.
-- `ip_check` — find missing fields, invalid dates, date-order problems, expired assets, renewals due, and missing renewal dates.
-- `ip_report` — render the portfolio as Markdown or CSV, optionally writing the report to a file.
+## 核心能力
 
-## State files
+- **资产登记（`ip_add`）**：向本地组合追加专利（`patent`）、商标（`trademark`）或著作权（`copyright`）条目；省略 `id` 自动生成，重复 `id` 自动追加后缀；状态支持 `draft`/`pending`/`active`（默认）/`expired`/`abandoned`/`renewed`。
+- **完整度与续费核查（`ip_check`）**：自动检出缺失字段、非法日期、日期先后倒置、已过期资产、进入可配置续费窗口的资产及缺失续费日期的条目。
+- **报告导出（`ip_report`）**：将知识产权组合渲染为 Markdown 或 CSV，仅在传入 `outPath` 时落盘。
+- **纯 JSON 本地台账**：默认保存在 `.dsh-ip/portfolio.json`（可通过 `portfolioPath` 覆盖）。
 
-- `.dsh-ip/portfolio.json` — default portfolio, `{ "assets": [ ... ] }`. Override with `portfolioPath`.
-- Report files are written only when `outPath` is supplied.
+## 安装方式
 
-Asset shape:
-
-```json
-{
-  "assets": [
-    {
-      "id": "ip-abc123",
-      "type": "patent",
-      "title": "A sensor",
-      "owner": "Acme",
-      "jurisdiction": "CN",
-      "filedAt": "2020-01-01",
-      "grantedAt": "2022-01-01",
-      "renewalAt": "2030-01-01",
-      "status": "active"
-    }
-  ]
-}
+```bash
+dsh plugin --profile <name> add dsh-ip-portfolio
 ```
 
-`type` is `patent`, `trademark`, or `copyright`. `status` is `draft`, `pending`, `active`, `expired`, `abandoned`, or `renewed`; it defaults to `active`.
+从本地 Monorepo 路径安装：
 
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-ip-portfolio
+```bash
+dsh plugin --profile <name> add ./packages/dsh-ip-portfolio
 ```
 
-## Test
+## 工具与状态文件
 
-```sh
-node --test test/*.test.js
-```
+- **`ip_add` / `ip_check` / `ip_report`**：读写 `.dsh-ip/portfolio.json`（`{ "assets": [...] }`），并可按需经 `outPath` 导出 Markdown 或 CSV。
 
-## Limitation
+## 运行环境与权限
 
-This is a portfolio register and reminder aid, not legal advice. It does not search registries, verify ownership, or file renewals. Statuses and dates are only as good as the JSON you provide; confirm every deadline with the relevant patent, trademark, or copyright office.
+- **DSH 版本**：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- **Node.js**：`^24.22.3 || >=26.13.1`
+- **包版本**：`0.1.3`
+- **声明权限**：`tools:register`、`fs:read`、`fs:write`
 
-## DSH Compatibility
+## 使用边界与许可证
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+本插件仅为本地台账与续费提醒辅助工具，不构成法律意见；不查询官方专利/商标/版权登记簿，不核验权属，也不代办续费，所有期限均须以主管机关官方记录为准。本项目采用 Apache-2.0 许可证。

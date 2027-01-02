@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Run alerts",
-    "description": "Threshold alert rules for run failure rate, cost, duration, and tokens."
+    "description": "Threshold alert rules for run failure rate, cost, duration, and tokens.",
+    "detail": "docs/MARKET-en.md"
   }
 }

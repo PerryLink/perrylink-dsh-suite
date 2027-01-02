@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Grant check",
-    "description": "Check a grant application against a checklist, including sections, required wording, and budget totals."
+    "description": "Check a grant application against a checklist, including sections, required wording, and budget totals.",
+    "detail": "docs/MARKET-en.md"
   }
 }

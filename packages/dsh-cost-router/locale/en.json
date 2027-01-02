@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Cost router",
-    "description": "Route model calls by quality and remaining budget, and record estimated cost."
+    "description": "Route model calls by quality and remaining budget, and record estimated cost.",
+    "detail": "docs/MARKET-en.md"
   }
 }

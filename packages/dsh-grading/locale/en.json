@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Rubric grading",
-    "description": "Validate weighted rubrics, turn submissions into scoring sheets, and aggregate human-provided scores."
+    "description": "Validate weighted rubrics, turn submissions into scoring sheets, and aggregate human-provided scores.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Incident register",
-    "description": "Track incidents with timelines and actions, then render Markdown reports with MTTR."
+    "description": "Track incidents with timelines and actions, then render Markdown reports with MTTR.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Data reproducibility",
-    "description": "Hash-pinned reproducibility manifests with drift checks for data and code files."
+    "description": "Hash-pinned reproducibility manifests with drift checks for data and code files.",
+    "detail": "docs/MARKET-en.md"
   }
 }

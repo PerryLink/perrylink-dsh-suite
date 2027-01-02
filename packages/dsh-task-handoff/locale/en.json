@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Task handoff",
-    "description": "Structured handoffs between agents with acceptance tracking and Markdown summaries."
+    "description": "Structured handoffs between agents with acceptance tracking and Markdown summaries.",
+    "detail": "docs/MARKET-en.md"
   }
 }

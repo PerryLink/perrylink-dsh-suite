@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Egress policy",
-    "description": "Domain and method egress policy with a tamper-evident JSONL audit."
+    "description": "Domain and method egress policy with a tamper-evident JSONL audit.",
+    "detail": "docs/MARKET-en.md"
   }
 }

@@ -1,58 +1,50 @@
 # dsh-clinical-trial
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A document checklist pre-check for clinical trial files. Given a trial document set, it reports which GCP/CTMS documents are missing, which consent/AE/deviation details are incomplete, and which dates are invalid, in the future, or in the wrong order.
+**DeepSeek Harness 临床试验文档预检插件。** 在人工复核前检查 GCP / CTMS 试验文档清单齐备性、知情同意签署、日期逻辑、不良事件（AE）上报与监查偏离项。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `trial_check` — full pre-check: missing documents, incomplete items, date logic, adverse-event log sanity, and open deviations.
-- `trial_summary` — compact completeness summary: present/missing counts, completeness percentage, missing documents, and severity counts.
-
-## Document set
-
-Pass `trial` inline or a JSON file through `trialPath`:
-
-```json
-{
-  "trialId": "T-001",
-  "docs": {
-    "protocol": { "path": "protocol.pdf", "versionDate": "2025-01-01", "approvedAt": "2025-01-10" },
-    "icf": { "summary": "ICF v2, IRB approved", "versionDate": "2025-01-15" },
-    "consent": { "signed": true, "signedAt": "2025-02-01" },
-    "aeLog": { "events": [{ "term": "Rash", "date": "2025-02-10", "serious": false }] },
-    "monitoring": { "lastVisitAt": "2025-03-01", "nextVisitAt": "2025-06-01" },
-    "deviation": { "items": [{ "status": "closed" }] }
-  }
-}
+```bash
+dsh plugin --profile <name> add dsh-clinical-trial
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-clinical-trial
 ```
 
-Each document may also be `true`, `false`, a path/summary string, or an object. The doc keys can sit at the top level or under `docs`.
+在对话中触发预检，例如：
 
-Checks include: required documents, explicit `signed: false` / `approved: false`, consent without a signing date, invalid and future dates, version/approval and visit order, consent signed before the ICF version date, AE events without a term/date, serious AEs without a reporting date, reports dated before the event, overdue monitoring visits, and open deviations.
+> 使用 `trial_check` 预检 `./data/trial.json` 的 GCP 文档清单与不良事件记录，并用 `trial_summary` 汇总齐备度与问题严重级别。
 
-## State files
+卸载插件：
 
-None. `trial_check` and `trial_summary` read inline data or the file given in `trialPath`; nothing is written.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-clinical-trial
+```bash
+dsh plugin --profile <name> remove dsh-clinical-trial
 ```
 
-## Test
+## 注册工具
 
-```sh
-node --test test/*.test.js
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `trial_check` | 核查 GCP / CTMS 文档清单、日期与 AE 逻辑 | 输入内联 `trial` 或 `trialPath`；检查 `protocol`/`icf`/`consent`/`aeLog`/`monitoring`/`deviation` 缺失、未签署/未批准、非法或未来日期、知情同意早于 ICF 版本日期、严重 AE 缺上报日或早于发生日、逾期监查与未关闭偏离 |
+| `trial_summary` | 输出试验文档齐备度汇总 | 输入内联 `trial` 或 `trialPath`；返回已齐/缺失数量、完整度百分比、缺失文档列表与各严重级别计数 |
+
+## 核查规则与边界
+
+- **结构与逻辑检查**：覆盖 6 类核心文档的存在性、显式 `signed: false` / `approved: false`、版本/审批/访视顺序、知情同意与 ICF 版本日期先后、AE 必填术语与日期以及严重 AE 上报时序。
+- **路径仅做存在性校验**：文档记录中引用的文件路径仅检查是否填写，**不会**打开、解析或验证外部 PDF/扫描件内容。
+- **范围声明**：仅用于人工复核前的清单预检，**不构成** GCP 合规结论、监管核查意见或临床医学建议。
+
+## 兼容性与安全边界
+
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、无状态只读、无外部网络请求，仅声明 `tools:register` 能力。
+- **详细文档**：更多参数与示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
+
+## 开发与许可证
+
+```bash
+pnpm test
 ```
 
-## Limitation
-
-**This is a document checklist pre-check, not a GCP compliance conclusion.** It does not read document contents, verify signatures or IRB/ethics approvals, assess protocol quality, or replace a monitor, auditor, or regulator. Paths are only checked for presence, never opened; a passing result only means the listed JSON metadata had no critical/high checklist findings.
-
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

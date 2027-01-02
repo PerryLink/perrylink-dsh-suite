@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Clinical trial pre-check",
-    "description": "Check GCP/CTMS trial document completeness, consent, dates, and adverse-event logs before review."
+    "description": "Check GCP/CTMS trial document completeness, consent, dates, and adverse-event logs before review.",
+    "detail": "docs/MARKET-en.md"
   }
 }

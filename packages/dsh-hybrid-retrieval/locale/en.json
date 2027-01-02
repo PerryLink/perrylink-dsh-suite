@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Hybrid retrieval",
-    "description": "Build a keyword index and query it with BM25-ish scoring and tag filters."
+    "description": "Build a keyword index and query it with BM25-ish scoring and tag filters.",
+    "detail": "docs/MARKET-en.md"
   }
 }

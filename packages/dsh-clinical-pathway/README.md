@@ -1,75 +1,50 @@
 # dsh-clinical-pathway
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A deterministic completeness and variance checker for clinical pathways. It compares the planned steps with the recorded events, then reports missing required steps, optional gaps, unknown steps, chronological order problems, late steps, and day deviations that need a documented reason.
+**DeepSeek Harness 临床路径核查插件。** 对比标准临床路径与实际执行记录，核查完成度、步骤顺序与天数偏差，并为未填变异原因的项自动留出占位。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `pathway_check` — check `pathway` / `pathwayPath` against `actual` / `actualPath`; returns completed, missing, optional-missing, unexpected, order issues, late steps, and completion rate.
-- `pathway_variance` — compare expected days with actual days; returns per-step deviation and status, delayed/early/on-time counts, unexplained variances with a placeholder, and totals. Optional `toleranceDays` (default `0`).
-
-## Pathway format
-
-```json
-{
-  "name": "Knee replacement",
-  "steps": [
-    { "id": "admission", "expectedDays": 0, "required": true },
-    { "id": "surgery", "expectedDays": 1, "required": true },
-    { "id": "rehab", "expectedDays": 3, "required": true },
-    { "id": "discharge", "expectedDays": 5, "required": true },
-    { "id": "followup", "expectedDays": 30, "required": false }
-  ]
-}
+```bash
+dsh plugin --profile <name> add dsh-clinical-pathway
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-clinical-pathway
 ```
 
-`expectedDays` is the expected **day of the pathway** (day 0 is the start), not a duration. `required` defaults to `true`. Duplicate or empty step ids are dropped.
+在对话中触发核查，例如：
 
-## Actual format
+> 使用 `pathway_check` 核查 `./data/pathway.json` 与 `./data/actual.json` 的步骤完成度与顺序偏差，并用 `pathway_variance` 计算天数变异。
 
-```json
-{
-  "events": [
-    { "stepId": "admission", "day": 0 },
-    { "stepId": "surgery", "day": 1 },
-    { "stepId": "rehab", "day": 3 },
-    { "stepId": "discharge", "day": 6, "reason": "physiotherapy review" }
-  ]
-}
+卸载插件：
+
+```bash
+dsh plugin --profile <name> remove dsh-clinical-pathway
 ```
 
-An event may carry a free-text `reason`. When the same step appears more than once, the first event with a numeric day wins.
+## 注册工具
 
-## Result semantics
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `pathway_check` | 核查路径完成度、缺失与顺序冲突 | 输入 `pathway`/`pathwayPath` 与 `actual`/`actualPath`；输出已完成、缺失、可选缺失、计划外项、`orderIssues`、延期步骤、完成率与 `ok` |
+| `pathway_variance` | 统计相对预期天数的变异与原因占位 | 输入 `pathway`/`pathwayPath`、`actual`/`actualPath` 与可选 `toleranceDays`（默认 `0`）；输出 `on-time`/`delayed`/`early`、`reasonPlaceholder`、`unexplained`、`totalDeviationDays` 与 `totalDelayDays` |
 
-- `ok` is `false` when a required step is missing, the day order contradicts the pathway order, or an unknown step id appears. Lateness alone does not clear `ok`; use `variance` for that.
-- `orderIssues` compares events sorted by day with the planned step order and reports the first contradiction against the highest step reached so far.
-- In `variance`, a deviation within `toleranceDays` is `on-time`; otherwise it is `delayed` or `early` and requires a reason. A missing reason sets `reasonPlaceholder` to `<variance reason not recorded>` and increments `unexplained`.
-- `totalDeviationDays` is the signed sum; `totalDelayDays` sums only positive deviations.
+## 核查规则与边界
 
-## State files
+- **就绪判定逻辑**：`pathway_check` 在出现必填项缺失、步骤顺序冲突或未知 `stepId` 时返回 `ok: false`；单纯延期不会将 `ok` 置为 `false`。
+- **天数与变异原因**：`pathway_variance` 以第 0 天为起点计算各步预期天数；缺省变异原因时自动填充 `reasonPlaceholder: "<variance reason not recorded>"` 并计入 `unexplained`，同时区分带符号偏差总天数（`totalDeviationDays`）与正延迟总天数（`totalDelayDays`）。
+- **范围声明**：仅用于行政层面的路径记录核查，**不构成**临床判断或医疗建议；不支持分支路径、班次日历或 EHR 系统对接。
 
-This plugin writes no state. It only reads the pathway and actual-events JSON files that you pass by path.
+## 兼容性与安全边界
 
-## Install
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、无状态只读、无外部网络请求，仅声明 `tools:register` 能力。
+- **详细文档**：更多参数与示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
+## 开发与许可证
 
-```sh
-dsh plugin --profile <name> add ./dsh-clinical-pathway
+```bash
+pnpm test
 ```
 
-## Limitation
-
-This is an administrative variance check, not clinical judgment. It does not read the medical record, validate that an event actually happened, model branching pathways, or replace the treating team's review. Day numbers are whatever you supply; no timezone or shift calendar is applied. The reason placeholder only marks that documentation is missing — it does not suggest a cause. Findings are not medical advice and do not establish quality of care.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

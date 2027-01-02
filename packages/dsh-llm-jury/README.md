@@ -1,59 +1,45 @@
 # dsh-llm-jury
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Collect answers from several models, tally them with weights and confidence, and surface agreement and disagreement. The plugin stores votes in JSON and computes the tally locally.
+面向多模型评审投票收集、置信度加权计票与分歧统计的本地 DSH 插件（版本 `0.1.3`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何模型厂商无隶属或背书关系。
 
-- `vote_collect` — append one `{ model, answer, confidence, weight? }` to a question in `.dsh-vote/votes.json`; blank questions and blank answers are rejected.
-- `vote_tally` — cluster equivalent answers and report the winner, effective-weight share, agreement, disagreement, and dissent. Tallies one question or every stored question.
+## 功能概览
 
-## Vote format
+`dsh-llm-jury` 使用本地 `.dsh-vote/votes.json`（原子替换写入，可通过 `path` 覆盖）记录投票并注册两个工具：
 
-```json
-{
-  "version": 1,
-  "votes": [
-    {
-      "question": "Should we ship the release?",
-      "answers": [
-        { "model": "alpha", "answer": "Yes", "confidence": 0.9, "weight": 1 },
-        { "model": "beta", "answer": "No", "confidence": 0.6, "weight": 2 }
-      ]
-    }
-  ]
-}
+- `vote_collect`：向指定问题追加一条 `{ model, answer, confidence, weight? }` 投票；拒绝空白问题或空白答案，`confidence` 范围 `0..1`（默认 `0.5`），`weight` 非负（默认 `1`）。
+- `vote_tally`（只读）：忽略大小写与多余空白对等价答案聚类，计算胜出答案、有效权重（`weight × confidence`）占比、`agreement`、`disagreement = 1 - agreement` 与异议列表，并给出共识等级：`unanimous`（仅 1 组）、`strong`（≥75%）、`lean`（≥50%）、`split`（<50%）、`none`（无投票）。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add dsh-llm-jury
 ```
 
-- `confidence` — 0..1, default `0.5`.
-- `weight` — non-negative, default `1`.
-- Effective weight is `weight × confidence`; answers are grouped case- and whitespace-insensitively.
-- `agreement` is the winning group's effective-weight share; `disagreement` is `1 - agreement`.
-- Consensus labels: `unanimous` (one group), `strong` (≥ 75%), `lean` (≥ 50%), `split` (< 50%), `none` (no answers).
+或在 monorepo 中通过本地路径安装：
 
-## State files
-
-Writes `.dsh-vote/votes.json` (atomic replace) by default. `vote_collect` creates the file and one bucket per question; `vote_tally` only reads. Use `path` for another file.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-llm-jury
+```bash
+dsh plugin --profile <name> add ./packages/dsh-llm-jury
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`、`fs:read`、`fs:write`
 
-The tally is arithmetic on self-reported data, not a truth signal. It does not verify answers, detect a model voting twice, authenticate model names, correlate answers across models, or prove that a model actually produced an answer. Confidence and weight are self-reported and may be inflated. Treat the result as a structured summary for human review, not an oracle.
+## 快速上手
 
-## Test
+1. 对同一评审问题多次调用 `vote_collect` 录入不同模型的答案、置信度与权重。
+2. 调用 `vote_tally` 查看加权胜出项、共识等级（`unanimous`/`strong`/`lean`/`split`/`none`）与异议详情。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与限制
 
-## DSH Compatibility
+- 仅对自报数据执行加权算术汇总，不代表事实真值或权威裁判。
+- 不校验答案正确性、不检测重复投票，也不对模型身份做加密认证。
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

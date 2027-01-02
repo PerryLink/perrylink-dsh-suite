@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Context atlas",
-    "description": "Context composition map with tokens by role and section, duplicates, and compaction events."
+    "description": "Context composition map with tokens by role and section, duplicates, and compaction events.",
+    "detail": "docs/MARKET-en.md"
   }
 }

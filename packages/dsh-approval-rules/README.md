@@ -1,59 +1,50 @@
 # dsh-approval-rules
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Declarative allow / ask / deny rules for tool calls. Rules live in JSON, so an approval policy changes without a code change. Precedence is **deny > ask > allow**, and the safe default is `ask`.
+**DeepSeek Harness 声明式审批规则评估插件。** 基于 `.dsh-approval/rules.json` 对工具调用按 **deny > ask > allow**（默认 `ask`）优先级输出审批判定。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `approval_evaluate` — evaluate `{ tool, risk, amount }` against `.dsh-approval/rules.json` or inline rules; returns `action`, every matching rule, the winning rule id, and the reason.
-- `approval_rules` — list and validate rules; reports missing or duplicate ids and invalid filters.
-
-## Rule format
-
-```json
-{
-  "version": 1,
-  "rules": [
-    { "id": "allow-read", "tool": "read_*", "action": "allow", "reason": "reads are safe" },
-    { "id": "review-write", "tool": "write_*", "action": "ask", "reason": "writes need review" },
-    { "id": "deny-shell", "tool": "shell_run", "risk": "high", "action": "deny", "reason": "high-risk shell" },
-    { "id": "large-payment", "tool": "pay_*", "amountOver": 1000, "action": "ask", "reason": "large payment" }
-  ]
-}
+```bash
+dsh plugin --profile <name> add dsh-approval-rules
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-approval-rules
 ```
 
-- `tool` — optional anchored glob (`*` and `?`) against the tool name; omitted means any tool.
-- `risk` — optional **minimum** risk; `high` matches `high` and `critical`.
-- `amountOver` — optional exclusive lower bound; `100` matches `101` but not `100`.
-- All present filters must match (logical AND).
+在对话中评估工具调用审批策略，例如：
 
-An invalid rule is ignored at evaluation time and reported by `approval_rules`; it never silently becomes an allow.
+> 使用 `approval_evaluate` 评估工具 `wire_transfer`、风险等级 `high`、金额 `25000` 是否需要审批，并返回命中的规则。
 
-## State files
+卸载插件：
 
-Read-only by default: `.dsh-approval/rules.json`. No evaluation is persisted. Use the `path` parameter for another policy file, or `rules` for an inline object.
-
-A missing rules file is treated as an empty rule set, so every request returns `ask`; create the file to start deciding.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-approval-rules
+```bash
+dsh plugin --profile <name> remove dsh-approval-rules
 ```
 
-## Limitation
+## 注册工具
 
-This is an advisory decision engine, not an enforcement layer. It does not intercept tool calls, block execution, show an approval UI, or record who approved what. Enforcement requires the agent, a wrapper, or a host hook to call `approval_evaluate` before the action and honor the result. Risk levels are caller-supplied labels, not computed classifications.
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `approval_evaluate` | 评估单次工具调用审批结论 | 输入 `{ tool, risk, amount }`；按 `deny > ask > allow` 返回决策与命中规则列表 |
+| `approval_rules` | 查看当前生效的审批规则 | 读取并列出 `.dsh-approval/rules.json` 中的全部规则 |
 
-## Test
+## 规则语义与边界
 
-```sh
-node --test test/*.test.js
+- **优先级与默认值**：多条规则命中时严格遵循 `deny > ask > allow`；未命中或配置文件缺失时默认返回 `ask`。
+- **过滤条件（逻辑 AND）**：支持 `tool`（锚定通配 `*` / `?`）、`risk`（最低风险门槛）与 `amountOver`（严格大于金额下限）。
+- **范围声明**：纯**建议性**决策引擎，只读 `.dsh-approval/rules.json`，不直接拦截或强制执行宿主工具调用。
+
+## 兼容性与安全边界
+
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.1-alpha.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、只读配置、无外部网络请求，仅声明 `tools:register` 能力。
+- **详细文档**：更多规则示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
+
+## 开发与许可证
+
+```bash
+pnpm test
 ```
 
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

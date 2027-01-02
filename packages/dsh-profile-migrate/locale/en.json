@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Profile migration",
-    "description": "Export, validate, and diff profile plugin sets before importing them."
+    "description": "Export, validate, and diff profile plugin sets before importing them.",
+    "detail": "docs/MARKET-en.md"
   }
 }

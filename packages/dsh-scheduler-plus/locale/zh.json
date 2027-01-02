@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "增强调度",
-    "description": "在官方 schedule 之上叠加间隔任务、依赖、重试与派发记录。"
+    "description": "在官方 schedule 之上叠加间隔任务、依赖、重试与派发记录。",
+    "detail": "docs/MARKET-zh.md"
   }
 }

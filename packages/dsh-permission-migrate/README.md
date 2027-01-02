@@ -1,57 +1,45 @@
 # dsh-permission-migrate
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Reads the `permissions` block of a Claude Code settings file and converts its `allow`, `deny`, and `ask` rules into DSH-style objects:
+将 Claude Code `permissions` 中的 `allow`/`deny`/`ask` 规则静态转换为 DSH 风格对象并校验冲突的只读 DSH 插件（版本 `0.1.3`）。
 
-```json
-{ "action": "allow", "tool": "Bash", "pattern": "npm run test:*", "raw": "Bash(npm run test:*)" }
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或 Anthropic / Claude Code 无隶属或背书关系。
+
+## 功能概览
+
+`dsh-permission-migrate` 仅静态读取输入文件，不修改任何 profile 或写入状态，注册两个工具：
+
+- `permission_migrate`：将内联 `settings` 或 `settingsPath` 中的 `allow`/`deny`/`ask` 规则转换为 `{ action, tool, pattern, raw }`，输出分动作计数、警告与 `format: "json" | "yaml"` 内容。工具名与模式原样保留（不改写 Claude Code 的 `:*` 前缀简写），无括号的裸工具名映射为 `pattern: "*"`。
+- `permission_validate`：校验内联 `rules`、`rulesPath` 或待迁移的设置文件，返回 `valid`、错误/警告计数与按索引定位的问题：错误含未知动作、空工具名、空模式、非对象规则、同 `tool(pattern)` 动作冲突；警告含缺失 `raw` 来源与完全重复规则。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add dsh-permission-migrate
 ```
 
-It also validates converted rules for empty fields and contradictory or duplicate `tool(pattern)` entries. The migration is static: it writes no settings and changes no profile.
+或在 monorepo 中通过本地路径安装：
 
-## Tools
-
-- `permission_migrate` — migrate inline `settings` or a `settingsPath` file into rules, with per-action counts, warnings, and `format: "json" | "yaml"` content.
-- `permission_validate` — validate inline `rules`, a `rulesPath` file, or a settings object/file to migrate first. Returns `valid`, error/warning counts, and indexed issues.
-
-## Rule mapping
-
-| Claude Code rule | DSH-style rule |
-| --- | --- |
-| `Bash(npm run test:*)` | `{ action: "allow", tool: "Bash", pattern: "npm run test:*" }` |
-| `Read(./src/**)` | `{ action: "allow", tool: "Read", pattern: "./src/**" }` |
-| `WebFetch` | `{ action: "ask", tool: "WebFetch", pattern: "*" }` |
-
-The action comes from the source group (`allow`, `deny`, or `ask`). Tool names and pattern text are preserved; Claude Code's `:*` prefix shorthand is not rewritten into a DSH glob because the two syntaxes differ. Review the output before applying it to a real DSH permission configuration.
-
-`permission_validate` reports:
-
-- errors: unknown action, empty tool, empty pattern, non-object rule, same `tool(pattern)` with different actions;
-- warnings: missing `raw` provenance, duplicate identical rules.
-
-## State files
-
-None. The plugin only reads the settings or rules file you name and writes nothing.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-permission-migrate
+```bash
+dsh plugin --profile <name> add ./packages/dsh-permission-migrate
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`
 
-This is a syntax translator, not an enforcement layer. It does not apply rules, verify that a tool exists in the target DSH profile, or migrate Claude Code hooks, sandbox, environment, model, or MCP settings. It ignores tool-specific semantics beyond the `Tool(pattern)` shape, and it cannot know whether an imported allow rule is safe for your workspace. Conflict detection is limited to identical `tool(pattern)` pairs; broader allow/deny overlaps are not modeled.
+## 快速上手
 
-## Test
+1. 调用 `permission_migrate` 读取 Claude Code 设置文件并生成 JSON 或 YAML 规则草案。
+2. 调用 `permission_validate` 排查空字段、重复项与同 `tool(pattern)` 动作冲突，人工复核后再应用到目标 DSH 配置。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与限制
 
-## DSH Compatibility
+- 仅作静态语法转换器，并非权限强制执行层；不会自动写入或修改任何 DSH profile。
+- 不校验目标工具是否存在，不迁移 hooks、sandbox、环境变量、模型或 MCP 配置；冲突检测仅限于完全相同的 `tool(pattern)` 组合，不建模宽泛通配符重叠。
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

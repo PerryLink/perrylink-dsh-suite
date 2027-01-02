@@ -1,57 +1,51 @@
 # dsh-audit-workpaper
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A local workpaper store for audit and assurance fieldwork: accounts, samples, evidence, and conclusions in one JSON record. It checks structural completeness, broken cross-references, duplicate ids, and whether audited accounts have samples — then exports a reviewable Markdown sheet or a CSV coverage table.
+**DeepSeek Harness 审计工作底稿插件。** 本地记录审计科目、样本、证据与结论，执行完整性、交叉索引与重要性（`material` / `materiality`）覆盖率核查，并导出 Markdown / CSV 底稿。独立社区插件，**与 DeepSeek 官方无关**。
 
-## Tools
+## 快速上手
 
-- `workpaper_create` — create or replace a workpaper; normalizes accounts, samples, evidence ids, and conclusions.
-- `workpaper_check` — report errors and warnings plus coverage counts.
-- `workpaper_export` — write Markdown (all sections) or CSV (account coverage) and return the content.
-
-## Workpaper format
-
-```json
-{
-  "id": "wp-2025",
-  "period": "2025",
-  "accounts": [{ "code": "1000", "name": "Cash", "amount": 120000, "material": true }],
-  "samples": [{ "id": "S-1", "account": "1000", "amount": 5000, "evidenceIds": ["E-1"] }],
-  "evidence": [{ "id": "E-1", "type": "file", "ref": "evidence/bank.pdf" }],
-  "conclusions": [{ "account": "1000", "text": "Cash is fairly stated" }]
-}
+```bash
+dsh plugin --profile <name> add dsh-audit-workpaper
+# 或从本地目录安装
+dsh plugin --profile <name> add ./packages/dsh-audit-workpaper
 ```
 
-## Checks
+在对话中建立并核查底稿，例如：
 
-- **Completeness** — id, period, accounts, and at least one sample are errors; missing evidence and conclusions are warnings.
-- **Cross-index** — sample accounts and evidence ids must exist; account, sample, and evidence ids must be unique.
-- **Coverage** — every audited account needs a sample. Audited accounts are the ones flagged `material`, else those at or above `materiality`, else all accounts.
+> 使用 `workpaper_create` 创建应收账款底稿并关联样本与证据，再运行 `workpaper_check` 检查交叉索引与重要性覆盖率。
 
-## State file
+卸载插件：
 
-- `.dsh-audit-wp/workpapers.json` — default store, `{ "version": 1, "workpapers": [...] }`.
-- `.dsh-audit-wp/exports/` — default export directory.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-audit-workpaper
+```bash
+dsh plugin --profile <name> remove dsh-audit-workpaper
 ```
 
-## Limitation
+## 注册工具
 
-This is a structured checklist, not an audit opinion or a substitute for professional judgment. It does not read source documents, verify that evidence exists, test balances, or apply sampling methodology (random, stratified, MUS). Amounts are unvalidated JSON numbers with no currency or rounding rules. The JSON store is local and unlocked. Findings are prompts for a human reviewer.
+| 工具 | 用途 | 核心输入 / 输出 |
+| --- | --- | --- |
+| `workpaper_create` | 创建或保存审计工作底稿 | 记录科目、样本、证据与结论并写入本地存储 |
+| `workpaper_check` | 核查底稿完整性与覆盖率 | 检查必填项、交叉索引一致性与 `material` / `materiality` 覆盖率 |
+| `workpaper_export` | 导出底稿文件 | 导出 Markdown 或 CSV 格式到 `.dsh-audit-wp/exports/` |
 
-## Test
+## 存储与边界
 
-```sh
-node --test test/*.test.js
+- **本地状态**：底稿保存在 `.dsh-audit-wp/workpapers.json`，导出文件写入 `.dsh-audit-wp/exports/`。
+- **结构化核查**：自动检查样本与证据索引是否闭环，以及重要项目的抽样覆盖比例。
+- **范围声明**：仅提供结构化底稿清单与核查辅助，**不构成**法定审计意见；本地 JSON 存储未加并发文件锁。
+
+## 兼容性与安全边界
+
+- **宿主与运行时**：DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0`（已核验 `0.4.1-alpha.1`），Node.js `^24.22.3 || >=26.13.1`。
+- **架构与权限**：纯 Host-only、无外部网络请求；显式声明 `tools:register`、`fs:read` 与 `fs:write` 用于读写 `.dsh-audit-wp/`。
+- **详细文档**：更多字段与示例见 [`docs/DETAIL.md`](docs/DETAIL.md) 与 [`docs/MARKET-zh.md`](docs/MARKET-zh.md)。
+
+## 开发与许可证
+
+```bash
+pnpm test
 ```
 
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+许可证：Apache-2.0，详见 [`LICENSE`](LICENSE)。

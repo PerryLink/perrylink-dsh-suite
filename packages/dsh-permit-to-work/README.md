@@ -1,66 +1,45 @@
 # dsh-permit-to-work
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Offline permit-to-work checking. It reads a permit JSON record, verifies required fields, the controls expected for common high-risk work, required approvals, and the validity window, then records approvals into a local JSON file when asked.
+面向高风险作业许可（Permit-to-Work）JSON 台账的离线控制项核查、审批记录与有效期判定 DSH 插件（版本 `0.1.3`）。
 
-## Tools
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何 EHS/MES/门禁系统无隶属或背书关系。
 
-- `permit_check` — takes `permit` or `permitPath`, plus optional `now`; returns `ok`, `decision`, `phase`, `findings`, `missingControls`, `missingApprovals`, and `summary`.
-- `permit_approve` — takes `permitPath`, `approval`, and optional `outPath`; records one approval and returns the updated check decision. Without `outPath` it updates `permitPath` in place.
+## 功能概览
 
-## Permit shape
+`dsh-permit-to-work` 注册两个工具：
 
-```json
-{
-  "id": "PTW-1001",
-  "type": "hot-work",
-  "applicant": "Li Wei",
-  "area": "Bay 3",
-  "start": "2026-06-15T08:00:00.000Z",
-  "end": "2026-06-16T08:00:00.000Z",
-  "hazards": ["ignition", "hot surfaces"],
-  "controls": ["Fire watch posted", "Fire extinguisher on site", "Gas test completed"],
-  "approvals": [
-    { "role": "area-authority", "name": "Wang", "at": "2026-06-14T09:00:00.000Z" },
-    { "role": "safety", "name": "Chen", "at": "2026-06-14T10:00:00.000Z" }
-  ],
-  "status": "approved"
-}
+- `permit_check`（只读）：接收 `permit`/`permitPath` 与可选 `now`，校验必填字段（`id`、`type`、`applicant`、`area`、`start`、`end`、`status` 及 `hazards`/`controls`/`approvals` 数组）、六类高风险作业内置示例控制项（`hot-work`/`confined-space`/`working-at-height`/`electrical`/`excavation`/`lifting`，支持中英文别名匹配）、必备审批角色（`area-authority` 与 `safety` 及别名）与有效期窗口（`pending`/`expired`/`blocked` 等），返回 `ok`、`decision`、`phase`、`findings`、`missingControls`、`missingApprovals` 与 `summary`。
+- `permit_approve`：接收 `permitPath`、`approval` 与可选 `outPath`（省略时原地更新 `permitPath`），记录单次审批并返回更新后的判定；拒绝重复角色、未来时间审批、已过期/终态许可、非法日期与缺失控制项阻塞的许可；当必备审批齐全且无 high/critical 项时自动将 `draft`/`pending` 转为 `approved`。
+
+## 安装与环境要求
+
+```bash
+dsh plugin --profile <name> add dsh-permit-to-work
 ```
 
-## Checks
+或在 monorepo 中通过本地路径安装：
 
-- Required fields: `id`, `type`, `applicant`, `area`, `start`, `end`, `status`; `hazards`, `controls`, and `approvals` must be arrays.
-- High-risk types with built-in control expectations: `hot-work`, `confined-space`, `working-at-height`, `electrical`, `excavation`, and `lifting`. Control text is matched case-insensitively against English and Chinese aliases (for example "fire watch" / "监火", "gas test" / "气体检测").
-- Required approvals: area authority and safety. A role matches its aliases (for example "safety officer" or "安全员").
-- Validity: `start` must precede `end`; the decision is `pending` before `start`, `expired` after `end`, and `blocked` while inside the window if a high/critical finding remains.
-- Status values: `draft`, `pending`, `approved`, `active`, `suspended`, `closed`, `cancelled`.
-
-`approvePermit` allows recording an approval while other required approvals are still missing, but rejects duplicate roles, future-dated approvals, expired or terminal permits, invalid dates, and permits blocked by missing controls. It never mutates the input object; a pending/draft permit becomes `approved` once all required approvals are present and no high/critical finding remains.
-
-## State files
-
-`permit_check` writes no state. `permit_approve` reads `permitPath` and writes the updated permit to `outPath`, or back to `permitPath` when `outPath` is omitted.
-
-## Install
-
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-permit-to-work
+```bash
+dsh plugin --profile <name> add ./packages/dsh-permit-to-work
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`、`fs:read`、`fs:write`
 
-This is a **checklist and record-keeping helper**, not a permit-issuing system and not legal, regulatory, or safety approval. The high-risk control sets and the area-authority/safety approval roles are built-in examples; they do not represent any jurisdiction, site, or standard, and they may be incomplete or wrong for your operation. Control and role matching is lexical substring matching, so wording can create false positives and false negatives. The plugin does not verify signatures, training records, gas-meter readings, isolation certificates, attachments, or who actually approved anything; it does not authenticate users. Dates are parsed by JavaScript and compared in UTC; timestamps without a zone may be interpreted locally. It has no live connection to an EHS, MES, or access-control system. Use the site's official permit procedure and a competent person's judgment.
+## 快速上手
 
-## Test
+1. 用 `permit_check` 核查作业许可 JSON 中的高风险控制项、审批角色与有效期窗口。
+2. 补齐控制措施后，用 `permit_approve` 逐级记录区域负责人与安全员审批。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与免责声明
 
-## DSH 兼容性
+- 仅作本地清单核查与台账记录辅助，不构成作业许可签发系统，也不构成法律、合规或安全批准。
+- 内置控制项与审批角色仅为示例且基于子串匹配；不验证签名、培训记录、气体检测读数、隔离证书或审批人身份；不连接实时 EHS/MES/门禁系统，请以现场正式作业许可流程与胜任人员判断为准。
 
-- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`）。
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）

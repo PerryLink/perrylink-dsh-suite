@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Run trace",
-    "description": "Summarize agent run traces and classify failures."
+    "description": "Summarize agent run traces and classify failures.",
+    "detail": "docs/MARKET-en.md"
   }
 }

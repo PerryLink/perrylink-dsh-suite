@@ -1,86 +1,42 @@
 # dsh-grant-check
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-A checklist checker for grant applications. It reads the application text (and optionally structured budget data), then reports missing sections, missing required wording, placeholders, and budget lines that do not add up. It is a pre-submission checklist, not a funder's decision.
+面向 DSH 的本地科研基金申报书形式预检插件：基于可配置规则清单对纯文本与预算数据进行章节、正则与求和核对，不写入状态文件。
 
-## Tools
+> **非官方与非隶属声明**：`dsh-grant-check` 由 PerryLink 独立维护，属于社区插件，与 DSH 官方项目及国家自然科学基金委员会（NSFC）等任何资助机构无官方隶属、背书或授权关系。
 
-- `grant_check` — takes `text` or `textPath`, optional `data` or `dataPath` for the budget, and optional `checklistPath`; returns `findings` and a `summary` with passed/failed/skipped counts and a score.
+## 核心能力
 
-## Built-in checklist
+- **申报书形式核查（`grant_check`）**：接收纯文本 `text`/`textPath`、可选预算数据 `data`/`dataPath` 与自定义规则 `checklistPath`，输出逐条 `findings` 与包含通过/失败/跳过计数及总分的 `summary`。
+- **内置示例规则集（`checklists/nsfc.json`）**：随包附带 8 条非官方 NSFC 风格示例规则：`NSFC-01` 立项依据（≥80 字）、`NSFC-02` 研究内容（≥60 字）、`NSFC-03` 研究基础（≥40 字）、`NSFC-04` 预算求和、`NSFC-05` 伦理正则、`NSFC-06` 时间线正则、`NSFC-07` 参考文献章节、`NSFC-08` 签字盖章正则。
+- **三类通用校验规则**：支持 `section`（含 `aliases`、`minChars`）、`regex`（`required` / `forbidden`）与 `sum`（`itemsField`、`totalField`、`amountKeys`、`tolerance`；缺少预算数据时记为 `no-data` 跳过）。
+- **零写入无状态**：全程仅读取输入与规则文件，不向工作空间写入任何状态。
 
-`checklists/nsfc.json` contains eight example items in the style of an NSFC general-program application:
+## 安装方式
 
-| Rule | Type | Checks |
-|---|---|---|
-| NSFC-01 | section | 立项依据 (rationale, ≥80 chars of body text) |
-| NSFC-02 | section | 研究内容 (research content, ≥60 chars) |
-| NSFC-03 | section | 研究基础 (research basis, ≥40 chars) |
-| NSFC-04 | sum | 预算 (budget line items sum to the stated total) |
-| NSFC-05 | regex | 伦理 (ethics review / committee / consent) |
-| NSFC-06 | regex | 时间线 (schedule or dated milestones) |
-| NSFC-07 | section | 参考文献 (references) |
-| NSFC-08 | regex | 签字盖章 (signature / official seal) |
-
-The file is an **example**, not an official NSFC or institutional requirement. Copy it and adapt the rules to your funder.
-
-## Checklist format
-
-```json
-{
-  "id": "my-grant",
-  "name": "My funder checklist",
-  "version": "0.1.0",
-  "rules": [
-    { "id": "S1", "type": "section", "section": "立项依据", "aliases": ["研究背景"], "minChars": 100, "severity": "high", "message": "缺少立项依据" },
-    { "id": "R1", "type": "regex", "mode": "required", "pattern": "伦理审查", "severity": "high", "message": "缺少伦理审查" },
-    { "id": "R2", "type": "regex", "mode": "forbidden", "pattern": "TODO|待补充", "severity": "medium", "message": "存在占位符" },
-    { "id": "B1", "type": "sum", "itemsField": "budget.items", "totalField": "budget.total", "amountKeys": ["amount", "金额"], "tolerance": 0.01, "severity": "high", "message": "预算合计不一致" }
-  ]
-}
+```bash
+dsh plugin --profile <name> add dsh-grant-check
 ```
 
-- `section` — the section name (or alias) must appear at the start of a line, optionally after Markdown/numbering prefixes. If `minChars` is set, the body is counted until the next heading-like line; an inline heading such as `立项依据：……` also counts its same-line text.
-- `regex` — `required` reports a missing pattern; `forbidden` reports each match with a line number.
-- `sum` — reads `itemsField` (an array) and `totalField`; each item may carry an amount under any `amountKeys` name. A difference beyond `tolerance` is a finding. Missing data is reported as `no-data` and counts as skipped, not failed.
+从本地 Monorepo 路径安装：
 
-Budget data example for the built-in rule:
-
-```json
-{
-  "budget": {
-    "items": [
-      { "name": "设备费", "amount": 120000 },
-      { "name": "材料费", "amount": 80000 }
-    ],
-    "total": 200000
-  }
-}
+```bash
+dsh plugin --profile <name> add ./packages/dsh-grant-check
 ```
 
-## State files
+## 工具与规则清单
 
-This plugin writes no state. It only reads the text, optional data JSON, and the checklist.
+- **`grant_check`**：对申报书纯文本及可选结构化预算数据执行规则预检并返回分项结论与总分。
+- **`checklists/nsfc.json`**：内置非官方示例清单，可通过 `checklistPath` 替换为自定义资助项目清单。
 
-## Install
+## 运行环境与权限
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
+- **DSH 版本**：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- **Node.js**：`^24.22.3 || >=26.13.1`
+- **包版本**：`0.1.3`
+- **声明权限**：`tools:register`
 
-```sh
-dsh plugin --profile <name> add ./dsh-grant-check
-```
+## 使用边界与许可证
 
-## Limitation
-
-Checks are lexical: a section is "present" when its heading or name appears, and `minChars` is a rough body-length heuristic, not a content-quality judgment. The plugin does not parse PDF/DOCX (convert first), does not verify the truth of references, ethics approvals, signatures, or dates, and cannot see sealed or scanned pages. Regex and section rules can both produce false positives and false negatives. The built-in checklist is an example and carries no official status; findings are not legal, financial, or funder advice, and a `100/100` score does not mean an application will be accepted.
-
-## Test
-
-```sh
-node --test test/*.test.js
-```
-
-## DSH 兼容性
-
-- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`）。
+本插件仅做提交前词法与结构自查：不解析 PDF/DOCX，不核验内容真实性、公章或扫描件，不构成法律、财务或资助机构官方意见，得分 `100/100` 亦不保证通过受理。本项目采用 Apache-2.0 许可证。

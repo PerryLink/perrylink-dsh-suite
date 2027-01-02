@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Workspace index",
-    "description": "Build a searchable text index of workspace files and query it by text, tag, or extension."
+    "description": "Build a searchable text index of workspace files and query it by text, tag, or extension.",
+    "detail": "docs/MARKET-en.md"
   }
 }

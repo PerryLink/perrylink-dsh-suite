@@ -1,71 +1,45 @@
 # dsh-mcp-gateway
 
-Independent community plugin for DeepSeek Harness. **Not affiliated with DeepSeek.**
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-An MCP server registry that answers one question before a tool call: **is this server/tool pair allowed, denied, or does a human need to confirm?** Every decision is appended to a local JSONL audit.
+面向 MCP 服务注册表管理、调用前建议性放行判定与本地审计日志的 DSH 插件（版本 `0.1.3`）。
 
-## What it does
+> 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何 MCP 代理/网关厂商无隶属或背书关系。
 
-- Stores MCP servers with `transport` (`stdio` or `http`), connection details, declared `tools`, `allow`/`deny` glob patterns, and a `risk` level.
-- Checks one `{ server, tool }` call and returns `allow | deny | ask` with the matched rule and a reason.
-- Appends each decision to `.dsh-mcp/audit.jsonl`.
+## 功能概览
 
-Policy precedence:
+`dsh-mcp-gateway` 使用 `.dsh-mcp/registry.json` 与 `.dsh-mcp/audit.jsonl` 管理本地 MCP 登记与调用前预检，注册两个工具：
 
-1. An explicit matching `deny` pattern blocks the call.
-2. An explicit matching `allow` pattern permits it, even when risk is high.
-3. If `tools` is empty, ask (inventory unknown).
-4. If the tool is not in `tools`, deny.
-5. A declared `low`-risk tool is allowed; `medium`, `high`, and `critical` ask.
+- `mcp_registry`：`action: "list"` 读取注册表；`action: "add"` 新增或替换服务配置，含 `transport`（`stdio`/`http`）、连接信息、`tools` 声明列表、带 `*` 通配符的 `allow`/`deny` 规则与 `risk` 等级。
+- `mcp_check`：评估 `{ server, tool }`，将判定记录追加至 `.dsh-mcp/audit.jsonl`，并返回 `action`（`allow | deny | ask`）、`matched`、`reason` 与 `risk`。判定优先级：(1) 显式 `deny` 拦截；(2) 显式 `allow` 放行（即使高风险）；(3) `tools` 为空 → `ask`；(4) 工具不在 `tools` 中 → `deny`；(5) 已声明工具按风险判定：`low` → `allow`，`medium`/`high`/`critical` → `ask`。
 
-`*` matches any run of characters, so `read_*` and `*_file` work.
+## 安装与环境要求
 
-## Tools
-
-- `mcp_registry` — `action: "list"` reads the registry; `action: "add"` inserts or replaces a server (pass a `server` object or the flat fields).
-- `mcp_check` — evaluates `server` and `tool`, writes one audit record, and returns `action`, `matched`, `reason`, and `risk`.
-
-## State files
-
-- `.dsh-mcp/registry.json` — registry (`{ "servers": [ ... ] }`).
-- `.dsh-mcp/audit.jsonl` — one JSON decision per line.
-
-Example registry:
-
-```json
-{
-  "servers": [
-    {
-      "name": "files",
-      "transport": "stdio",
-      "command": "mcp-files",
-      "tools": ["read_*", "write_file"],
-      "allow": ["read_*"],
-      "deny": ["write_*"],
-      "risk": "low"
-    }
-  ]
-}
+```bash
+dsh plugin --profile <name> add dsh-mcp-gateway
 ```
 
-## Install
+或在 monorepo 中通过本地路径安装：
 
-Copy this directory into the workspace and add it from **Plugins → Add plugin**, or run:
-
-```sh
-dsh plugin --profile <name> add ./dsh-mcp-gateway
+```bash
+dsh plugin --profile <name> add ./packages/dsh-mcp-gateway
 ```
 
-## Limitation
+- DSH：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
+- Node.js：`^24.22.3 || >=26.13.1`
+- 声明能力：`tools:register`、`fs:read`、`fs:write`
 
-This is an advisory preflight check, not an MCP proxy: it does not intercept, start, or proxy MCP traffic, and it cannot stop a client that skips `mcp_check`. The audit is append-only JSONL without signatures or hash chaining. The registry is trusted local JSON; no OAuth, secret storage, or remote registry sync is included. Risk levels are labels supplied by the operator, not a vulnerability assessment.
+## 快速上手
 
-## Test
+1. 调用 `mcp_registry`（`action: "add"`）登记 MCP 服务、工具清单、风险等级与 `allow`/`deny` 规则。
+2. 调用 `mcp_check` 对目标 `{ server, tool }` 执行预检并写入 `.dsh-mcp/audit.jsonl`。
 
-```sh
-node --test test/*.test.js
-```
+## 边界与限制
 
-## DSH Compatibility
+- 仅作调用前建议性预检，并非 MCP 代理；不会拦截、启动或转发真实 MCP 流量。
+- 审计日志为未签名本地 JSONL；不提供 OAuth、密钥存储或远程同步；风险等级完全依赖运维人工声明。
 
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.5.0-0`).
+## 文档与许可证
+
+- [详细说明](docs/DETAIL.md) · [市场介绍（中文）](docs/MARKET-zh.md) · [Market Overview (EN)](docs/MARKET-en.md) · [截图分镜](docs/SCREENSHOT-STORYBOARD.md)
+- 许可证：Apache-2.0（[LICENSE](LICENSE)）
