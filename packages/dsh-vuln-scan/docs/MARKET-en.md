@@ -14,6 +14,6 @@ A fully offline, read-only dependency advisory matcher for DSH that compares exp
 3. **Clear Offline Scope**: Never fetches OSV/npm feeds or resolves transitive/lockfile/npm-range syntax; clearly positioned as a local matcher rather than a replacement for `npm audit`.
 
 ## Listing Metadata Check
-- Package: `dsh-vuln-scan` (`0.1.2`, Apache-2.0)
+- Package: `dsh-vuln-scan` (`0.1.3`, Apache-2.0)
 - Permissions: `tools:register`
 - Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`

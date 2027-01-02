@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-मुकदमे के पाठ से तिथि-आधारित घटना निष्कर्षण, चरण अंतराल विश्लेषण और Markdown/CSV निर्यात के लिए DSH प्लगइन (संस्करण `0.1.2`)।
+मुकदमे के पाठ से तिथि-आधारित घटना निष्कर्षण, चरण अंतराल विश्लेषण और Markdown/CSV निर्यात के लिए DSH प्लगइन (संस्करण `0.1.3`)।
 
 > स्वतंत्र तृतीय-पक्ष प्लगइन (`perrylink` द्वारा अनुरक्षित)। DSH मुख्य प्रोजेक्ट या किसी न्यायालय डॉकेट प्रणाली से संबद्ध नहीं है।
 

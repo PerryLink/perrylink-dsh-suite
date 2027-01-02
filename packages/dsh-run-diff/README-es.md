@@ -4,7 +4,7 @@
 
 > Comparación agregada de solo lectura entre dos ejecuciones de DSH: pasos, tokens, duración, uso de herramientas y fallos. Complemento comunitario de terceros de PerryLink; no está afiliado al proyecto oficial de DSH.
 
-- **Versión**: `0.1.2`
+- **Versión**: `0.1.3`
 - **Compatibilidad**: DSH `>=0.3.0-rc.4 <0.5.0-0` (verificado en `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`
 - **Capacidades**: `tools:register`
 - **Licencia**: Apache-2.0

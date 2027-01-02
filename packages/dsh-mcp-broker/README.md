@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向 MCP 访问租约（Lease）本地签发、吊销与状态盘点的建议性 DSH 插件（版本 `0.1.2`）。
+面向 MCP 访问租约（Lease）本地签发、吊销与状态盘点的建议性 DSH 插件（版本 `0.1.3`）。
 
 > 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目、MCP 协议维护方或任何密钥管理厂商无隶属或背书关系。
 

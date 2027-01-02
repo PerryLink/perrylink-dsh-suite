@@ -34,7 +34,7 @@ dsh plugin --profile <name> add ./packages/dsh-hybrid-retrieval
 
 - **DSH 版本**：`>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`）
 - **Node.js**：`^24.22.3 || >=26.13.1`
-- **包版本**：`0.1.2`
+- **包版本**：`0.1.3`
 - **声明权限**：`tools:register`、`fs:read`、`fs:write`
 
 ## 使用边界与许可证

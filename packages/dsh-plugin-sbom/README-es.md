@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Plugin DSH para generación determinista de SBOM a nivel de archivo y verificación SHA-256 de directorios de plugins (versión `0.1.2`).
+Plugin DSH para generación determinista de SBOM a nivel de archivo y verificación SHA-256 de directorios de plugins (versión `0.1.3`).
 
 > Plugin independiente de terceros (mantenido por `perrylink`). No afiliado ni respaldado por el proyecto principal de DSH ni por plataformas de firma de cadena de suministro.
 

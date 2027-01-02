@@ -33,7 +33,7 @@ dsh plugin --profile <name> add ./packages/dsh-incident
 
 - **DSH バージョン**：`>=0.3.0-rc.4 <0.5.0-0`（検証済み：`0.4.0-rc.1`）
 - **Node.js**：`^24.22.3 || >=26.13.1`
-- **パッケージバージョン**：`0.1.2`
+- **パッケージバージョン**：`0.1.3`
 - **権限**：`tools:register`、`fs:read`、`fs:write`
 
 ## 適用境界とライセンス

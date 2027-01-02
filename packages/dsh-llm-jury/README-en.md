@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Local multi-model vote collection, confidence-weighted tallying, and dissent reporting plugin for DSH (version `0.1.1`).
+Local multi-model vote collection, confidence-weighted tallying, and dissent reporting plugin for DSH (version `0.1.3`).
 
 > Independent third-party plugin maintained by `perrylink`. Not affiliated with or endorsed by the core DSH project or any model provider.
 

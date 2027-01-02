@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向 DSH 外掛目錄的確定性檔案級 SBOM 產生與 SHA-256 雜湊驗證外掛（版本 `0.1.2`）。
+面向 DSH 外掛目錄的確定性檔案級 SBOM 產生與 SHA-256 雜湊驗證外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案或任何供應鏈簽章／漏洞平台無隸屬或背書關係。
 

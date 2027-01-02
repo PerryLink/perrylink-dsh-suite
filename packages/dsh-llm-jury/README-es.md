@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Plugin local DSH para recopilación de votos multimodelo, conteo ponderado por confianza y reporte de disenso (versión `0.1.1`).
+Plugin local DSH para recopilación de votos multimodelo, conteo ponderado por confianza y reporte de disenso (versión `0.1.3`).
 
 > Plugin independiente de terceros (mantenido por `perrylink`). No afiliado ni respaldado por el proyecto principal de DSH ni por proveedores de modelos.
 

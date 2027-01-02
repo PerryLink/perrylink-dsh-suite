@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-DSH प्लगइन निर्देशिकाओं के लिए निर्धारक फ़ाइल-स्तरीय SBOM निर्माण और SHA-256 सत्यापन प्लगइन (संस्करण `0.1.2`)।
+DSH प्लगइन निर्देशिकाओं के लिए निर्धारक फ़ाइल-स्तरीय SBOM निर्माण और SHA-256 सत्यापन प्लगइन (संस्करण `0.1.3`)।
 
 > स्वतंत्र तृतीय-पक्ष प्लगइन (`perrylink` द्वारा अनुरक्षित)। DSH मुख्य प्रोजेक्ट या किसी आपूर्ति-श्रृंखला हस्ताक्षर प्लेटफ़ॉर्म से संबद्ध नहीं है।
 

@@ -4,7 +4,7 @@
 
 > Résumé en lecture seule des traces d'exécution d'agents et classification des échecs pour DSH. Plugin communautaire tiers de PerryLink ; non affilié au projet officiel DSH.
 
-- **Version** : `0.1.2`
+- **Version** : `0.1.3`
 - **Compatibilité** : DSH `>=0.3.0-rc.4 <0.5.0-0` (vérifié sur `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`
 - **Capacités** : `tools:register`
 - **Licence** : Apache-2.0

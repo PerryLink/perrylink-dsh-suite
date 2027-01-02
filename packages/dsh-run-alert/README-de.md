@@ -4,7 +4,7 @@
 
 > Nur-lesende Zeitpunkt-Auswertung von Laufzeit-Metrik-Alerts und Regelprüfung für DSH. Drittanbieter-Plugin der PerryLink-Community; nicht mit dem offiziellen DSH-Projekt verbunden.
 
-- **Version**: `0.1.2`
+- **Version**: `0.1.3`
 - **Kompatibilität**: DSH `>=0.3.0-rc.4 <0.5.0-0` (verifiziert auf `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`
 - **Berechtigungen**: `tools:register`
 - **Lizenz**: Apache-2.0

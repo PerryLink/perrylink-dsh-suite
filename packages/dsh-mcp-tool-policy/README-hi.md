@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-`.dsh-mcp/policy.json` के लिए केवल-पठनीय सलाहकारी MCP टूल नीति मूल्यांकन और नियम सत्यापन DSH प्लगइन (संस्करण `0.1.2`)।
+`.dsh-mcp/policy.json` के लिए केवल-पठनीय सलाहकारी MCP टूल नीति मूल्यांकन और नियम सत्यापन DSH प्लगइन (संस्करण `0.1.3`)।
 
 > स्वतंत्र तृतीय-पक्ष प्लगइन (`perrylink` द्वारा अनुरक्षित)। DSH मुख्य प्रोजेक्ट या किसी MCP प्रॉक्सी विक्रेता से संबद्ध नहीं है।
 

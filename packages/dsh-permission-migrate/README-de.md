@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Nur-lesendes DSH-Plugin zur statischen Übersetzung und Prüfung von Claude-Code-`allow`/`deny`/`ask`-Regeln in DSH-Objekte (Version `0.1.2`).
+Nur-lesendes DSH-Plugin zur statischen Übersetzung und Prüfung von Claude-Code-`allow`/`deny`/`ask`-Regeln in DSH-Objekte (Version `0.1.3`).
 
 > Unabhängiges Drittanbieter-Plugin (gepflegt von `perrylink`). Nicht mit dem DSH-Kernprojekt oder Anthropic / Claude Code verbunden.
 

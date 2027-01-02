@@ -14,6 +14,6 @@ A read-only three-way tax reconciliation plugin for DSH that compares structured
 3. **Read-Only & Transparent Scope**: Never writes to disk; matches strictly by `no` on plain numbers and serves strictly as a review aid, not tax advice.
 
 ## Listing Metadata Check
-- Package: `dsh-tax-reconcile` (`0.1.2`, Apache-2.0)
+- Package: `dsh-tax-reconcile` (`0.1.3`, Apache-2.0)
 - Permissions: `tools:register`
 - Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`

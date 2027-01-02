@@ -14,6 +14,6 @@ A read-only workflow template planning and validation plugin for DSH that lists 
 3. **Strict Planning Boundary**: Never executes steps, schedules jobs, retries failures, or auto-repairs cycles.
 
 ## Listing Metadata Check
-- Package: `dsh-workflow-pack` (`0.1.2`, Apache-2.0)
+- Package: `dsh-workflow-pack` (`0.1.3`, Apache-2.0)
 - Permissions: `tools:register`
 - Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`

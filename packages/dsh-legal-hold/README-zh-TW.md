@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向訴訟保全／法律保留台帳的本地登記、完整性核查與解除記錄 DSH 外掛（版本 `0.1.2`）。
+面向訴訟保全／法律保留台帳的本地登記、完整性核查與解除記錄 DSH 外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案或任何司法／取證平台無隸屬或背書關係。
 

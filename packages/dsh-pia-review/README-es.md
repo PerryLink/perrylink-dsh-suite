@@ -1,14 +1,14 @@
-# @perrylink/dsh-pia-review
+# dsh-pia-review
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Plugin DSH de evaluación preliminar PIPL/GDPR de impacto en privacidad y lista de verificación de ocho controles (paquete `@perrylink/dsh-pia-review`, versión `0.1.1`).
+Plugin DSH de evaluación preliminar PIPL/GDPR de impacto en privacidad y lista de verificación de ocho controles (paquete `dsh-pia-review`, versión `0.1.3`).
 
 > Plugin independiente de terceros (mantenido por `perrylink`). No afiliado ni respaldado por el proyecto principal de DSH ni por reguladores o despachos jurídicos.
 
 ## Qué hace
 
-`@perrylink/dsh-pia-review` no escribe estado ni realiza llamadas de red (solo lee un `inputPath` opcional) y registra dos herramientas:
+`dsh-pia-review` no escribe estado ni realiza llamadas de red (solo lee un `inputPath` opcional) y registra dos herramientas:
 
 - `privacy_assess`: evalúa `input` o `inputPath` (`dataTypes`, `purpose`, `retentionDays`, `crossBorder`, `consent`, `thirdParties`) y devuelve `risk`, `score`, `findings`, `missingControls`, `recommendations` y `summary`, detectando campos faltantes, datos sensibles sin consentimiento separado, transferencias transfronterizas sin mecanismo reconocido, terceros sin DPA y disparadores de DPIA.
 - `privacy_checklist`: devuelve la lista de ocho controles con la evidencia a solicitar y el anclaje legal.
@@ -16,7 +16,7 @@ Plugin DSH de evaluación preliminar PIPL/GDPR de impacto en privacidad y lista 
 ## Instalación y requisitos
 
 ```bash
-dsh plugin --profile <name> add @perrylink/dsh-pia-review
+dsh plugin --profile <name> add dsh-pia-review
 ```
 
 O desde el monorepo mediante ruta local:

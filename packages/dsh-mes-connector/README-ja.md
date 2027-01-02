@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-フラットな JSON レコード向けのオフライン MES/ERP フィールドマッピング・検証 DSH プラグイン（バージョン `0.1.2`）。
+フラットな JSON レコード向けのオフライン MES/ERP フィールドマッピング・検証 DSH プラグイン（バージョン `0.1.3`）。
 
 > `perrylink` が保守する独立したサードパーティプラグインです。DSH コアプロジェクトや MES/ERP/SCADA ベンダーとは提携していません。
 

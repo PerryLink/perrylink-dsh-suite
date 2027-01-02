@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向 MCP 存取租約（Lease）本地簽發、撤銷與狀態盤點的建議性 DSH 外掛（版本 `0.1.2`）。
+面向 MCP 存取租約（Lease）本地簽發、撤銷與狀態盤點的建議性 DSH 外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案、MCP 協定維護方或任何金鑰管理廠商無隸屬或背書關係。
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Claude Code के `allow`/`deny`/`ask` अनुमति नियमों को DSH-शैली ऑब्जेक्ट में स्थिर रूप से बदलने और सत्यापित करने वाला केवल-पठनीय DSH प्लगइन (संस्करण `0.1.2`)।
+Claude Code के `allow`/`deny`/`ask` अनुमति नियमों को DSH-शैली ऑब्जेक्ट में स्थिर रूप से बदलने और सत्यापित करने वाला केवल-पठनीय DSH प्लगइन (संस्करण `0.1.3`)।
 
 > स्वतंत्र तृतीय-पक्ष प्लगइन (`perrylink` द्वारा अनुरक्षित)। DSH मुख्य प्रोजेक्ट या Anthropic / Claude Code से संबद्ध नहीं है।
 

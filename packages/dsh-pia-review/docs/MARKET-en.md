@@ -1,8 +1,8 @@
-# @perrylink/dsh-pia-review Market Overview (EN)
+# dsh-pia-review Market Overview (EN)
 
 ## Positioning
 
-A PIPL/GDPR privacy impact screening plugin (`@perrylink/dsh-pia-review`) for DSH that surfaces risk findings, missing controls, recommendations, and an eight-item checklist before formal lawyer or DPO review.
+A PIPL/GDPR privacy impact screening plugin (`dsh-pia-review`) for DSH that surfaces risk findings, missing controls, recommendations, and an eight-item checklist before formal lawyer or DPO review.
 
 ## Key Workflows
 

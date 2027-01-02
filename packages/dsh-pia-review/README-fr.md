@@ -1,14 +1,14 @@
-# @perrylink/dsh-pia-review
+# dsh-pia-review
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Plugin DSH de pré-évaluation d'impact vie privée PIPL/GDPR et liste de contrôle en huit points (paquet `@perrylink/dsh-pia-review`, version `0.1.1`).
+Plugin DSH de pré-évaluation d'impact vie privée PIPL/GDPR et liste de contrôle en huit points (paquet `dsh-pia-review`, version `0.1.3`).
 
 > Plugin tiers indépendant (maintenu par `perrylink`). Non affilié ni approuvé par le projet principal DSH ni par une autorité de régulation ou un cabinet juridique.
 
 ## Fonctionnalités
 
-`@perrylink/dsh-pia-review` n'écrit aucun état et n'effectue aucun appel réseau (lecture uniquement du `inputPath` optionnel), via deux outils :
+`dsh-pia-review` n'écrit aucun état et n'effectue aucun appel réseau (lecture uniquement du `inputPath` optionnel), via deux outils :
 
 - `privacy_assess` : évalue `input` ou `inputPath` (`dataTypes`, `purpose`, `retentionDays`, `crossBorder`, `consent`, `thirdParties`) et retourne `risk`, `score`, `findings`, `missingControls`, `recommendations` et `summary`, vérifiant les champs manquants, données sensibles sans consentement séparé, transferts transfrontaliers sans mécanisme reconnu, tiers sans DPA et déclencheurs d'AIPD.
 - `privacy_checklist` : renvoie la liste de huit contrôles avec preuves à demander et ancrage juridique.
@@ -16,7 +16,7 @@ Plugin DSH de pré-évaluation d'impact vie privée PIPL/GDPR et liste de contr�
 ## Installation et prérequis
 
 ```bash
-dsh plugin --profile <name> add @perrylink/dsh-pia-review
+dsh plugin --profile <name> add dsh-pia-review
 ```
 
 Ou depuis le monorepo par chemin local :

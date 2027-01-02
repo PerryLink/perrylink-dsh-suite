@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向实验记录的本地 JSONL 日志、检索与 Markdown 导出 DSH 插件（版本 `0.1.2`）。
+面向实验记录的本地 JSONL 日志、检索与 Markdown 导出 DSH 插件（版本 `0.1.3`）。
 
 > 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或任何官方实验管理平台无隶属或背书关系。
 

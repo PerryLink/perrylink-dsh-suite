@@ -4,7 +4,7 @@
 
 > Atestação de configuração de sandbox com JSON canônico, resumos SHA-256, hash de ambiente e detecção de desvio. Plugin comunitário de terceiros da PerryLink; não é afiliado ao projeto oficial DSH.
 
-- **Versão**: `0.1.2`
+- **Versão**: `0.1.3`
 - **Compatibilidade**: DSH `>=0.3.0-rc.4 <0.5.0-0` (verificado em `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`
 - **Capacidades**: `tools:register`, `fs:read`, `fs:write`
 - **Licença**: Apache-2.0

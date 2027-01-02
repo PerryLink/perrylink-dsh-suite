@@ -1,6 +1,6 @@
 {
   "name": "dsh-data-contract",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Schema and quality contracts for JSON data files in DeepSeek Harness, with validation and contract diff.",
   "type": "module",
   "main": "./index.js",

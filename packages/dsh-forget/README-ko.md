@@ -34,7 +34,7 @@ dsh plugin --profile <name> add ./packages/dsh-forget
 
 - **DSH 버전**: `>=0.3.0-rc.4 <0.5.0-0` (검증 버전: `0.4.0-rc.1`)
 - **Node.js**: `^24.22.3 || >=26.13.1`
-- **패키지 버전**: `0.1.2`
+- **패키지 버전**: `0.1.3`
 - **권한**: `tools:register`, `fs:read`, `fs:write`
 
 ## 사용 범위 및 라이선스

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Read-only advisory MCP tool policy evaluator and rule validator for `.dsh-mcp/policy.json` in DSH (version `0.1.2`).
+Read-only advisory MCP tool policy evaluator and rule validator for `.dsh-mcp/policy.json` in DSH (version `0.1.3`).
 
 > Independent third-party plugin maintained by `perrylink`. Not affiliated with or endorsed by the core DSH project or any MCP proxy vendor.
 

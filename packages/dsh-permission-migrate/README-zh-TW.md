@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-將 Claude Code `permissions` 中的 `allow`/`deny`/`ask` 規則靜態轉換為 DSH 風格物件並檢核衝突的唯讀 DSH 外掛（版本 `0.1.2`）。
+將 Claude Code `permissions` 中的 `allow`/`deny`/`ask` 規則靜態轉換為 DSH 風格物件並檢核衝突的唯讀 DSH 外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案或 Anthropic / Claude Code 無隸屬或背書關係。
 

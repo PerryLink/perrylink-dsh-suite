@@ -14,6 +14,6 @@
 3. **清晰功能边界**：明确说明定位为子串索引器（无词干/分词/排序模型），大工作区需注意 JSON 体积并按需重建。
 
 ## 上架核对要点
-- 包名：`dsh-workspace-index`（`0.1.2`，Apache-2.0）
+- 包名：`dsh-workspace-index`（`0.1.3`，Apache-2.0）
 - 权限：`tools:register`、`fs:read`、`fs:write`
 - 兼容：DSH `>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`

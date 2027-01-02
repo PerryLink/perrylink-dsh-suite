@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Plugin DSH de cuaderno de laboratorio en JSONL local con registro, búsqueda y exportación a Markdown (versión `0.1.2`).
+Plugin DSH de cuaderno de laboratorio en JSONL local con registro, búsqueda y exportación a Markdown (versión `0.1.3`).
 
 > Plugin independiente de terceros (mantenido por `perrylink`). No afiliado ni respaldado por el proyecto principal de DSH ni por ninguna plataforma ELN oficial.
 

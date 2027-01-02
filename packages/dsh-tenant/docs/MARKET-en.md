@@ -14,6 +14,6 @@ A logical multi-tenant policy and audit plugin for DSH providing tenant-agent bi
 3. **Honest Security Boundaries**: Clearly scoped as a logical policy layer rather than OS-level sandboxing or identity authentication.
 
 ## Listing Metadata Check
-- Package: `dsh-tenant` (`0.1.2`, Apache-2.0)
+- Package: `dsh-tenant` (`0.1.3`, Apache-2.0)
 - Permissions: `tools:register`, `fs:read`, `fs:write`
 - Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`

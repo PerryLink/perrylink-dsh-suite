@@ -14,6 +14,6 @@
 3. **可控失败恢复**：支持按次消耗重试计数并在崩溃残留 `running` 时通过显式失败回报恢复队列。
 
 ## 上架核对要点
-- 包名：`dsh-scheduler-plus`（`0.1.2`，Apache-2.0）
+- 包名：`dsh-scheduler-plus`（`0.1.3`，Apache-2.0）
 - 权限：`tools:register`、`fs:read`、`fs:write`
 - 兼容：DSH `>=0.3.0-rc.4 <0.5.0-0`（已验证 `0.4.0-rc.1`），Node.js `^24.22.3 || >=26.13.1`

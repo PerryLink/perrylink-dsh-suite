@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Офлайн-плагин DSH для декларативного сопоставления и валидации полей MES/ERP в плоских JSON-записях (версия `0.1.2`).
+Офлайн-плагин DSH для декларативного сопоставления и валидации полей MES/ERP в плоских JSON-записях (версия `0.1.3`).
 
 > Независимый сторонний плагин (поддерживается `perrylink`). Не связан с основным проектом DSH и поставщиками MES/ERP/SCADA.
 

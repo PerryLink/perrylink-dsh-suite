@@ -14,6 +14,6 @@ A lightweight, caller-controlled local substring index plugin for DSH that build
 3. **Transparent Scope**: Clearly scoped as a substring index (no stemming, tokenization, ranking model, or permission filtering) that should be rebuilt when files change.
 
 ## Listing Metadata Check
-- Package: `dsh-workspace-index` (`0.1.2`, Apache-2.0)
+- Package: `dsh-workspace-index` (`0.1.3`, Apache-2.0)
 - Permissions: `tools:register`, `fs:read`, `fs:write`
 - Compatibility: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`

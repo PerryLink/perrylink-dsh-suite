@@ -1,14 +1,14 @@
-# @perrylink/dsh-pia-review
+# dsh-pia-review
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-व्यक्तिगत डेटा प्रोसेसिंग योजनाओं के लिए PIPL/GDPR गोपनीयता प्रभाव प्रारंभिक जांच और आठ-बिंदु नियंत्रण चेकलिस्ट DSH प्लगइन (पैकेज `@perrylink/dsh-pia-review`, संस्करण `0.1.1`)।
+व्यक्तिगत डेटा प्रोसेसिंग योजनाओं के लिए PIPL/GDPR गोपनीयता प्रभाव प्रारंभिक जांच और आठ-बिंदु नियंत्रण चेकलिस्ट DSH प्लगइन (पैकेज `dsh-pia-review`, संस्करण `0.1.3`)।
 
 > स्वतंत्र तृतीय-पक्ष प्लगइन (`perrylink` द्वारा अनुरक्षित)। DSH मुख्य प्रोजेक्ट या किसी नियामक अथवा लॉ फ़र्म से संबद्ध नहीं है।
 
 ## यह क्या करता है
 
-`@perrylink/dsh-pia-review` कोई स्थिति नहीं लिखता और कोई नेटवर्क कॉल नहीं करता (केवल वैकल्पिक `inputPath` पढ़ता है); यह दो टूल पंजीकृत करता है:
+`dsh-pia-review` कोई स्थिति नहीं लिखता और कोई नेटवर्क कॉल नहीं करता (केवल वैकल्पिक `inputPath` पढ़ता है); यह दो टूल पंजीकृत करता है:
 
 - `privacy_assess`: `input` या `inputPath` (`dataTypes`, `purpose`, `retentionDays`, `crossBorder`, `consent`, `thirdParties`) का मूल्यांकन कर `risk`, `score`, `findings`, `missingControls`, `recommendations` और `summary` लौटाता है। छूटे फ़ील्ड, संवेदनशील डेटा पर अलग सहमति की कमी, सीमा-पार स्थानांतरण तंत्र, तृतीय-पक्ष DPA और DPIA ट्रिगर की जांच करता है।
 - `privacy_checklist`: साक्ष्य आवश्यकताओं और कानूनी आधार सहित आठ-बिंदु नियंत्रण चेकलिस्ट लौटाता है।
@@ -16,7 +16,7 @@
 ## इंस्टॉलेशन और आवश्यकताएँ
 
 ```bash
-dsh plugin --profile <name> add @perrylink/dsh-pia-review
+dsh plugin --profile <name> add dsh-pia-review
 ```
 
 मोनोरिपो से स्थानीय पथ के ज़रिए जोड़ें:

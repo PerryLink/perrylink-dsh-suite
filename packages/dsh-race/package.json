@@ -1,6 +1,6 @@
 {
   "name": "dsh-race",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Plan multi-model race runs, score them against a weighted rubric, and summarize the winner for DeepSeek Harness.",
   "type": "module",
   "main": "./index.js",

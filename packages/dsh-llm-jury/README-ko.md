@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-다중 모델 투표 수집, 신뢰도 가중 집계 및 이견 보고용 로컬 DSH 플러그인(버전 `0.1.1`).
+다중 모델 투표 수집, 신뢰도 가중 집계 및 이견 보고용 로컬 DSH 플러그인(버전 `0.1.3`).
 
 > `perrylink`가 유지 관리하는 독립 서드파티 플러그인입니다. DSH 코어 프로젝트나 모델 제공사와 제휴 관계가 아닙니다.
 

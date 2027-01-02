@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向實驗記錄的本地 JSONL 日誌、檢索與 Markdown 匯出 DSH 外掛（版本 `0.1.2`）。
+面向實驗記錄的本地 JSONL 日誌、檢索與 Markdown 匯出 DSH 外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案或任何官方實驗管理平台無隸屬或背書關係。
 

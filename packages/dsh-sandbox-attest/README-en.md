@@ -4,7 +4,7 @@
 
 > Sandbox configuration attestation with canonical JSON, SHA-256 digests, environment hashing, and top-level drift detection. Third-party PerryLink community plugin; not affiliated with the official DSH project.
 
-- **Version**: `0.1.2`
+- **Version**: `0.1.3`
 - **Compatibility**: DSH `>=0.3.0-rc.4 <0.5.0-0` (verified on `0.4.0-rc.1`), Node.js `^24.22.3 || >=26.13.1`
 - **Capabilities**: `tools:register`, `fs:read`, `fs:write`
 - **License**: Apache-2.0

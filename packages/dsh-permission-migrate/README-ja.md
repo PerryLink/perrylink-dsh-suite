@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-Claude Code の `allow`/`deny`/`ask` 権限ルールを DSH 形式オブジェクトへ静的変換・検証する読み取り専用 DSH プラグイン（バージョン `0.1.2`）。
+Claude Code の `allow`/`deny`/`ask` 権限ルールを DSH 形式オブジェクトへ静的変換・検証する読み取り専用 DSH プラグイン（バージョン `0.1.3`）。
 
 > `perrylink` が保守する独立したサードパーティプラグインです。DSH コアプロジェクトや Anthropic / Claude Code とは提携していません。
 

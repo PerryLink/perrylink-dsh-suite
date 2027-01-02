@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-将 Claude Code `permissions` 中的 `allow`/`deny`/`ask` 规则静态转换为 DSH 风格对象并校验冲突的只读 DSH 插件（版本 `0.1.2`）。
+将 Claude Code `permissions` 中的 `allow`/`deny`/`ask` 规则静态转换为 DSH 风格对象并校验冲突的只读 DSH 插件（版本 `0.1.3`）。
 
 > 独立第三方插件（由 `perrylink` 维护），与 DSH 核心项目或 Anthropic / Claude Code 无隶属或背书关系。
 

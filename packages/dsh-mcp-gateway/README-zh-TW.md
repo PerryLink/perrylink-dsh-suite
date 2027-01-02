@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-面向 MCP 服務註冊表管理、呼叫前建議性放行判定與本地稽核日誌的 DSH 外掛（版本 `0.1.1`）。
+面向 MCP 服務註冊表管理、呼叫前建議性放行判定與本地稽核日誌的 DSH 外掛（版本 `0.1.3`）。
 
 > 獨立第三方外掛（由 `perrylink` 維護），與 DSH 核心專案或任何 MCP 代理／閘道廠商無隸屬或背書關係。
 

@@ -1,8 +1,8 @@
-# @perrylink/dsh-pia-review 市场介绍（中文）
+# dsh-pia-review 市场介绍（中文）
 
 ## 一句话定位
 
-面向个人信息处理方案的 PIPL/GDPR 隐私影响初筛插件（`@perrylink/dsh-pia-review`），在法务或 DPO 正式评审前输出风险发现、缺失控制与八项佐证清单。
+面向个人信息处理方案的 PIPL/GDPR 隐私影响初筛插件（`dsh-pia-review`），在法务或 DPO 正式评审前输出风险发现、缺失控制与八项佐证清单。
 
 ## 核心场景
 
